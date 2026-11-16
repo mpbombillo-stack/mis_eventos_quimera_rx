@@ -1,0 +1,245 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo 5: Radar NLP &amp; Brotes IAAS — Mis Eventos RX by Quimera</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A5F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E3EEF9',
+        'on-primary-container': '#0B223D',
+        'secondary': '#0D6E6E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D1F0EE',
+        'on-secondary-container': '#043333',
+        'surface': '#FFFFFF',
+        'on-surface': '#191C1E',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#E2E8F0',
+        'outline': '#94A3B8',
+        'outline-variant': '#CBD5E1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#C2410C',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'critical': '#B91C1C',
+        'on-critical': '#FFFFFF',
+        'critical-container': '#FEE2E2',
+        'on-critical-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'code-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0, 0, 0.2, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display:inline-block; width:1em; height:1em; line-height:1!important; box-sizing:content-box; overflow:hidden; white-space:nowrap; direction:ltr; vertical-align:middle; }
+  </style>
+  <script src="/assets/app_state.js"></script>
+</head>
+<body class="bg-surface-variant text-on-surface font-body min-h-[1024px] flex flex-col antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <header class="bg-primary text-on-primary border-b border-outline-variant px-6 py-3 flex items-center justify-between sticky top-0 z-30 shadow-sm">
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-2">
+        <span class="p-2 rounded bg-surface/10 text-on-primary"><span class="material-symbols-outlined text-2xl">verified_user</span></span>
+        <div>
+          <div class="font-headline text-headline-sm tracking-tight flex items-center gap-2">
+            <span>Mis Eventos RX by Quimera</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-mono font-bold">Res. 3100/2019</span>
+          </div>
+          <p class="text-xs text-on-primary/75 font-body">Hospital Universitario San Ignacio • IPS Nivel IV</p>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full bg-surface-dim text-primary flex items-center justify-center font-bold text-xs">C.R.</div>
+    </div>
+  </header>
+
+  <div class="flex-1 flex min-h-0">
+    <aside class="w-64 shrink-0 bg-surface border-r border-outline-variant flex flex-col justify-between">
+      <div class="p-3 space-y-1">
+        <div class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Módulos SOGCS (8 Vistas)</div>
+        <a href="../dashboard-triaje/DashboardTriaje.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-medium text-xs"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>1. Triaje &amp; KPIs</span></a>
+        <a href="../wizard-reporte/WizardReporte.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-medium text-xs"><span class="material-symbols-outlined text-[18px]">assignment_add</span><span>2. Wizard Reporte (3 Pasos)</span></a>
+        <a href="../analisis-causal/AnalisisCausal.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-medium text-xs"><span class="material-symbols-outlined text-[18px]">account_tree</span><span>3. Análisis Causal</span></a>
+        <a href="../ciclo-phva/CicloPHVA.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-medium text-xs"><span class="material-symbols-outlined text-[18px]">view_kanban</span><span>4. Ciclo PHVA &amp; Mejora</span></a>
+        <a href="../radar-nlp/RadarNLP.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md bg-primary-container text-on-primary-container font-bold text-xs"><span class="material-symbols-outlined text-[18px]">radar</span><span>5. Radar NLP &amp; Brotes IAAS</span></a>
+        <a href="../parametrizacion-rbac/ParametrizacionRBAC.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-medium text-xs"><span class="material-symbols-outlined text-[18px]">tune</span><span>6. Parametrización &amp; RBAC</span></a>
+        <a href="../comite-powerbi/ComitePowerBI.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-medium text-xs"><span class="material-symbols-outlined text-[18px]">insights</span><span>7. Comité 1-Click Power BI</span></a>
+        <a href="../ciberseguridad-audit/CiberseguridadAudit.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-medium text-xs"><span class="material-symbols-outlined text-[18px]">shield_lock</span><span>8. Ciberseguridad &amp; AuditLog</span></a>
+      </div>
+      <div class="p-3 border-t border-outline-variant bg-surface-variant/40 text-[11px] font-mono text-on-surface-variant">
+        <div>Motor NLP: <strong class="text-success">ClinicalBERT 24/7</strong></div>
+      </div>
+    </aside>
+
+    <main class="flex-1 p-6 space-y-6 min-w-0">
+      <div>
+        <h1 class="font-headline text-headline-lg text-on-surface">Módulo 5: Radar de Inteligencia Analítica &amp; Auditoría NLP</h1>
+        <p class="text-xs text-on-surface-variant mt-0.5">Detección pasiva de subregistro en notas de evolución (ClinicalBERT/spaCy) y mapa de calor epidemiológico SIVIGILA</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- MOTOR NLP PASIVO -->
+        <div class="bg-surface border border-outline-variant rounded-lg p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-on-surface flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary">psychology</span> Auditoría Semántica NLP (Subregistro)
+            </h2>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-success-container text-on-success-container">Escaneo Activo</span>
+          </div>
+          <div class="p-3.5 rounded-md border border-warning bg-warning-container/20 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-warning">Discrepancia Detectada (Prob. 94.2%)</span>
+              <span class="font-code text-on-surface-variant">HC: 981244 • Pac. R.T.</span>
+            </div>
+            <p class="text-xs italic text-on-surface">&#34;...se evidencia hematoma en sitio de punción arterial con caída de 2g de hemoglobina posprocedimiento...&#34;</p>
+            <div class="flex justify-end">
+              <a href="../wizard-reporte/WizardReporte.html" class="px-3 py-1 rounded bg-primary text-on-primary text-xs font-semibold">Generar Pre-Reporte Asistido →</a>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-md border border-outline-variant bg-surface-variant/30 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-warning">Posible RAM No Reportada (Prob. 87.6%)</span>
+              <span class="font-code text-on-surface-variant">HC: 981301 • Pac. M.L.</span>
+            </div>
+            <p class="text-xs italic text-on-surface">&#34;...suspensión abrupta de vancomicina por rash cutáneo generalizado y prurito...&#34;</p>
+            <div class="flex justify-end">
+              <button type="button" onclick="generateAutoReportRAM()" class="px-3 py-1 rounded bg-secondary text-on-secondary text-xs font-semibold hover:bg-secondary/90 transition-colors">Notificar a Farmacovigilancia →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAPA DE CALOR EPIDEMIOLÓGICO IAAS -->
+        <div class="bg-surface border border-outline-variant rounded-lg p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-on-surface flex items-center gap-2">
+              <span class="material-symbols-outlined text-secondary">grid_view</span> Mapa de Calor Epidemiológico IAAS (UCI Adultos)
+            </h2>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-critical-container text-on-critical-container">Cluster KPC Activo</span>
+          </div>
+          <div class="grid grid-cols-4 gap-2 text-center font-mono text-xs">
+            <div class="p-3 rounded bg-success-container text-on-success-container font-bold">UCI 301<div class="text-[10px] font-normal">Sin Brote</div></div>
+            <div class="p-3 rounded bg-critical text-on-critical font-bold">UCI 302<div class="text-[10px] font-normal">KPC +</div></div>
+            <div class="p-3 rounded bg-critical text-on-critical font-bold">UCI 303<div class="text-[10px] font-normal">KPC +</div></div>
+            <div class="p-3 rounded bg-warning text-on-warning font-bold">UCI 304<div class="text-[10px] font-normal">En Estudio</div></div>
+            <div class="p-3 rounded bg-success-container text-on-success-container font-bold">UCI 305<div class="text-[10px] font-normal">Sin Brote</div></div>
+            <div class="p-3 rounded bg-success-container text-on-success-container font-bold">UCI 306<div class="text-[10px] font-normal">Sin Brote</div></div>
+            <div class="p-3 rounded bg-warning-container text-on-warning-container font-bold">UCI 307<div class="text-[10px] font-normal">Aislamiento</div></div>
+            <div class="p-3 rounded bg-success-container text-on-success-container font-bold">UCI 308<div class="text-[10px] font-normal">Sin Brote</div></div>
+          </div>
+          <div class="text-xs text-on-surface-variant flex items-center justify-between pt-2 border-t border-outline-variant">
+            <span>Densidad Incidencia CVC: <strong class="text-on-surface">2.1 / 1000 días-catéter</strong></span>
+            <span class="text-primary font-semibold">Notificado a SIVIGILA ✓</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function generateAutoReportRAM() {
+      let events = getStoredEvents();
+      const newId = `TRZ-2026-000${events.length + 95}`;
+      events.unshift({
+        id: newId,
+        timeAgo: 'Hace 1m',
+        title: 'Posible RAM: Vancomicina (Rash cutáneo y prurito)',
+        patient: 'M.L. (Seudónimo)',
+        service: 'Medicina Interna',
+        status: 'triaje',
+        type: 'Reacción Adversa a Medicamentos',
+        severity: 'Moderado',
+        date: new Date().toISOString().replace('T', ' ').substring(0, 16)
+      });
+      saveStoredEvents(events);
+      showToast(`Pre-reporte ${newId} enviado a bandeja de Farmacovigilancia y Triaje`, 'success');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Hacer interactivas las camas del mapa de calor
+      document.querySelectorAll('.grid.grid-cols-4.gap-2 > div').forEach(cama => {
+        cama.style.cursor = 'pointer';
+        cama.addEventListener('click', () => {
+          const text = cama.innerText.replace('\n', ' - ');
+          showToast(`Cama ${text}. Historial microbiológico verificado.`, 'info');
+        });
+      });
+    });
+  </script>
+
+  <footer class="bg-surface border-t border-outline-variant px-6 py-3 text-xs text-on-surface-variant flex items-center justify-between">
+    <span>© 2026 SOGCS Seguridad del Paciente • República de Colombia</span>
+    <span class="text-success font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">lock</span> Ley 1581 Datos Protegidos</span>
+  </footer>
+
+
+</body></html>

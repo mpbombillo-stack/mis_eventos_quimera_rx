@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo 4: Ciclo PHVA y Planes de Mejora — Mis Eventos RX by Quimera</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A5F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E3EEF9',
+        'on-primary-container': '#0B223D',
+        'secondary': '#0D6E6E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D1F0EE',
+        'on-secondary-container': '#043333',
+        'surface': '#FFFFFF',
+        'on-surface': '#191C1E',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#E2E8F0',
+        'outline': '#94A3B8',
+        'outline-variant': '#CBD5E1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#C2410C',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'critical': '#B91C1C',
+        'on-critical': '#FFFFFF',
+        'critical-container': '#FEE2E2',
+        'on-critical-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'code-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0, 0, 0.2, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display:inline-block; width:1em; height:1em; line-height:1!important; box-sizing:content-box; overflow:hidden; white-space:nowrap; direction:ltr; vertical-align:middle; }
+  </style>
+  <script src="/assets/app_state.js"></script>
+</head>
+<body class="bg-surface-variant text-on-surface font-body min-h-[1024px] flex flex-col antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <header class="bg-primary text-on-primary border-b border-outline-variant px-6 py-3 flex items-center justify-between sticky top-0 z-30 shadow-sm">
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-2">
+        <span class="p-2 rounded bg-surface/10 text-on-primary"><span class="material-symbols-outlined text-2xl">verified_user</span></span>
+        <div>
+          <div class="font-headline text-headline-sm tracking-tight flex items-center gap-2">
+            <span>Mis Eventos RX by Quimera</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-mono font-bold">Res. 3100/2019</span>
+          </div>
+          <p class="text-xs text-on-primary/75 font-body">Hospital Universitario San Ignacio • IPS Nivel IV</p>
+        </div>
+      </div>
+      <div class="hidden lg:flex items-center gap-2 text-xs bg-surface/10 px-3 py-1.5 rounded text-on-primary/90 ml-4">
+        <span class="material-symbols-outlined text-[16px] text-success">lock</span>
+        <span>Ley 1581: Seudonimización Activa (Cultura Justa)</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="../wizard-reporte/WizardReporte.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-critical hover:bg-critical/90 text-on-critical text-xs font-semibold shadow-sm transition-colors">
+        <span class="material-symbols-outlined text-[18px]">add_circle</span>
+        <span>+ Nuevo Reporte de Seguridad</span>
+      </a>
+      <div class="pl-2 border-l border-surface/20 flex items-center gap-2">
+        <div class="w-8 h-8 rounded-full bg-surface-dim text-primary flex items-center justify-center font-bold text-xs">C.R.</div>
+        <div class="text-left hidden sm:block">
+          <div class="text-xs font-semibold leading-tight">Dra. C.R. (Seudónimo)</div>
+          <div class="text-[10px] text-on-primary/70">Gestor de Calidad • SOGCS</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="flex-1 flex min-h-0">
+    <aside class="w-64 shrink-0 bg-surface border-r border-outline-variant flex flex-col justify-between">
+      <div class="p-3 space-y-1">
+        <div class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Módulos SOGCS (8 Vistas)</div>
+        <a href="../dashboard-triaje/DashboardTriaje.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-medium text-xs transition-colors">
+          <span class="material-symbols-outlined text-[18px]">dashboard</span><span>1. Triaje &amp; KPIs</span>
+        </a>
+        <a href="../wizard-reporte/WizardReporte.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-medium text-xs transition-colors">
+          <span class="material-symbols-outlined text-[18px]">assignment_add</span><span>2. Wizard Reporte (3 Pasos)</span>
+        </a>
+        <a href="../analisis-causal/AnalisisCausal.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-medium text-xs transition-colors">
+          <span class="material-symbols-outlined text-[18px]">account_tree</span><span>3. Análisis Causal</span>
+        </a>
+        <a href="../ciclo-phva/CicloPHVA.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md bg-primary-container text-on-primary-container font-bold text-xs">
+          <span class="material-symbols-outlined text-[18px]">view_kanban</span><span>4. Ciclo PHVA &amp; Mejora</span>
+        </a>
+        <a href="../radar-nlp/RadarNLP.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-medium text-xs transition-colors">
+          <span class="material-symbols-outlined text-[18px]">radar</span><span>5. Radar NLP &amp; Brotes IAAS</span>
+        </a>
+        <a href="../parametrizacion-rbac/ParametrizacionRBAC.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-medium text-xs transition-colors">
+          <span class="material-symbols-outlined text-[18px]">tune</span><span>6. Parametrización &amp; RBAC</span>
+        </a>
+        <a href="../comite-powerbi/ComitePowerBI.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-medium text-xs transition-colors">
+          <span class="material-symbols-outlined text-[18px]">insights</span><span>7. Comité 1-Click Power BI</span>
+        </a>
+        <a href="../ciberseguridad-audit/CiberseguridadAudit.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-medium text-xs transition-colors">
+          <span class="material-symbols-outlined text-[18px]">shield_lock</span><span>8. Ciberseguridad &amp; AuditLog</span>
+        </a>
+      </div>
+      <div class="p-3 border-t border-outline-variant bg-surface-variant/40 text-[11px] text-on-surface-variant space-y-1 font-mono">
+        <div>Planes Activos: <strong class="text-on-surface">18 acciones</strong></div>
+        <div>Eficacia Global: <strong class="text-success">91.4%</strong></div>
+      </div>
+    </aside>
+
+    <main class="flex-1 p-6 space-y-6 min-w-0">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">Módulo 4: Ciclo PHVA y Planes de Mejoramiento</h1>
+          <p class="text-xs text-on-surface-variant mt-0.5">Seguimiento de acciones correctivas, carga de evidencias y evaluación de eficacia posintervención</p>
+        </div>
+        <button type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary hover:bg-primary/90 text-on-primary text-xs font-semibold shadow-sm">
+          <span class="material-symbols-outlined text-[18px]">add_task</span>
+          <span>Nueva Acción Correctiva</span>
+        </button>
+      </div>
+
+      <!-- KANBAN PHVA 4 COLUMNAS -->
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+        <!-- PLANEAR -->
+        <div class="bg-surface border border-outline-variant rounded-lg p-3 space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-outline-variant">
+            <span class="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-primary"></span> 1. PLANEAR
+            </span>
+            <span class="text-[11px] font-mono bg-primary-container text-on-primary-container px-2 py-0.5 rounded-full font-bold">3</span>
+          </div>
+          <div class="p-3 rounded-md border border-outline-variant bg-surface-variant/40 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-code text-[11px] font-bold text-primary">TRZ-2026-00084</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-critical-container text-on-critical-container font-bold">Centinela</span>
+            </div>
+            <p class="text-xs font-semibold text-on-surface">Protocolo doble verificación electrónica en banco de sangre</p>
+            <div class="text-[11px] text-on-surface-variant flex items-center justify-between">
+              <span>Resp: Dr. H.M.</span>
+              <span class="font-mono">Vence: 22-Nov</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- HACER -->
+        <div class="bg-surface border border-outline-variant rounded-lg p-3 space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-outline-variant">
+            <span class="text-xs font-bold uppercase tracking-wider text-secondary flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-secondary"></span> 2. HACER
+            </span>
+            <span class="text-[11px] font-mono bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full font-bold">4</span>
+          </div>
+          <div class="p-3 rounded-md border border-outline-variant bg-surface-variant/40 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-code text-[11px] font-bold text-primary">TRZ-2026-00079</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-warning-container text-on-warning-container font-bold">En Curso 75%</span>
+            </div>
+            <p class="text-xs font-semibold text-on-surface">Doble chequeo electrónico en mezclas NPT (Nutrición)</p>
+            <div class="w-full bg-surface-dim rounded-full h-1.5">
+              <div class="bg-secondary h-1.5 rounded-full" style="width: 75%"></div>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-[11px] text-on-surface-variant">Resp: Lic. F.V.</span>
+              <span class="text-[10px] text-primary font-semibold flex items-center gap-1">
+                <span class="material-symbols-outlined text-[13px]">attach_file</span> 2 Evidencias
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- VERIFICAR -->
+        <div class="bg-surface border border-outline-variant rounded-lg p-3 space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-outline-variant">
+            <span class="text-xs font-bold uppercase tracking-wider text-warning flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-warning"></span> 3. VERIFICAR
+            </span>
+            <span class="text-[11px] font-mono bg-warning-container text-on-warning-container px-2 py-0.5 rounded-full font-bold">2</span>
+          </div>
+          <div class="p-3 rounded-md border border-outline-variant bg-surface-variant/40 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-code text-[11px] font-bold text-primary">TRZ-2026-00072</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-success-container text-on-success-container font-bold">Eficacia: 100%</span>
+            </div>
+            <p class="text-xs font-semibold text-on-surface">Auditoría técnica de bombas de infusión (Tecnovigilancia)</p>
+            <p class="text-[11px] text-on-surface-variant">Sin recidivas en 30 días posintervención.</p>
+            <button type="button" onclick="approveActionClose('TRZ-2026-00072')" class="w-full py-1.5 rounded bg-success hover:bg-success/90 text-on-success text-[11px] font-bold transition-colors">Aprobar Cierre Definitivo</button>
+          </div>
+        </div>
+
+        <!-- ACTUAR -->
+        <div class="bg-surface border border-outline-variant rounded-lg p-3 space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-outline-variant">
+            <span class="text-xs font-bold uppercase tracking-wider text-success flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-success"></span> 4. ACTUAR (ESTANDARIZADO)
+            </span>
+            <span class="text-[11px] font-mono bg-success-container text-on-success-container px-2 py-0.5 rounded-full font-bold" id="actuarCount">9</span>
+          </div>
+          <div class="p-3 rounded-md border border-outline-variant bg-surface-variant/40 space-y-2" id="closedCardSample">
+            <div class="flex items-center justify-between">
+              <span class="font-code text-[11px] font-bold text-primary">TRZ-2026-00068</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-success-container text-on-success-container font-bold">Cerrado</span>
+            </div>
+            <p class="text-xs font-semibold text-on-surface">Estandarización de etiquetado de biopsia quirúrgica</p>
+            <div class="text-[11px] text-on-surface-variant flex items-center justify-between">
+              <span>Resp: Dra. C.R.</span>
+              <span class="font-mono text-success font-bold">Verificado ✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function approveActionClose(trzId) {
+      let events = getStoredEvents();
+      let evt = events.find(e => e.id === trzId);
+      if (evt) {
+        evt.status = 'cerrado';
+        saveStoredEvents(events);
+      }
+      showToast(`Plan de Mejora para ${trzId} validado y pasado a Fase Actuar (Estandarizado)`, 'success');
+      const countEl = document.getElementById('actuarCount');
+      if (countEl) countEl.innerText = parseInt(countEl.innerText) + 1;
+    }
+
+    function createNewActionPlan() {
+      const title = prompt('Título de la nueva Acción de Mejora / Barrera de Seguridad:');
+      if (title && title.trim()) {
+        showToast(`Nueva Acción Correctiva "${title.trim()}" formulada en Fase PLANEAR`, 'success');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Agregar boton rápido para nueva acción
+      const mainHeader = document.querySelector('main h1');
+      if (mainHeader && !document.getElementById('btn-add-action')) {
+        const btn = document.createElement('button');
+        btn.id = 'btn-add-action';
+        btn.onclick = createNewActionPlan;
+        btn.className = 'mt-2 px-3 py-1.5 bg-primary text-on-primary text-xs font-semibold rounded hover:bg-primary/90 inline-flex items-center gap-1 shadow-sm';
+        btn.innerHTML = '<span class="material-symbols-outlined text-[15px]">add_task</span> Formular Nueva Acción';
+        mainHeader.parentNode.appendChild(btn);
+      }
+    });
+  </script>
+
+  <footer class="bg-surface border-t border-outline-variant px-6 py-3 text-xs text-on-surface-variant flex items-center justify-between">
+    <span>© 2026 SOGCS Seguridad del Paciente • República de Colombia</span>
+    <span class="text-success font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">lock</span> Ley 1581 Datos Protegidos</span>
+  </footer>
+
+
+</body></html>

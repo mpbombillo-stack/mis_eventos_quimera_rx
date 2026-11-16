@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo 8: Ciberseguridad &amp; AuditLog — Mis Eventos RX by Quimera</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A5F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E3EEF9',
+        'on-primary-container': '#0B223D',
+        'secondary': '#0D6E6E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D1F0EE',
+        'on-secondary-container': '#043333',
+        'surface': '#FFFFFF',
+        'on-surface': '#191C1E',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#E2E8F0',
+        'outline': '#94A3B8',
+        'outline-variant': '#CBD5E1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#C2410C',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'critical': '#B91C1C',
+        'on-critical': '#FFFFFF',
+        'critical-container': '#FEE2E2',
+        'on-critical-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'code-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0, 0, 0.2, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display:inline-block; width:1em; height:1em; line-height:1!important; box-sizing:content-box; overflow:hidden; white-space:nowrap; direction:ltr; vertical-align:middle; }
+  </style>
+  <script src="/assets/app_state.js"></script>
+</head>
+<body class="bg-surface-variant text-on-surface font-body min-h-[1024px] flex flex-col antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <header class="bg-primary text-on-primary border-b border-outline-variant px-6 py-3 flex items-center justify-between sticky top-0 z-30 shadow-sm">
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-2">
+        <span class="p-2 rounded bg-surface/10 text-on-primary"><span class="material-symbols-outlined text-2xl">verified_user</span></span>
+        <div>
+          <div class="font-headline text-headline-sm tracking-tight flex items-center gap-2">
+            <span>Mis Eventos RX by Quimera</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-mono font-bold">Res. 3100/2019</span>
+          </div>
+          <p class="text-xs text-on-primary/75 font-body">Hospital Universitario San Ignacio • IPS Nivel IV</p>
+        </div>
+      </div>
+    </div>
+    <div class="w-8 h-8 rounded-full bg-surface-dim text-primary flex items-center justify-center font-bold text-xs">C.R.</div>
+  </header>
+
+  <div class="flex-1 flex min-h-0">
+    <aside class="w-64 shrink-0 bg-surface border-r border-outline-variant flex flex-col justify-between">
+      <div class="p-3 space-y-1">
+        <div class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Módulos SOGCS (8 Vistas)</div>
+        <a href="../dashboard-triaje/DashboardTriaje.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-medium text-xs"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>1. Triaje &amp; KPIs</span></a>
+        <a href="../wizard-reporte/WizardReporte.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-medium text-xs"><span class="material-symbols-outlined text-[18px]">assignment_add</span><span>2. Wizard Reporte (3 Pasos)</span></a>
+        <a href="../analisis-causal/AnalisisCausal.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-medium text-xs"><span class="material-symbols-outlined text-[18px]">account_tree</span><span>3. Análisis Causal</span></a>
+        <a href="../ciclo-phva/CicloPHVA.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-medium text-xs"><span class="material-symbols-outlined text-[18px]">view_kanban</span><span>4. Ciclo PHVA &amp; Mejora</span></a>
+        <a href="../radar-nlp/RadarNLP.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-medium text-xs"><span class="material-symbols-outlined text-[18px]">radar</span><span>5. Radar NLP &amp; Brotes IAAS</span></a>
+        <a href="../parametrizacion-rbac/ParametrizacionRBAC.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-medium text-xs"><span class="material-symbols-outlined text-[18px]">tune</span><span>6. Parametrización &amp; RBAC</span></a>
+        <a href="../comite-powerbi/ComitePowerBI.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-medium text-xs"><span class="material-symbols-outlined text-[18px]">insights</span><span>7. Comité 1-Click Power BI</span></a>
+        <a href="../ciberseguridad-audit/CiberseguridadAudit.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md bg-primary-container text-on-primary-container font-bold text-xs"><span class="material-symbols-outlined text-[18px]">shield_lock</span><span>8. Ciberseguridad &amp; AuditLog</span></a>
+      </div>
+      <div class="p-3 border-t border-outline-variant bg-surface-variant/40 text-[11px] font-mono text-on-surface-variant">
+        <div>WORM AuditLog: <strong class="text-success">Inmutable ✓</strong></div>
+      </div>
+    </aside>
+
+    <main class="flex-1 p-6 space-y-6 min-w-0">
+      <div>
+        <h1 class="font-headline text-headline-lg text-on-surface">Módulo 8: Ciberseguridad, Protección de Datos y DevSecOps</h1>
+        <p class="text-xs text-on-surface-variant mt-0.5">Cifrado multicapa AES-256-GCM / TLS 1.3, pista de auditoría inmutable (AuditLog WORM) y cumplimiento OWASP Top 10</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-surface border border-outline-variant rounded-lg p-4 space-y-1">
+          <div class="text-xs font-bold text-on-surface-variant uppercase">Cifrado en Reposo &amp; Tránsito</div>
+          <div class="text-lg font-headline font-bold text-success">AES-256-GCM + TLS 1.3</div>
+          <div class="text-[11px] text-on-surface-variant">Cabeceras HSTS, CSP, X-Frame-Options y SameSite activas.</div>
+        </div>
+        <div class="bg-surface border border-outline-variant rounded-lg p-4 space-y-1">
+          <div class="text-xs font-bold text-on-surface-variant uppercase">Autenticación &amp; Acceso</div>
+          <div class="text-lg font-headline font-bold text-primary">JWT + MFA Obligatoria</div>
+          <div class="text-[11px] text-on-surface-variant">Tokens expirables y 2FA para perfiles de Comité y Admin.</div>
+        </div>
+        <div class="bg-surface border border-outline-variant rounded-lg p-4 space-y-1">
+          <div class="text-xs font-bold text-on-surface-variant uppercase">DevSecOps &amp; OWASP Top 10</div>
+          <div class="text-lg font-headline font-bold text-secondary">SCA / SBOM Verificado</div>
+          <div class="text-[11px] text-on-surface-variant">Validación estricta Pydantic / JSON Schema y SQL parametrizado.</div>
+        </div>
+      </div>
+
+      <!-- AUDITLOG WORM -->
+      <div class="bg-surface border border-outline-variant rounded-lg overflow-hidden">
+        <div class="px-5 py-3 border-b border-outline-variant flex items-center justify-between">
+          <span class="font-headline text-headline-sm text-on-surface">Pista de Auditoría Inmutable (AuditLog WORM — Append-Only)</span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="verifyCryptographicAudit()" class="px-2.5 py-1 rounded bg-primary text-on-primary text-[10px] font-bold hover:bg-primary/90 flex items-center gap-1">
+              <span class="material-symbols-outlined text-[13px]">verified</span> Validar Criptografía
+            </button>
+            <span class="text-[11px] font-mono bg-success-container text-on-success-container px-2 py-0.5 rounded font-bold">Integridad Hash Verificada</span>
+          </div>
+        </div>
+        <div class="p-4 bg-[#0f172a] text-[#e2e8f0] font-code text-xs space-y-2">
+          <div><span class="text-[#38bdf8]">[2026-11-13T17:20:01Z]</span> USR_CR (MFA_OK) | IP: 10.42.18.9 | CREATE | Tabla: reportes_seguridad | ID: TRZ-2026-00092 | HASH: 9f8a32b1...e4c0</div>
+          <div><span class="text-[#38bdf8]">[2026-11-13T17:14:45Z]</span> USR_HM (MFA_OK) | IP: 10.42.18.14 | UPDATE | Tabla: analisis_londres | ID: TRZ-2026-00084 | Prev: EN_TRIAJE -&gt; New: EN_ANALISIS_CAUSAL</div>
+          <div><span class="text-[#f43f5e]">[2026-11-13T16:58:12Z]</span> USR_EXT | IP: 192.168.4.22 | DENIED_DELETE | Tabla: audit_log | Motivo: WORM_IMMUTABLE_POLICY</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function verifyCryptographicAudit() {
+      showToast('Calculando HMAC SHA-256 sobre la cadena de bloques del AuditLog...', 'info');
+      setTimeout(() => {
+        showToast('Validación exitosa: Todos los 18,492 registros inmutables coinciden con el Merkle Root.', 'success');
+      }, 800);
+    }
+  </script>
+
+  <footer class="bg-surface border-t border-outline-variant px-6 py-3 text-xs text-on-surface-variant flex items-center justify-between">
+    <span>© 2026 SOGCS Seguridad del Paciente • República de Colombia</span>
+    <span class="text-success font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">lock</span> Ley 1581 Datos Protegidos</span>
+  </footer>
+
+
+</body></html>

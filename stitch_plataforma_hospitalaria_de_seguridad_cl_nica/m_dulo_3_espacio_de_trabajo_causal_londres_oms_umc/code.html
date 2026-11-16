@@ -1,0 +1,549 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo 3: Espacio de Trabajo Causal — Protocolo de Londres &amp; OMS-UMC</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A5F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E3EEF9',
+        'on-primary-container': '#0B223D',
+        'secondary': '#0D6E6E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D1F0EE',
+        'on-secondary-container': '#043333',
+        'surface': '#FFFFFF',
+        'on-surface': '#191C1E',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#E2E8F0',
+        'outline': '#94A3B8',
+        'outline-variant': '#CBD5E1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#C2410C',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'critical': '#B91C1C',
+        'on-critical': '#FFFFFF',
+        'critical-container': '#FEE2E2',
+        'on-critical-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'code-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0, 0, 0.2, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <script src="/assets/app_state.js"></script>
+</head>
+<body class="bg-surface-variant text-on-surface font-body min-h-[1024px] flex flex-col antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP CLINICAL APP SHELL HEADER (CONSISTENCIA GLOBAL) -->
+  <header class="bg-primary text-on-primary border-b border-outline-variant px-6 py-3 flex items-center justify-between sticky top-0 z-30 shadow-sm">
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-2">
+        <span class="p-2 rounded bg-surface/10 text-on-primary">
+          <span class="material-symbols-outlined text-2xl">verified_user</span>
+        </span>
+        <div>
+          <div class="font-headline text-headline-sm tracking-tight flex items-center gap-2">
+            <span>Mis Eventos RX by Quimera</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-mono font-bold">Res. 3100/2019</span>
+          </div>
+          <p class="text-xs text-on-primary/75 font-body">Hospital Universitario San Ignacio • IPS Nivel IV</p>
+        </div>
+      </div>
+      <div class="hidden lg:flex items-center gap-2 text-xs bg-surface/10 px-3 py-1.5 rounded text-on-primary/90 ml-4">
+        <span class="material-symbols-outlined text-[16px] text-success">lock</span>
+        <span>Ley 1581: Seudonimización Activa (Cultura Justa)</span>
+      </div>
+    </div>
+
+    <!-- GLOBAL ACTIONS & CASO ACTIVO -->
+    <div class="flex items-center gap-3">
+      <!-- CASO EN INVESTIGACIÓN ACTIVA -->
+      <div class="bg-surface/15 px-3 py-1.5 rounded-md border border-surface/20 flex items-center gap-2">
+        <span class="text-xs text-on-primary/80 font-mono">Caso en Investigación:</span>
+        <span class="font-code text-xs font-bold text-critical bg-critical-container px-2 py-0.5 rounded">TRZ-2026-00084 (Centinela)</span>
+        <span class="text-[11px] font-mono text-warning font-bold">⏱ 18h 42m</span>
+      </div>
+
+      <a href="../comite-powerbi/ComitePowerBI.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-secondary hover:bg-secondary/90 text-on-secondary text-xs font-semibold transition-colors">
+        <span class="material-symbols-outlined text-[16px]">present_to_all</span>
+        <span>Exportar a Comité Power BI</span>
+      </a>
+
+      <!-- USER PROFILE CHIP -->
+      <div class="pl-2 border-l border-surface/20 flex items-center gap-2">
+        <div class="w-8 h-8 rounded-full bg-surface-dim text-primary flex items-center justify-center font-bold text-xs">
+          C.R.
+        </div>
+        <div class="text-left hidden sm:block">
+          <div class="text-xs font-semibold leading-tight">Dra. C.R. (Seudónimo)</div>
+          <div class="text-[10px] text-on-primary/70">Gestor de Calidad • SOGCS</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECONDARY CLINICAL NAVIGATION BAR -->
+  <nav class="bg-surface border-b border-outline-variant px-6 py-2 flex items-center justify-between text-xs text-on-surface-variant font-label">
+    <div class="flex items-center gap-6">
+      <a href="../dashboard-triaje/DashboardTriaje.html" class="hover:text-primary pb-1 flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[16px]">dashboard</span>
+        <span>Consola de Triaje &amp; KPIs</span>
+      </a>
+      <a href="../wizard-reporte/WizardReporte.html" class="hover:text-primary pb-1 flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[16px]">assignment_add</span>
+        <span>Wizard Asistido (3 Pasos)</span>
+      </a>
+      <a href="AnalisisCausal.html" class="text-primary font-bold border-b-2 border-primary pb-1 flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[16px]">account_tree</span>
+        <span>Espacio Causal (Londres / OMS-UMC)</span>
+      </a>
+      <a href="../comite-powerbi/ComitePowerBI.html" class="hover:text-primary pb-1 flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[16px]">present_to_all</span>
+        <span>Comité 1-Click (SISPRO / PISIS)</span>
+      </a>
+    </div>
+    <div class="flex items-center gap-4 text-xs">
+      <span class="text-on-surface">Paciente: <strong class="font-bold">E.S.M. (Seudonimizado)</strong></span>
+      <span>•</span>
+      <span>Suceso: <strong class="text-critical">Incompatibilidad Transfusional ABO</strong></span>
+    </div>
+  </nav>
+
+  <!-- MAIN CAUSAL WORKSPACE -->
+  <main class="flex-1 p-6 max-w-[1600px] w-full mx-auto space-y-6">
+
+    <!-- METODOLOGY SELECTOR TABS -->
+    <div class="bg-surface border border-outline-variant rounded-lg p-2 shadow-sm flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        
+        <!-- PESTAÑA 1: PROTOCOLO DE LONDRES (ACTIVA) -->
+        <button type="button" class="px-4 py-2 rounded-md bg-primary text-on-primary font-headline text-xs font-bold flex items-center gap-2 shadow-xs">
+          <span class="material-symbols-outlined text-[18px]">account_tree</span>
+          <span>1. Protocolo de Londres (2024 - 7 Factores)</span>
+        </button>
+
+        <!-- PESTAÑA 2: OMS-UMC VIGIFLOW -->
+        <button type="button" class="px-4 py-2 rounded-md hover:bg-surface-variant text-on-surface-variant font-headline text-xs font-bold flex items-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[18px]">medication</span>
+          <span>2. Causalidad Farmacológica OMS-UMC (VigiFlow)</span>
+        </button>
+
+        <!-- PESTAÑA 3: AMFE / HFMEA PROACTIVO -->
+        <button type="button" class="px-4 py-2 rounded-md hover:bg-surface-variant text-on-surface-variant font-headline text-xs font-bold flex items-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[18px]">shield</span>
+          <span>3. Matriz AMFE / HFMEA (Cálculo IPR)</span>
+        </button>
+
+      </div>
+
+      <div class="flex items-center gap-2 pr-2 text-xs">
+        <span class="px-2 py-0.5 rounded bg-critical-container text-critical font-bold text-[11px]">
+          SLA 72h Ley Centinela
+        </span>
+      </div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL: PROTOCOLO DE LONDRES (MATRIZ INTERACTIVA) -->
+    <div class="grid grid-cols-1 xl:grid-cols-4 gap-6">
+
+      <!-- COLUMNA LATERAL: METADATOS DEL CASO & ACCIONES DE TRANSPARENCIA -->
+      <div class="space-y-4">
+        
+        <!-- FICHA RESUMEN DEL CASO -->
+        <div class="bg-surface border border-outline-variant rounded-lg p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+            <span class="font-code text-xs font-bold text-critical">TRZ-2026-00084</span>
+            <span class="px-2 py-0.5 rounded bg-critical text-on-critical text-[10px] font-bold">Centinela</span>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <div>
+              <span class="text-on-surface-variant block text-[11px]">Paciente Seudonimizado:</span>
+              <strong class="text-on-surface text-sm">E.S.M. (CC: *******812)</strong>
+            </div>
+            <div>
+              <span class="text-on-surface-variant block text-[11px]">Ubicación del Suceso:</span>
+              <span class="text-on-surface font-semibold">Quirófano 4 • Cirugía Cardiovascular</span>
+            </div>
+            <div>
+              <span class="text-on-surface-variant block text-[11px]">Diagnóstico CIE-10:</span>
+              <span class="font-code text-primary font-bold">I35.0 (Estenosis valvular aórtica)</span>
+            </div>
+            <div>
+              <span class="text-on-surface-variant block text-[11px]">Equipo Involucrado:</span>
+              <span class="text-on-surface">Dr. J.C.M. (Cirujano) • Lic. P.A. (Instrumentadora) • Enf. M.L.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROTOCOLO DE TRANSPARENCIA & SEGUNDAS VÍCTIMAS -->
+        <div class="bg-surface border border-outline-variant rounded-lg p-4 shadow-sm space-y-3">
+          <h3 class="font-headline text-xs font-bold text-primary uppercase tracking-wider flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-primary">handshake</span>
+            Transparencia &amp; Segunda Víctima
+          </h3>
+
+          <div class="space-y-2 text-xs">
+            <label class="flex items-start gap-2 p-2 rounded bg-surface-variant cursor-pointer">
+              <input type="checkbox" checked class="mt-0.5 rounded text-primary focus:ring-primary">
+              <div>
+                <span class="font-bold text-on-surface block">Diálogo de Revelación Abierta (Open Disclosure)</span>
+                <span class="text-[11px] text-on-surface-variant">Reunión formal con familiares ejecutada dentro de las primeras 12h.</span>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-2 p-2 rounded bg-surface-variant cursor-pointer">
+              <input type="checkbox" checked class="mt-0.5 rounded text-primary focus:ring-primary">
+              <div>
+                <span class="font-bold text-on-surface block">Ruta de Apoyo a Segunda Víctima</span>
+                <span class="text-[11px] text-on-surface-variant">Acompañamiento psicológico y asesoría legal no punitiva activada para Enf. M.L.</span>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-2 p-2 rounded bg-surface-variant cursor-pointer">
+              <input type="checkbox" class="mt-0.5 rounded text-primary focus:ring-primary">
+              <div>
+                <span class="font-bold text-on-surface block">Notificación SIHEVI-INS</span>
+                <span class="text-[11px] text-on-surface-variant">Radicado nacional ante el Instituto Nacional de Salud.</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- DERIVAR DIRECTO A PLAN PHVA -->
+        <div class="bg-primary-container/40 border border-primary/30 rounded-lg p-4 space-y-2">
+          <div class="font-headline text-xs font-bold text-primary">Generar Plan de Mejoramiento</div>
+          <p class="text-[11px] text-on-primary-container">
+            Traslade las barreras fallidas detectadas directamente a tarjetas del Ciclo PHVA.
+          </p>
+          <button type="button" class="w-full py-2 bg-primary hover:bg-primary/90 text-on-primary text-xs font-bold rounded-md transition-colors flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]">add_task</span>
+            <span>Crear Acción en PHVA</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- ÁREA CENTRAL: LOS 7 FACTORES CONTRIBUTIVOS DE LONDRES -->
+      <div class="xl:col-span-3 space-y-4">
+        
+        <div class="bg-surface border border-outline-variant rounded-lg p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+            <div>
+              <h2 class="font-headline text-headline-sm text-primary flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">hub</span>
+                Matriz de los 7 Factores Contributivos (Protocolo de Londres)
+              </h2>
+              <p class="text-xs text-on-surface-variant mt-0.5">
+                Identificación sistemática de condiciones latentes, fallas activas y barreras de seguridad defensivas.
+              </p>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-secondary-container text-on-secondary-container text-xs font-bold font-mono">
+              7 / 7 Factores Evaluados
+            </span>
+          </div>
+
+          <!-- ACORDEÓN / GRID DE LOS 7 FACTORES -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <!-- FACTOR 1: PACIENTE -->
+            <div class="p-3.5 rounded-lg border border-outline-variant bg-surface-variant/40 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-xs font-bold text-on-surface flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-primary"></span>
+                  1. Factores del Paciente
+                </span>
+                <span class="text-[10px] text-on-surface-variant font-mono">Condición clínica</span>
+              </div>
+              <p class="text-xs text-on-surface">
+                Paciente intubado, bajo sedación profunda y choque hemorrágico agudo. Imposibilidad de verificación verbal de identidad activa por el propio paciente.
+              </p>
+              <div class="pt-1 flex items-center gap-2 text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-surface border border-outline-variant font-semibold">Severidad Crítica</span>
+              </div>
+            </div>
+
+            <!-- FACTOR 2: TAREA Y TECNOLOGÍA -->
+            <div class="p-3.5 rounded-lg border-2 border-warning/60 bg-warning-container/10 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-xs font-bold text-warning flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-warning"></span>
+                  2. Tarea y Tecnología
+                </span>
+                <span class="text-[10px] px-1.5 py-0.2 rounded bg-warning text-on-warning font-bold">Falla Activa</span>
+              </div>
+              <p class="text-xs text-on-surface">
+                Lector de código de barras de hemoderivados inoperativo en Quirófano 4 por falla de conectividad Wi-Fi hospitalaria. Se omitió la validación digital obligatoria a pie de cama.
+              </p>
+              <div class="pt-1 flex items-center gap-2 text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-warning-container text-warning font-bold">Barrera Tecnológica Rota</span>
+              </div>
+            </div>
+
+            <!-- FACTOR 3: INDIVIDUO / PROFESIONAL -->
+            <div class="p-3.5 rounded-lg border border-outline-variant bg-surface-variant/40 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-xs font-bold text-on-surface flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-primary"></span>
+                  3. Individuo (Profesional)
+                </span>
+                <span class="text-[10px] text-on-surface-variant font-mono">Competencia / Fatiga</span>
+              </div>
+              <p class="text-xs text-on-surface">
+                Enfermera circulante en turno 14 de 16 horas consecutivas por reemplazo de contingencia. Alto nivel de fatiga cognitiva y sobrecarga sensorial en momento crítico.
+              </p>
+              <div class="pt-1 flex items-center gap-2 text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-surface border border-outline-variant font-semibold">Fatiga Comprobada</span>
+              </div>
+            </div>
+
+            <!-- FACTOR 4: EQUIPO DE TRABAJO -->
+            <div class="p-3.5 rounded-lg border-2 border-critical/50 bg-critical-container/10 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-xs font-bold text-critical flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-critical"></span>
+                  4. Equipo de Trabajo
+                </span>
+                <span class="text-[10px] px-1.5 py-0.2 rounded bg-critical text-on-critical font-bold">Causa Raíz</span>
+              </div>
+              <p class="text-xs text-on-surface">
+                Falla en el doble chequeo cruzado independiente previo a la transfusión. La segunda profesional asumió que la primera ya había verificado grupo sanguíneo y número de sello.
+              </p>
+              <div class="pt-1 flex items-center gap-2 text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-critical-container text-critical font-bold">Doble Chequeo Omitido</span>
+              </div>
+            </div>
+
+            <!-- FACTOR 5: AMBIENTE DE TRABAJO -->
+            <div class="p-3.5 rounded-lg border border-outline-variant bg-surface-variant/40 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-xs font-bold text-on-surface flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-primary"></span>
+                  5. Ambiente de Trabajo
+                </span>
+                <span class="text-[10px] text-on-surface-variant font-mono">Entorno físico</span>
+              </div>
+              <p class="text-xs text-on-surface">
+                Múltiples alarmas sonoras concurrentes en quirófano (bomba de perfusión + monitor hemodinámico), generando desensibilización por fatiga de alarmas.
+              </p>
+              <div class="pt-1 flex items-center gap-2 text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-surface border border-outline-variant font-semibold">Ruido &gt; 78 dB</span>
+              </div>
+            </div>
+
+            <!-- FACTOR 6: ORGANIZACIÓN Y GERENCIA -->
+            <div class="p-3.5 rounded-lg border border-outline-variant bg-surface-variant/40 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-xs font-bold text-on-surface flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-primary"></span>
+                  6. Organización y Gerencia
+                </span>
+                <span class="text-[10px] text-on-surface-variant font-mono">Políticas / SLAs</span>
+              </div>
+              <p class="text-xs text-on-surface">
+                Plan de mantenimiento preventivo de infraestructura de telecomunicaciones retrasado en quirófanos por disponibilidad de salas.
+              </p>
+              <div class="pt-1 flex items-center gap-2 text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-surface border border-outline-variant font-semibold">Mantenimiento SLA</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- FACTOR 7: CONTEXTO INSTITUCIONAL Y MACROENTORNO -->
+          <div class="p-3.5 rounded-lg border border-outline-variant bg-surface-variant/20 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-headline text-xs font-bold text-on-surface flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                7. Contexto Institucional &amp; Normativo (INS / SOGCS)
+              </span>
+              <span class="text-[10px] text-on-surface-variant font-mono">Marco Nacional</span>
+            </div>
+            <p class="text-xs text-on-surface">
+              Cumplimiento perentorio del protocolo SIHEVI para reporte nacional inmediato. No punitividad ratificada bajo Ley 1581 y directriz institucional de Cultura Justa.
+            </p>
+          </div>
+
+          <!-- BARRERAS DE SEGURIDAD DEFENSIVAS EVALUADAS -->
+          <div class="pt-3 border-t border-outline-variant space-y-2">
+            <h3 class="font-headline text-xs font-bold text-on-surface uppercase tracking-wider">
+              Evaluación de Barreras de Seguridad (Modelo del Queso Suizo de Reason)
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div class="p-2.5 rounded border border-critical bg-critical-container/20 space-y-1">
+                <div class="flex items-center justify-between font-bold text-critical">
+                  <span>Barrera Física / Digital</span>
+                  <span class="material-symbols-outlined text-[16px]">cancel</span>
+                </div>
+                <div class="font-semibold">Lector de Código de Barras</div>
+                <p class="text-[11px] text-on-surface-variant">Falló por desconnexión de red Wi-Fi.</p>
+              </div>
+
+              <div class="p-2.5 rounded border border-critical bg-critical-container/20 space-y-1">
+                <div class="flex items-center justify-between font-bold text-critical">
+                  <span>Barrera Administrativa</span>
+                  <span class="material-symbols-outlined text-[16px]">cancel</span>
+                </div>
+                <div class="font-semibold">Doble Chequeo Independiente</div>
+                <p class="text-[11px] text-on-surface-variant">Omitido por asunción y prisa en emergencia.</p>
+              </div>
+
+              <div class="p-2.5 rounded border border-success bg-success-container/30 space-y-1">
+                <div class="flex items-center justify-between font-bold text-success">
+                  <span>Barrera de Rescate</span>
+                  <span class="material-symbols-outlined text-[16px]">check_circle</span>
+                </div>
+                <div class="font-semibold">Detección Precoz Hemoglobinuria</div>
+                <p class="text-[11px] text-on-surface-variant">Detención inmediata de infusión a los 30ml.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- BOTONES DE ACCIÓN CAUSAL -->
+      <div class="mt-6 p-4 bg-surface border border-outline-variant rounded-lg flex items-center justify-between">
+        <div class="text-xs text-on-surface-variant flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+          <span>Protocolo de Londres completado por Comité de Seguridad Clínica</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="addContributingFactor()" class="px-3 py-1.5 border border-outline-variant rounded text-xs font-semibold text-on-surface hover:bg-surface-variant flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]">add</span> Agregar Factor
+          </button>
+          <a href="../ciclo-phva/CicloPHVA.html" class="px-4 py-2 bg-primary hover:bg-primary/90 text-on-primary rounded text-xs font-bold flex items-center gap-1.5 shadow-sm">
+            <span>Avanzar a Ciclo PHVA &amp; Plan de Mejora</span>
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script>
+    function addContributingFactor() {
+      const factor = prompt('Ingrese nuevo factor contributivo detectado (ej. Iluminación deficiente en farmacia satélite):');
+      if (factor && factor.trim()) {
+        showToast(`Factor añadido a la matriz de Londres: "${factor.trim()}"`, 'success');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Hacer clickeables los items del árbol causal
+      document.querySelectorAll('.divide-y.divide-outline-variant\\/50 > div').forEach(item => {
+        item.style.cursor = 'pointer';
+        item.addEventListener('click', () => {
+          const title = item.querySelector('.font-bold')?.innerText.trim() || 'Factor';
+          showToast(`Inspeccionando dimensión de Londres: ${title}`, 'info');
+        });
+      });
+    });
+  </script>
+
+  <!-- CLINICAL FOOTER -->
+  <footer class="bg-surface border-t border-outline-variant px-6 py-3 text-xs text-on-surface-variant flex flex-col sm:flex-row items-center justify-between gap-2 mt-8">
+    <div class="flex items-center gap-4">
+      <span>© 2026 SOGCS Seguridad del Paciente • República de Colombia</span>
+      <span>•</span>
+      <span>Resolución 3100 de 2019 (Habilitación) • Res. 256/2016 (Indicadores)</span>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="inline-flex items-center gap-1 text-success">
+        <span class="material-symbols-outlined text-[14px]">lock</span>
+        Ley 1581 Datos Protegidos
+      </span>
+      <span>•</span>
+      <span class="font-mono text-[11px]">Build v4.8.2-SEC</span>
+    </div>
+  </footer>
+
+
+
+</body></html>
