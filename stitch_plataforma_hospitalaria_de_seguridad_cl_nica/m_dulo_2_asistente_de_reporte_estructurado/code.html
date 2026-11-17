@@ -501,128 +501,68 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </div>
 
-      <!-- SECCIÓN 2: CATEGORÍA DEL CATÁLOGO OMS ICPS (SMART BRANCHING) -->
+      <!-- SECCIÓN 2: CATEGORÍA DEL CATÁLOGO OMS ICPS (SMART BRANCHING & BÚSQUEDA) -->
       <div class="space-y-3 pt-2">
-        <div class="flex items-center justify-between">
-          <label class="block font-headline text-xs font-bold text-on-surface uppercase tracking-wider">
-            2. Selección de Catálogo Específico (OMS ICPS / IBEAS / AHRQ)
-          </label>
-          <span class="text-xs text-primary font-semibold">13 Categorías Estandarizadas</span>
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <div>
+            <label class="block font-headline text-xs font-bold text-on-surface uppercase tracking-wider">
+              2. Selección de Catálogo Específico (OMS ICPS / IBEAS / AHRQ)
+            </label>
+            <p class="text-[11px] text-on-surface-variant">Selecciona una de las 13 categorías o escribe en el buscador para encontrarla rápidamente.</p>
+          </div>
+          <span class="text-xs text-primary font-semibold px-2 py-0.5 rounded bg-primary-container font-mono">13 Categorías Estándar OMS</span>
         </div>
 
-        <!-- TABS / CHIPS DE CATEGORÍAS -->
-        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-2 text-xs">
-          
-          <button type="button" class="p-2.5 rounded border border-outline-variant hover:border-primary text-left bg-surface">
-            <div class="font-bold">1. Procesos</div>
-            <div class="text-[10px] text-on-surface-variant">Triaje, Handoff</div>
+        <!-- BARRA / GRILLA DE BÚSQUEDA DE CATEGORÍAS -->
+        <div class="relative">
+          <span class="material-symbols-outlined absolute left-3 top-2.5 text-outline text-[18px]">search</span>
+          <input 
+            type="text" 
+            id="catalogo_search_input"
+            oninput="filterCatalogGrid(this.value)"
+            placeholder="¿No sabes qué categoría elegir? Escribe palabras clave: ej. caída, sonda, flebitis, dosis, biopsia, cirugía, sangre, úlcera..." 
+            class="w-full bg-surface border border-outline-variant rounded-lg pl-9 pr-8 py-2 text-xs text-on-surface placeholder:text-outline focus:outline-none focus:border-primary shadow-inner"
+          />
+          <button type="button" onclick="clearCatalogSearch()" id="btn_clear_search" class="hidden absolute right-3 top-2.5 text-outline hover:text-on-surface">
+            <span class="material-symbols-outlined text-[16px]">close</span>
           </button>
+        </div>
 
-          <button type="button" class="p-2.5 rounded border border-outline-variant hover:border-primary text-left bg-surface">
-            <div class="font-bold">2. Procedimientos</div>
-            <div class="text-[10px] text-on-surface-variant">Quirúrgico, CVC</div>
-          </button>
-
-          <button type="button" class="p-2.5 rounded border border-outline-variant hover:border-primary text-left bg-surface">
-            <div class="font-bold">3. Documentación</div>
-            <div class="text-[10px] text-on-surface-variant">Consentimientos</div>
-          </button>
-
-          <button type="button" class="p-2.5 rounded border border-outline-variant hover:border-primary text-left bg-surface">
-            <div class="font-bold">4. IAAS &amp; Brotes</div>
-            <div class="text-[10px] text-on-surface-variant">SIVIGILA, ISO, NAV</div>
-          </button>
-
-          <!-- CATEGORÍA 5: MEDICACIÓN -->
-          <button type="button" class="p-2.5 rounded border border-outline-variant hover:border-primary text-left bg-surface">
-            <div class="font-bold">5. Medicación</div>
-            <div class="text-[10px] text-on-surface-variant">NCC MERP, RAM</div>
-          </button>
-
-          <button type="button" class="p-2.5 rounded border border-outline-variant hover:border-primary text-left bg-surface">
-            <div class="font-bold">6. Hemovigilancia</div>
-            <div class="text-[10px] text-on-surface-variant">SIHEVI, ABO, TRALI</div>
-          </button>
-
-          <button type="button" class="p-2.5 rounded border border-outline-variant hover:border-primary text-left bg-surface">
-            <div class="font-bold">7. Tecnovigilancia</div>
-            <div class="text-[10px] text-on-surface-variant">FOREIA / FOREAM</div>
-          </button>
-
+        <!-- GRILLA DE LAS 13 CATEGORÍAS ESTANDARIZADAS OMS -->
+        <div id="catalog_grid_container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 text-xs">
+          <!-- Renderizado dinámicamente o por cards interactivas -->
         </div>
       </div>
 
-      <!-- SECCIÓN 3: CHECKLIST DINÁMICO ESTRUCTURADO (DESPLIEGUE RAMA 5: MEDICACIÓN NCC MERP) -->
-      <div class="bg-surface-variant/40 border border-outline-variant rounded-lg p-5 space-y-4">
-        
+      <!-- SECCIÓN 3: DESAGREGACIÓN Y CHECKLIST ESPECÍFICO DE LA CATEGORÍA SELECCIONADA -->
+      <div id="categoria_desglose_container" class="hidden bg-surface-variant/40 border border-outline-variant rounded-lg p-5 space-y-4 transition-all">
         <div class="flex items-center justify-between border-b border-outline-variant pb-3">
-          <div class="flex items-center gap-2">
-            <span class="p-1 rounded bg-primary-container text-primary">
-              <span class="material-symbols-outlined text-[18px]">medication</span>
+          <div class="flex items-center gap-2.5">
+            <span class="p-1.5 rounded bg-primary-container text-primary" id="cat_desglose_icon">
+              <span class="material-symbols-outlined text-[20px]">category</span>
             </span>
             <div>
-              <h3 class="font-headline text-sm font-bold text-primary">Checklist Estructurado: Cadena de Medicación y RAM</h3>
-              <p class="text-[11px] text-on-surface-variant">Taxonomía NCC MERP (Categorías A-I) y Algoritmo Oficial de Causalidad OMS-UMC</p>
+              <h3 class="font-headline text-sm font-bold text-primary" id="cat_desglose_title">Opciones Desagregadas de la Categoría</h3>
+              <p class="text-[11px] text-on-surface-variant" id="cat_desglose_desc">Seleccione el sub-tipo específico y las características del evento reportado</p>
             </div>
           </div>
-          <span class="px-2 py-0.5 rounded text-[11px] bg-primary-container text-on-primary-container font-mono font-bold">
-            Catálogo OMS 5.1
-          </span>
+          <span class="px-2 py-0.5 rounded text-[11px] bg-primary text-on-primary font-mono font-bold" id="cat_desglose_code">OMS 0.0</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-          <!-- ETAPA DE LA CADENA DE MEDICACIÓN AFECTADA -->
-          <div class="space-y-2">
-            <label class="block text-xs font-bold text-on-surface">Etapa de la Cadena Farmacoterapéutica (Selección Exclusiva):</label>
-            <div class="space-y-1.5">
-              <label class="flex items-center gap-2 p-2 rounded bg-surface border border-outline-variant cursor-pointer hover:bg-surface-variant">
-                <input type="radio" name="etapa_med" class="text-primary focus:ring-primary">
-                <span class="text-xs">Prescripción médica (Dosis errónea, interacción grave)</span>
-              </label>
-              <label class="flex items-center gap-2 p-2 rounded bg-surface border border-outline-variant cursor-pointer hover:bg-surface-variant">
-                <input type="radio" name="etapa_med" class="text-primary focus:ring-primary">
-                <span class="text-xs">Transcripción o validación farmacéutica</span>
-              </label>
-              <label class="flex items-center gap-2 p-2 rounded bg-surface border border-outline-variant cursor-pointer hover:bg-surface-variant">
-                <input type="radio" name="etapa_med" class="text-primary focus:ring-primary">
-                <span class="text-xs">Dispensación (Confusión por medicamentos LASA)</span>
-              </label>
-              <label class="flex items-center gap-2 p-2 rounded bg-primary-container/30 border-2 border-primary cursor-pointer">
-                <input type="radio" name="etapa_med" checked class="text-primary focus:ring-primary">
-                <span class="text-xs font-bold text-primary">Administración asistencial (Vía, velocidad o dilución)</span>
-              </label>
-            </div>
+        <!-- SUBTIPOS ESPECÍFICOS DE LA CATEGORÍA -->
+        <div class="space-y-3">
+          <label class="block text-xs font-bold text-on-surface">Subtipo o Falla Específica Identificada (Seleccione la más adecuada):</label>
+          <div id="cat_subtipos_grid" class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+            <!-- Inyectado dinámicamente según la categoría elegida -->
           </div>
-
-          <!-- DETALLE ESPECÍFICO DEL ERROR / SUCESO -->
-          <div class="space-y-2">
-            <label class="block text-xs font-bold text-on-surface">Tipo Específico de Error en la Administración:</label>
-            <div class="space-y-1.5">
-              <label class="flex items-center gap-2 p-2 rounded bg-surface border border-outline-variant cursor-pointer hover:bg-surface-variant">
-                <input type="checkbox" class="rounded text-primary focus:ring-primary">
-                <span class="text-xs">Paciente equivocado (Falla de verificación activa)</span>
-              </label>
-              <label class="flex items-center gap-2 p-2 rounded bg-primary-container/30 border border-primary cursor-pointer">
-                <input type="checkbox" checked class="rounded text-primary focus:ring-primary">
-                <span class="text-xs font-semibold text-primary">Velocidad de infusión errónea en bomba no calibrada</span>
-              </label>
-              <label class="flex items-center gap-2 p-2 rounded bg-surface border border-outline-variant cursor-pointer hover:bg-surface-variant">
-                <input type="checkbox" class="rounded text-primary focus:ring-primary">
-                <span class="text-xs">Omisión involuntaria de dosis programada (&gt; 2h)</span>
-              </label>
-              <label class="flex items-center gap-2 p-2 rounded bg-surface border border-outline-variant cursor-pointer hover:bg-surface-variant">
-                <input type="checkbox" class="rounded text-primary focus:ring-primary">
-                <span class="text-xs">Vía de administración equivocada (Enteral vs Parenteral)</span>
-              </label>
-            </div>
-          </div>
-
         </div>
 
         <!-- CONDICIÓN ADICIONAL: SEVERIDAD NCC MERP (CATEGORÍAS A-I) -->
-        <div class="pt-3 border-t border-outline-variant space-y-2">
-          <label class="block text-xs font-bold text-on-surface">Severidad y Gravedad de Consecuencia (NCC MERP):</label>
+        <div class="pt-4 border-t border-outline-variant space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-bold text-on-surface">Severidad y Gravedad de Consecuencia (NCC MERP):</label>
+            <span class="text-[10px] text-on-surface-variant">Selección requerida</span>
+          </div>
           <div class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 gap-1.5 font-mono text-center">
             
             <button type="button" class="p-2 rounded bg-surface border border-outline-variant hover:border-primary">
@@ -641,23 +581,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="font-bold text-xs text-outline">Cat D</div>
               <div class="text-[9px] text-on-surface-variant">Monitoreo</div>
             </button>
-
-            <!-- SELECCIONADA: CATEGORÍA E (DAÑO TEMPORAL) -->
-            <button type="button" class="p-2 rounded bg-warning-container border-2 border-warning text-warning">
-              <div class="font-bold text-xs">Cat E</div>
-              <div class="text-[9px] font-bold">Daño Temp.</div>
+            <button type="button" class="p-2 rounded bg-surface border border-outline-variant hover:border-warning">
+              <div class="font-bold text-xs text-warning">Cat E</div>
+              <div class="text-[9px] text-on-surface-variant">Daño Temp.</div>
             </button>
-
-            <button type="button" class="p-2 rounded bg-surface border border-outline-variant hover:border-primary">
-              <div class="font-bold text-xs text-outline">Cat F</div>
+            <button type="button" class="p-2 rounded bg-surface border border-outline-variant hover:border-warning">
+              <div class="font-bold text-xs text-warning">Cat F</div>
               <div class="text-[9px] text-on-surface-variant">Hosp. Prol.</div>
             </button>
-            <button type="button" class="p-2 rounded bg-surface border border-outline-variant hover:border-primary">
-              <div class="font-bold text-xs text-outline">Cat G</div>
+            <button type="button" class="p-2 rounded bg-surface border border-outline-variant hover:border-critical">
+              <div class="font-bold text-xs text-critical">Cat G</div>
               <div class="text-[9px] text-on-surface-variant">Permanente</div>
             </button>
-            <button type="button" class="p-2 rounded bg-surface border border-outline-variant hover:border-primary">
-              <div class="font-bold text-xs text-outline">Cat H</div>
+            <button type="button" class="p-2 rounded bg-surface border border-outline-variant hover:border-critical">
+              <div class="font-bold text-xs text-critical">Cat H</div>
               <div class="text-[9px] text-on-surface-variant">Soporte Vital</div>
             </button>
             <button type="button" class="p-2 rounded bg-surface border border-outline-variant hover:border-critical">
@@ -667,7 +604,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           </div>
         </div>
-
       </div>
 
       <!-- FOOTER DE ACCIONES DEL WIZARD (AVANZAR DIRECTO A ANÁLISIS CAUSAL) -->
@@ -702,6 +638,232 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     let selectedTipificacion = null;
     let selectedTaxonomy = null;
     let selectedSeverity = null;
+    let selectedSubtipo = null;
+
+    // Catálogo Oficial de las 13 Categorías Estándar OMS ICPS / SOGCS con palabras clave y opciones desagregadas
+    const OMS_13_CATEGORIAS = [
+      {
+        id: "cat_1",
+        code: "OMS 1.0",
+        num: 1,
+        name: "Procesos y Procedimientos Clínicos",
+        short: "Procesos Clínicos",
+        desc: "Triaje, retraso diagnóstico, identificación, interconsulta, traslado",
+        icon: "alt_route",
+        keywords: "proceso triaje handoff retraso diagnostico interconsulta traslado entrega turno demora identificacion",
+        subtipos: [
+          { code: "1.1", label: "Demora o error en la clasificación del Triaje en Urgencias" },
+          { code: "1.2", label: "Falla en la entrega y recepción de turno (Handoff de enfermería / médico)" },
+          { code: "1.3", label: "Retraso injustificado en la atención o valoración por especialista" },
+          { code: "1.4", label: "Error o demora en la toma / reporte de paraclínicos urgentes" },
+          { code: "1.5", label: "Incidente durante el traslado intrahospitalario del paciente (Cama/Silla)" }
+        ]
+      },
+      {
+        id: "cat_2",
+        code: "OMS 2.0",
+        num: 2,
+        name: "Procedimientos Quirúrgicos e Invasivos",
+        short: "Procedimientos / Cirugía",
+        desc: "Quirófano, CVC, intubación, punción, biopsia, cirugía de sitio equivocado",
+        icon: "surgical",
+        keywords: "cirugia quirofano procedimiento cvc cateter puncion intubacion extubacion herida hemostasia biopsia",
+        subtipos: [
+          { code: "2.1", label: "Complicación o lesión accidental durante acceso vascular central (CVC)" },
+          { code: "2.2", label: "Falla en el checklist de Cirugía Segura (Pausa Quirúrgica OMS)" },
+          { code: "2.3", label: "Retención involuntaria de cuerpo extraño (gasa, compresa, instrumental)" },
+          { code: "2.4", label: "Extubación orotraqueal no programada o intubación fallida" },
+          { code: "2.5", label: "Hemorragia postquirúrgica o hematoma no esperado en sitio operatorio" }
+        ]
+      },
+      {
+        id: "cat_3",
+        code: "OMS 3.0",
+        num: 3,
+        name: "Documentación y Registros Clínicos",
+        short: "Documentación y HC",
+        desc: "Consentimiento informado, historia clínica, órdenes médicas, rotulado de muestras",
+        icon: "description",
+        keywords: "documento consentimiento historia clinica registro orden medica formula rotulado letra ilegible firma",
+        subtipos: [
+          { code: "3.1", label: "Procedimiento realizado sin consentimiento informado debidamente firmado" },
+          { code: "3.2", label: "Falla en el rotulado o confusión de orden médica en historia clínica" },
+          { code: "3.3", label: "Orden médica ilegible, ambigua o sin firma del profesional responsable" },
+          { code: "3.4", label: "Pérdida o falta de disponibilidad de historia clínica para toma de decisiones" },
+          { code: "3.5", label: "Error en el diligenciamiento de hoja de administración de medicamentos" }
+        ]
+      },
+      {
+        id: "cat_4",
+        code: "OMS 4.0",
+        num: 4,
+        name: "Infecciones Asociadas a la Atención (IAAS)",
+        short: "IAAS & Brotes",
+        desc: "Infección de sitio quirúrgico, bacteriemia por catéter, NAV, ITU por sonda",
+        icon: "coronavirus",
+        keywords: "infeccion iaas germen bacteria kpc sepsis cultivo fiebre herida quirurgica cvc nav itu sonda cateter brote",
+        subtipos: [
+          { code: "4.1", label: "Infección del Torrente Sanguíneo asociada a Catéter Venoso Central (ITS-CVC)" },
+          { code: "4.2", label: "Infección del Sitio Quirúrgico (ISQ superficial o profunda)" },
+          { code: "4.3", label: "Neumonía Asociada a la Ventilación Mecánica (NAV en UCI)" },
+          { code: "4.4", label: "Infección del Tracto Urinario asociada a Sonda Vesical (ITU-SV)" },
+          { code: "4.5", label: "Aislamiento de germen multirresistente (KPC, BLEE, MRSA) sin barrera" }
+        ]
+      },
+      {
+        id: "cat_5",
+        code: "OMS 5.0",
+        num: 5,
+        name: "Medicación y Soluciones IV (Farmacovigilancia)",
+        short: "Medicación & RAM",
+        desc: "Prescripción, dispensación, administración, LASA, dilución, velocidad, RAM",
+        icon: "medication",
+        keywords: "medicamento dosis farmacia ampolla infusion velocidad lasa antibiotico alergia ram sobredosis omision",
+        subtipos: [
+          { code: "5.1", label: "Prescripción médica con dosis errónea, interacción grave o contraindicación" },
+          { code: "5.2", label: "Confusión en dispensación farmacéutica por nombres parecidos (LASA)" },
+          { code: "5.3", label: "Velocidad de infusión errónea o programación incorrecta en bomba" },
+          { code: "5.4", label: "Omisión involuntaria de dosis programada (> 2 horas de retraso)" },
+          { code: "5.5", label: "Reacción Adversa a Medicamentos (RAM) imprevista o rash cutáneo grave" }
+        ]
+      },
+      {
+        id: "cat_6",
+        code: "OMS 6.0",
+        num: 6,
+        name: "Hemovigilancia y Derivados Sanguíneos",
+        short: "Hemovigilancia",
+        desc: "Incompatibilidad ABO, transfusión errónea, reacción hemolítica, TRALI, plasma",
+        icon: "bloodtype",
+        keywords: "sangre transfusion hemovigilancia glóbulos rojos plaquetas plasma trali abo incompatibilidad grupo Rh filtro",
+        subtipos: [
+          { code: "6.1", label: "Reacción hemolítica transfusional por presunta incompatibilidad ABO/Rh" },
+          { code: "6.2", label: "Hemoderivado transfundido a paciente no correspondiente (Error de verificación)" },
+          { code: "6.3", label: "Reacción febril no hemolítica o sobrecarga circulatoria asociada (TACO/TRALI)" },
+          { code: "6.4", label: "Demora crítica en la entrega de hemoderivados para paciente en código rojo" },
+          { code: "6.5", label: "Falla en el almacenamiento o cadena de frío de unidades transfusionales" }
+        ]
+      },
+      {
+        id: "cat_7",
+        code: "OMS 7.0",
+        num: 7,
+        name: "Dispositivos y Equipos Médicos (Tecnovigilancia)",
+        short: "Tecnovigilancia",
+        desc: "Bomba de infusión, ventilador, monitor, electrobisturí, desfibrilador, rotura",
+        icon: "precision_manufacturing",
+        keywords: "dispositivo equipo bomba monitor ventilador desfibrilador sensor electrobisturi sonda jeringa cateter tecnovigilancia",
+        subtipos: [
+          { code: "7.1", label: "Falla o descalibración de equipo biomédico durante atención crítica (Ventilador/Bomba)" },
+          { code: "7.2", label: "Rotura, acodamiento o defecto de fábrica en insumo médico desechable" },
+          { code: "7.3", label: "Quemadura o lesión por placa de electrobisturí / electrodos" },
+          { code: "7.4", label: "Alarma sonora no operativa o inadvertida en monitor de signos vitales" },
+          { code: "7.5", label: "Indisponibilidad de equipo esencial para reanimación (Desfibrilador/Laringoscopio)" }
+        ]
+      },
+      {
+        id: "cat_8",
+        code: "OMS 8.0",
+        num: 8,
+        name: "Caídas y Traumas del Paciente",
+        short: "Caídas de Pacientes",
+        desc: "Caída desde cama, camilla, baño, deambulación, barandas, escala Downton",
+        icon: "airline_seat_legroom_reduced",
+        keywords: "caida paciente cama suelo baño camilla golpe baranda mareo desmayo fractura trauma downton",
+        subtipos: [
+          { code: "8.1", label: "Caída desde la propia altura durante deambulación asistida o no asistida" },
+          { code: "8.2", label: "Caída desde la cama con barandas abajo o sin sujeción requerida" },
+          { code: "8.3", label: "Caída en el baño o ducha durante labores de aseo asistencial" },
+          { code: "8.4", label: "Caída desde camilla o silla de ruedas durante traslado" },
+          { code: "8.5", label: "Trauma con objeto contundente o atrapamiento en estructura de cama" }
+        ]
+      },
+      {
+        id: "cat_9",
+        code: "OMS 9.0",
+        num: 9,
+        name: "Lesiones por Presión (UPP / LPP) y Piel",
+        short: "Úlceras por Presión (UPP)",
+        desc: "Escala Braden, úlcera grado I-IV, fricción, cizallamiento, lesiones por adhesivo",
+        icon: "healing",
+        keywords: "upp lpp ulcera presion sacro talon braden piel escara enrojecimiento humedad cizallamiento",
+        subtipos: [
+          { code: "9.1", label: "Aparición de Lesión por Presión Grado I (Eritema que no palidece al presionar)" },
+          { code: "9.2", label: "Deterioro a Lesión por Presión Grado II o mayor en sacro, talón o trocánter" },
+          { code: "9.3", label: "Lesión por presión asociada a dispositivo médico (Tubo orotraqueal, sonda, cánula)" },
+          { code: "9.4", label: "Lesión cutánea por adhesivos sanitarios o apósitos en piel frágil (MARSI)" },
+          { code: "9.5", label: "Dermatitis severa asociada a incontinencia no manejada preventivamente" }
+        ]
+      },
+      {
+        id: "cat_10",
+        code: "OMS 10.0",
+        num: 10,
+        name: "Nutrición y Dietética Hospitalaria",
+        short: "Nutrición & NPT",
+        desc: "Dieta equivocada, alérgeno alimentario, nutrición parenteral (NPT), sonda nasogástrica",
+        icon: "restaurant",
+        keywords: "dieta nutricion comida alimento alergia npt sonda nasogastrica broncoaspiracion ayuno intolerancia",
+        subtipos: [
+          { code: "10.1", label: "Entrega de dieta equivocada (ej. Dieta normal a paciente diabético o hipertenso)" },
+          { code: "10.2", label: "Administración de alimento con alérgeno conocido reportado en la historia" },
+          { code: "10.3", label: "Desplazamiento o mala posición de Sonda Nasogástrica con infusión bronquial" },
+          { code: "10.4", label: "Fórmula de Nutrición Parenteral Total (NPT) preparada con balance incorrecto" },
+          { code: "10.5", label: "Broncoaspiración alimentaria por falta de posición en fowler recomendada" }
+        ]
+      },
+      {
+        id: "cat_11",
+        code: "OMS 11.0",
+        num: 11,
+        name: "Gases Medicinales y Oxigenoterapia",
+        short: "Gases Medicinales",
+        desc: "Falla suministro oxígeno, conexión invertida, cilindro vacío, flujómetro, hipoxia",
+        icon: "air",
+        keywords: "oxigeno aire medicinal cilindro bala flujometro conexion gas apnea mascara canula hipoxia presion",
+        subtipos: [
+          { code: "11.1", label: "Interrupción súbita del suministro central de oxígeno medicinal" },
+          { code: "11.2", label: "Conexión errónea entre tomas de vacío, aire comprimido u oxígeno" },
+          { code: "11.3", label: "Agotamiento de cilindro de oxígeno portátil durante traslado del paciente" },
+          { code: "11.4", label: "Flujómetro descalibrado con aporte de fracción inspirada (FiO2) no indicada" },
+          { code: "11.5", label: "Falta de humidificación con resequedad extrema y sangrado nasal" }
+        ]
+      },
+      {
+        id: "cat_12",
+        code: "OMS 12.0",
+        num: 12,
+        name: "Laboratorio Clínico y Muestras Biológicas",
+        short: "Laboratorio & Muestras",
+        desc: "Muestra hemolizada, pérdida de biopsia, confusión de tubo, reporte cruzado",
+        icon: "biotech",
+        keywords: "laboratorio muestra sangre tubo orina biopsia cultivo patologia hemolisis reporte cruzado resultado",
+        subtipos: [
+          { code: "12.1", label: "Confusión o rotulado invertido de tubos de laboratorio entre dos pacientes" },
+          { code: "12.2", label: "Pérdida, extravío o deterioro irreparable de muestra de biopsia quirúrgica" },
+          { code: "12.3", label: "Reporte de resultado crítico no notificado en tiempo límite al servicio asistencial" },
+          { code: "12.4", label: "Muestra biológica rechazada por hemólisis o cantidad insuficiente reiterada" },
+          { code: "12.5", label: "Transcripción equivocada de valores de laboratorio en el sistema hospitalario" }
+        ]
+      },
+      {
+        id: "cat_13",
+        code: "OMS 13.0",
+        num: 13,
+        name: "Infraestructura, Entorno y Seguridad Física",
+        short: "Infraestructura Física",
+        desc: "Corte de energía eléctrica, fuga de agua, cama averiada, ascensor, bioseguridad",
+        icon: "domain",
+        keywords: "infraestructura luz energia planta fisica agua fuga piso resbaloso ascensor cama cerradura ruido",
+        subtipos: [
+          { code: "13.1", label: "Falla en fluido eléctrico sin respuesta de planta de emergencia en área crítica" },
+          { code: "13.2", label: "Fuga de agua o químico en piso asistencial con riesgo inminente de resbalón" },
+          { code: "13.3", label: "Malla o cerradura averiada con riesgo de fuga de paciente psiquiátrico o desorientado" },
+          { code: "13.4", label: "Falla mecánica de camilla, baranda de cama hospitalaria o grúa de movilización" },
+          { code: "13.5", label: "Indisponibilidad de ascensor para transporte urgente de paciente a quirófano/UCI" }
+        ]
+      }
+    ];
 
     function toggleAnonimo(checkbox) {
       const fields = document.getElementById('reportante_fields');
@@ -721,12 +883,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function goToStep(step) {
       currentStep = step;
-      // Mostrar/ocultar contenedores
       document.getElementById('step-container-1').classList.toggle('hidden', step !== 1);
       document.getElementById('step-container-2').classList.toggle('hidden', step !== 2);
       document.getElementById('step-container-3').classList.toggle('hidden', step !== 3);
 
-      // Actualizar indicadores del stepper
       const ind1 = document.getElementById('step-indicator-1');
       const ind2 = document.getElementById('step-indicator-2');
       const ind3 = document.getElementById('step-indicator-3');
@@ -783,7 +943,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return;
       }
 
-      // Seudonimizar nombre del paciente para vistas posteriores
       const initials = pacNombre.split(' ').map(n => n[0]).join('.').toUpperCase() + '.';
       document.getElementById('p2_pac_badge').innerText = `Pac: ${initials} • Hab: ${pacHab}`;
       
@@ -808,6 +967,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       showToast('Paso 2 completado. Seleccione la tipificación y severidad.', 'success');
     }
 
+    // 1. Tipificación SOGCS
     function selectTipificacion(tipoName, element) {
       selectedTipificacion = tipoName;
       const section1Buttons = document.querySelectorAll('.grid.grid-cols-2.md\\:grid-cols-3.lg\\:grid-cols-6 > button');
@@ -822,29 +982,119 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const title = element.querySelector('.text-xs');
         if (title) title.className = 'text-xs font-bold text-primary';
       }
-      showToast(`Tipificación seleccionada: ${tipoName}`, 'info');
+      showToast(`Tipificación SOGCS seleccionada: ${tipoName}`, 'info');
     }
 
-    function selectTaxonomyChip(chipName, element) {
-      selectedTaxonomy = chipName;
-      const section2Buttons = document.querySelectorAll('.grid.grid-cols-2.md\\:grid-cols-4.lg\\:grid-cols-7 > button');
-      section2Buttons.forEach(btn => {
-        btn.className = 'p-2.5 rounded border border-outline-variant hover:border-primary text-left bg-surface';
+    // Renderizar grilla de las 13 categorias
+    function renderCatalogGrid(filterText = '') {
+      const container = document.getElementById('catalog_grid_container');
+      if (!container) return;
+
+      const q = filterText.toLowerCase().trim();
+      const filtered = OMS_13_CATEGORIAS.filter(cat => {
+        if (!q) return true;
+        return cat.name.toLowerCase().includes(q) || 
+               cat.desc.toLowerCase().includes(q) || 
+               cat.keywords.toLowerCase().includes(q);
       });
 
-      if (element) {
-        element.className = 'p-2.5 rounded border-2 border-primary bg-primary text-on-primary text-left shadow-xs';
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full p-4 bg-surface rounded-lg border border-outline-variant text-center space-y-1">
+            <span class="material-symbols-outlined text-outline text-2xl">search_off</span>
+            <div class="text-xs font-bold text-on-surface">No se encontraron categorías con "${filterText}"</div>
+            <div class="text-[11px] text-on-surface-variant">Intente con palabras clave como: caída, medicación, sonda, herida, cirugía, sangre...</div>
+          </div>
+        `;
+        return;
       }
-      showToast(`Catálogo seleccionado: ${chipName}`, 'info');
+
+      container.innerHTML = filtered.map(cat => {
+        const isSelected = selectedTaxonomy === cat.name;
+        return `
+          <button 
+            type="button" 
+            onclick="selectCategoryById('${cat.id}')"
+            class="p-2.5 rounded-lg border transition-all text-left flex flex-col justify-between group ${
+              isSelected 
+                ? 'border-2 border-primary bg-primary text-on-primary shadow-sm ring-2 ring-primary/20' 
+                : 'border-outline-variant hover:border-primary bg-surface hover:bg-surface-variant/40'
+            }"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="w-6 h-6 rounded flex items-center justify-center ${isSelected ? 'bg-white/20 text-white' : 'bg-primary-container text-primary'}">
+                  <span class="material-symbols-outlined text-[15px]">${cat.icon}</span>
+                </span>
+                <span class="text-[9px] font-mono font-bold ${isSelected ? 'text-white/80' : 'text-primary'}">${cat.code}</span>
+              </div>
+              <div class="font-bold text-[11px] leading-snug ${isSelected ? 'text-white' : 'text-on-surface'}">${cat.num}. ${cat.short}</div>
+            </div>
+            <div class="text-[10px] mt-1.5 line-clamp-2 ${isSelected ? 'text-white/80' : 'text-on-surface-variant'}">${cat.desc}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function filterCatalogGrid(val) {
+      const clearBtn = document.getElementById('btn_clear_search');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !val);
+      renderCatalogGrid(val);
+    }
+
+    function clearCatalogSearch() {
+      const input = document.getElementById('catalogo_search_input');
+      if (input) input.value = '';
+      filterCatalogGrid('');
+    }
+
+    // Seleccionar categoría y desagregar opciones
+    function selectCategoryById(catId) {
+      const cat = OMS_13_CATEGORIAS.find(c => c.id === catId);
+      if (!cat) return;
+
+      selectedTaxonomy = cat.name;
+      selectedSubtipo = null;
+      renderCatalogGrid(document.getElementById('catalogo_search_input')?.value || '');
+
+      // Mostrar panel de desagregacion
+      const desgloseContainer = document.getElementById('categoria_desglose_container');
+      desgloseContainer.classList.remove('hidden');
+
+      document.getElementById('cat_desglose_title').innerText = `${cat.num}. ${cat.name}`;
+      document.getElementById('cat_desglose_desc').innerText = `Catálogo OMS ${cat.code} • ${cat.desc}`;
+      document.getElementById('cat_desglose_code').innerText = cat.code;
+      document.getElementById('cat_desglose_icon').innerHTML = `<span class="material-symbols-outlined text-[20px]">${cat.icon}</span>`;
+
+      // Renderizar subtipos
+      const subtiposGrid = document.getElementById('cat_subtipos_grid');
+      subtiposGrid.innerHTML = cat.subtipos.map((sub, idx) => `
+        <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-surface border border-outline-variant hover:border-primary hover:bg-surface-variant/30 cursor-pointer transition-colors">
+          <input 
+            type="radio" 
+            name="cat_subtipo_radio" 
+            value="${sub.label}" 
+            onchange="selectedSubtipo = '${sub.label}'; showToast('Opción seleccionada: ${sub.label}', 'info')"
+            class="mt-0.5 text-primary focus:ring-primary"
+          />
+          <div class="text-xs">
+            <span class="font-bold text-primary font-mono mr-1">${sub.code}</span>
+            <span class="text-on-surface font-medium">${sub.label}</span>
+          </div>
+        </label>
+      `).join('');
+
+      showToast(`Categoría "${cat.name}" abierta. Seleccione la opción específica abajo.`, 'success');
+      desgloseContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function selectSeverityCat(cat, element) {
       selectedSeverity = cat;
-      document.querySelectorAll('.grid.grid-cols-3.sm\\:grid-cols-9.gap-2 > button').forEach(el => {
-        el.classList.remove('ring-2', 'ring-primary', 'border-primary', 'bg-primary/10');
+      document.querySelectorAll('.grid.grid-cols-3.sm\\:grid-cols-5.md\\:grid-cols-9.gap-1\\.5 > button').forEach(el => {
+        el.className = 'p-2 rounded bg-surface border border-outline-variant hover:border-primary';
       });
       if (element) {
-        element.classList.add('ring-2', 'ring-primary', 'border-primary', 'bg-primary/10');
+        element.className = 'p-2 rounded bg-primary-container border-2 border-primary text-primary font-bold shadow-sm ring-2 ring-primary/20';
       }
       showToast(`Severidad NCC MERP asignada: ${cat}`, 'info');
     }
@@ -853,11 +1103,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (e) e.preventDefault();
 
       if (!selectedTipificacion) {
-        showToast('Por favor selecciona la Tipificación Taxonómica SOGCS.', 'error');
+        showToast('Por favor selecciona la Tipificación Taxonómica SOGCS en el Paso 3.', 'error');
         return;
       }
       if (!selectedTaxonomy) {
-        showToast('Por favor selecciona la Categoría del Catálogo OMS.', 'error');
+        showToast('Por favor selecciona una de las 13 Categorías Específicas del Catálogo OMS.', 'error');
+        return;
+      }
+      if (!selectedSubtipo) {
+        showToast('Por favor selecciona el subtipo o falla específica dentro de la categoría elegida.', 'error');
         return;
       }
       if (!selectedSeverity) {
@@ -881,7 +1135,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const newEvent = {
         id: newTrz,
         timeAgo: "Hace 1m",
-        title: `${selectedTaxonomy}: ${narrativa.substring(0, 60)}...`,
+        title: `${selectedTaxonomy}: ${selectedSubtipo}`,
+        subtipo: selectedSubtipo,
         patient: initials,
         patientFull: pacNombre,
         document: document.getElementById('pac_tipo_doc').value + ' ' + document.getElementById('pac_documento').value,
@@ -916,16 +1171,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
 
-      // 2. Selección de Catálogo OMS
-      document.querySelectorAll('.grid.grid-cols-2.md\\:grid-cols-4.lg\\:grid-cols-7 > button').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const title = btn.querySelector('.font-bold')?.innerText.trim() || 'Catálogo';
-          selectTaxonomyChip(title, btn);
-        });
-      });
+      // 2. Renderizar grilla de las 13 categorías OMS
+      renderCatalogGrid('');
 
       // 3. Severidad Cat A-I
-      document.querySelectorAll('.grid.grid-cols-3.sm\\:grid-cols-9.gap-2 > button').forEach(btn => {
+      document.querySelectorAll('.grid.grid-cols-3.sm\\:grid-cols-5.md\\:grid-cols-9.gap-1\\.5 > button').forEach(btn => {
         btn.addEventListener('click', () => {
           const cat = btn.querySelector('.font-bold')?.innerText.trim() || 'Cat';
           selectSeverityCat(cat, btn);
