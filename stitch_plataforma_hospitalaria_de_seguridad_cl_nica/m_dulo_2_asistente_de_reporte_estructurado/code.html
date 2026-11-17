@@ -311,15 +311,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </button>
 
-          <!-- TIPO 4: EVENTO ADVERSO PREVENIBLE (SELECCIONADO) -->
-          <button type="button" class="p-3 text-left rounded-lg border-2 border-primary bg-primary-container text-on-primary-container transition-all flex flex-col justify-between shadow-xs ring-2 ring-primary/20">
-            <div class="flex justify-between items-start">
-              <span class="material-symbols-outlined text-primary text-[20px] mb-1">error</span>
-              <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
-            </div>
+          <!-- TIPO 4: EVENTO ADVERSO PREVENIBLE -->
+          <button type="button" class="p-3 text-left rounded-lg border border-outline-variant hover:border-primary bg-surface transition-all flex flex-col justify-between">
+            <span class="material-symbols-outlined text-outline text-[20px] mb-1">error</span>
             <div>
-              <div class="text-xs font-bold text-primary">Evento Adverso</div>
-              <div class="text-[10px] text-on-primary-container mt-0.5">Prevenible (Daño atribuible)</div>
+              <div class="text-xs font-bold text-on-surface">Evento Adverso</div>
+              <div class="text-[10px] text-on-surface-variant mt-0.5">Prevenible (Daño atribuible)</div>
             </div>
           </button>
 
@@ -376,13 +373,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="text-[10px] text-on-surface-variant">SIVIGILA, ISO, NAV</div>
           </button>
 
-          <!-- CATEGORÍA SELECCIONADA: MEDICACIÓN -->
-          <button type="button" class="p-2.5 rounded border-2 border-primary bg-primary text-on-primary text-left shadow-xs">
-            <div class="font-bold flex items-center justify-between">
-              <span>5. Medicación</span>
-              <span class="material-symbols-outlined text-[14px]">check</span>
-            </div>
-            <div class="text-[10px] text-on-primary/80">NCC MERP, RAM</div>
+          <!-- CATEGORÍA 5: MEDICACIÓN -->
+          <button type="button" class="p-2.5 rounded border border-outline-variant hover:border-primary text-left bg-surface">
+            <div class="font-bold">5. Medicación</div>
+            <div class="text-[10px] text-on-surface-variant">NCC MERP, RAM</div>
           </button>
 
           <button type="button" class="p-2.5 rounded border border-outline-variant hover:border-primary text-left bg-surface">
@@ -542,38 +536,73 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     let currentStep = 1;
-    let selectedTaxonomy = 'Medicamentos';
-    let selectedSeverity = 'Cat E';
+    let selectedTipificacion = null;
+    let selectedTaxonomy = null;
+    let selectedSeverity = null;
 
     function goToStep(step) {
       currentStep = step;
       showToast(`Visualizando Paso ${step} del Asistente`, 'info');
     }
 
+    function selectTipificacion(tipoName, element) {
+      selectedTipificacion = tipoName;
+      // Limpiar estilos previos en la seccion 1
+      const section1Buttons = document.querySelectorAll('.grid.grid-cols-2.md\\:grid-cols-3.lg\\:grid-cols-6 > button');
+      section1Buttons.forEach(btn => {
+        btn.className = 'p-3 text-left rounded-lg border border-outline-variant hover:border-primary bg-surface transition-all flex flex-col justify-between';
+        const title = btn.querySelector('.text-xs');
+        if (title) title.className = 'text-xs font-bold text-on-surface';
+      });
+
+      if (element) {
+        element.className = 'p-3 text-left rounded-lg border-2 border-primary bg-primary-container text-on-primary-container transition-all flex flex-col justify-between shadow-xs ring-2 ring-primary/20';
+        const title = element.querySelector('.text-xs');
+        if (title) title.className = 'text-xs font-bold text-primary';
+      }
+      showToast(`Tipificación seleccionada: ${tipoName}`, 'info');
+    }
+
     function selectTaxonomyChip(chipName, element) {
       selectedTaxonomy = chipName;
-      document.querySelectorAll('.border-primary, .bg-primary\\/5').forEach(el => {
-        el.classList.remove('border-primary', 'bg-primary/5', 'ring-1', 'ring-primary');
+      // Limpiar estilos previos en la seccion 2
+      const section2Buttons = document.querySelectorAll('.grid.grid-cols-2.md\\:grid-cols-4.lg\\:grid-cols-7 > button');
+      section2Buttons.forEach(btn => {
+        btn.className = 'p-2.5 rounded border border-outline-variant hover:border-primary text-left bg-surface';
       });
+
       if (element) {
-        element.classList.add('border-primary', 'bg-primary/5', 'ring-1', 'ring-primary');
+        element.className = 'p-2.5 rounded border-2 border-primary bg-primary text-on-primary text-left shadow-xs';
       }
-      showToast(`Taxonomía seleccionada: ${chipName}`, 'info');
+      showToast(`Catálogo seleccionado: ${chipName}`, 'info');
     }
 
     function selectSeverityCat(cat, element) {
       selectedSeverity = cat;
-      document.querySelectorAll('button:has(div:first-child)').forEach(el => {
-        el.classList.remove('ring-2', 'ring-primary');
+      document.querySelectorAll('.grid.grid-cols-3.sm\\:grid-cols-9.gap-2 > button').forEach(el => {
+        el.classList.remove('ring-2', 'ring-primary', 'border-primary', 'bg-primary/10');
       });
       if (element) {
-        element.classList.add('ring-2', 'ring-primary');
+        element.classList.add('ring-2', 'ring-primary', 'border-primary', 'bg-primary/10');
       }
       showToast(`Severidad NCC MERP asignada: ${cat}`, 'info');
     }
 
     function submitNewReport(e) {
       if (e) e.preventDefault();
+
+      if (!selectedTipificacion) {
+        showToast('Por favor selecciona la Tipificación Taxonómica SOGCS (Paso 1).', 'error');
+        return;
+      }
+      if (!selectedTaxonomy) {
+        showToast('Por favor selecciona la Categoría del Catálogo OMS (Paso 2).', 'error');
+        return;
+      }
+      if (!selectedSeverity) {
+        showToast('Por favor selecciona la Severidad NCC MERP (Cat A a Cat I).', 'error');
+        return;
+      }
 
       let events = getStoredEvents();
       const nextNum = events.length + 92;
@@ -586,8 +615,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         patient: "P.T.N. (Seudónimo)",
         service: "Urgencias / Hospitalización",
         status: "causal",
-        type: "Evento Adverso Prevenible",
-        severity: "Moderado / Severo",
+        type: selectedTipificacion,
+        severity: selectedSeverity,
         date: new Date().toISOString().replace('T', ' ').substring(0, 16)
       };
 
@@ -601,17 +630,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      // Hacer interactivos los chips taxonómicos
-      document.querySelectorAll('.grid.grid-cols-2.md\\:grid-cols-3.gap-3 > div').forEach(chip => {
-        chip.style.cursor = 'pointer';
-        chip.addEventListener('click', () => {
-          const nameEl = chip.querySelector('.font-bold, .font-headline');
-          const name = nameEl ? nameEl.innerText.trim() : 'Evento';
-          selectTaxonomyChip(name, chip);
+      // 1. Tipificación Taxonómica SOGCS (Sección 1)
+      document.querySelectorAll('.grid.grid-cols-2.md\\:grid-cols-3.lg\\:grid-cols-6 > button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const title = btn.querySelector('.text-xs')?.innerText.trim() || 'Tipo';
+          selectTipificacion(title, btn);
         });
       });
 
-      // Hacer interactivos los botones de Severidad Cat A-I
+      // 2. Selección de Catálogo Específico OMS (Sección 2)
+      document.querySelectorAll('.grid.grid-cols-2.md\\:grid-cols-4.lg\\:grid-cols-7 > button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const title = btn.querySelector('.font-bold')?.innerText.trim() || 'Catálogo';
+          selectTaxonomyChip(title, btn);
+        });
+      });
+
+      // 3. Severidad Cat A-I
       document.querySelectorAll('.grid.grid-cols-3.sm\\:grid-cols-9.gap-2 > button').forEach(btn => {
         btn.addEventListener('click', () => {
           const cat = btn.querySelector('.font-bold')?.innerText.trim() || 'Cat';
