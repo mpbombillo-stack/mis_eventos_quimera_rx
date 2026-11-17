@@ -812,12 +812,96 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <textarea id="modalEventNotes" rows="2" placeholder="Describa el criterio clínico de derivación o medidas preventivas inmediatas..." class="w-full bg-surface-variant/30 border border-outline-variant rounded p-2 text-on-surface text-xs outline-none focus:border-primary"></textarea>
         </div>
 
-        <div class="pt-3 border-t border-outline-variant flex justify-end gap-2">
-          <button type="button" onclick="closeTriajeModal()" class="px-3 py-1.5 rounded border border-outline-variant text-on-surface hover:bg-surface-variant">Cancelar</button>
-          <button type="button" onclick="saveTriajeDecision()" class="px-4 py-1.5 bg-primary text-on-primary rounded font-semibold hover:bg-primary/90 flex items-center gap-1 shadow-sm">
-            <span class="material-symbols-outlined text-[15px]">check</span> Aplicar Decisión
+        <div class="pt-3 border-t border-outline-variant flex items-center justify-between">
+          <button type="button" onclick="deleteActiveEvent()" class="px-3 py-1.5 rounded bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-300 text-xs font-bold flex items-center gap-1 transition-colors">
+            <span class="material-symbols-outlined text-[15px]">delete</span>
+            <span>Eliminar Reporte</span>
           </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeTriajeModal()" class="px-3 py-1.5 rounded border border-outline-variant text-on-surface hover:bg-surface-variant">Cancelar</button>
+            <button type="button" onclick="saveTriajeDecision()" class="px-4 py-1.5 bg-primary text-on-primary rounded font-semibold hover:bg-primary/90 flex items-center gap-1 shadow-sm">
+              <span class="material-symbols-outlined text-[15px]">save</span> Aplicar y Guardar
+            </button>
+          </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE EDICIÓN DEL EVENTO ASISTENCIAL -->
+  <div id="editEventModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-surface rounded-xl border border-outline-variant shadow-2xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-xl">edit_note</span>
+          <h3 class="font-headline font-bold text-base text-on-surface">Editar Elementos del Reporte Clínico</h3>
+        </div>
+        <button onclick="closeEditModal()" class="text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <form onsubmit="saveEditedEvent(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="edit_trz_id">
+        
+        <div>
+          <label class="block font-semibold text-on-surface mb-1">Título / Descripción del Evento:</label>
+          <input type="text" id="edit_trz_title" required class="w-full bg-surface border border-outline-variant rounded px-3 py-2 text-on-surface outline-none focus:border-primary">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-on-surface mb-1">Paciente (Iniciales / Seudónimo):</label>
+            <input type="text" id="edit_trz_paciente" required class="w-full bg-surface border border-outline-variant rounded px-3 py-2 text-on-surface outline-none focus:border-primary font-bold">
+          </div>
+          <div>
+            <label class="block font-semibold text-on-surface mb-1">Servicio Hospitalario:</label>
+            <select id="edit_trz_servicio" class="w-full bg-surface border border-outline-variant rounded px-2.5 py-2 text-on-surface outline-none focus:border-primary">
+              <option value="UCI Adultos">UCI Adultos</option>
+              <option value="Quirófanos Centrales">Quirófanos Centrales</option>
+              <option value="Urgencias Trauma">Urgencias Trauma</option>
+              <option value="Farmacia Satélite">Farmacia Satélite</option>
+              <option value="Hospitalización Piso 4">Hospitalización Piso 4</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-on-surface mb-1">Tipificación SOGCS:</label>
+            <select id="edit_trz_tipo" class="w-full bg-surface border border-outline-variant rounded px-2.5 py-2 text-on-surface outline-none focus:border-primary">
+              <option value="Indicio Inseguro">Indicio Inseguro</option>
+              <option value="Incidente (Near Miss)">Incidente (Near Miss)</option>
+              <option value="Evento Adverso">Evento Adverso Prevenible</option>
+              <option value="Evento Centinela">Evento Centinela</option>
+              <option value="Complicación">Complicación</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-on-surface mb-1">Severidad / Categoría:</label>
+            <select id="edit_trz_severidad" class="w-full bg-surface border border-outline-variant rounded px-2.5 py-2 text-on-surface outline-none focus:border-primary">
+              <option value="Leve">Leve (Cat A-D)</option>
+              <option value="Moderado">Moderado (Cat E-F)</option>
+              <option value="Severo">Severo (Cat G-I)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-outline-variant flex items-center justify-between">
+          <button type="button" onclick="deleteActiveEventFromEdit()" class="px-3 py-1.5 rounded bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-300 text-xs font-bold flex items-center gap-1 transition-colors">
+            <span class="material-symbols-outlined text-[15px]">delete_forever</span>
+            <span>Eliminar Reporte</span>
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeEditModal()" class="px-3 py-1.5 rounded border border-outline-variant text-on-surface hover:bg-surface-variant">Cancelar</button>
+            <button type="submit" class="px-4 py-1.5 bg-blue-600 text-white rounded font-bold hover:bg-blue-500 flex items-center gap-1 shadow-sm">
+              <span class="material-symbols-outlined text-[15px]">save</span> Guardar Cambios
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
       </div>
     </div>
   </div>
@@ -834,9 +918,91 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       modal.classList.remove('hidden');
     }
 
-    function closeTriajeModal() {
-      document.getElementById('triajeModal').classList.add('hidden');
-      activeTrzId = null;
+    function openEditModal(trzId) {
+      let events = getStoredEvents();
+      let evt = events.find(e => e.id === trzId) || {
+        id: trzId,
+        title: 'Evento Clínico',
+        patient: 'M.A.G.',
+        service: 'Urgencias Trauma',
+        type: 'Evento Adverso',
+        severity: 'Moderado'
+      };
+
+      document.getElementById('edit_trz_id').value = evt.id;
+      document.getElementById('edit_trz_title').value = evt.title;
+      document.getElementById('edit_trz_paciente').value = evt.patient;
+      document.getElementById('edit_trz_servicio').value = evt.service || 'UCI Adultos';
+      document.getElementById('edit_trz_tipo').value = evt.type || 'Evento Adverso';
+      document.getElementById('edit_trz_severidad').value = evt.severity || 'Moderado';
+      document.getElementById('editEventModal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      document.getElementById('editEventModal').classList.add('hidden');
+    }
+
+    function saveEditedEvent(e) {
+      e.preventDefault();
+      const trzId = document.getElementById('edit_trz_id').value;
+      const title = document.getElementById('edit_trz_title').value.trim();
+      const patient = document.getElementById('edit_trz_paciente').value.trim();
+      const service = document.getElementById('edit_trz_servicio').value;
+      const type = document.getElementById('edit_trz_tipo').value;
+      const severity = document.getElementById('edit_trz_severidad').value;
+
+      let events = getStoredEvents();
+      events = events.map(ev => ev.id === trzId ? {
+        ...ev,
+        title,
+        patient,
+        service,
+        type,
+        severity
+      } : ev);
+
+      saveStoredEvents(events);
+      closeEditModal();
+      showToast(`Cambios guardados exitosamente en ${trzId}`, 'success');
+
+      // Actualizar visualmente la tarjeta si existe en el DOM
+      const card = Array.from(document.querySelectorAll('.bg-surface')).find(el => el.innerText.includes(trzId));
+      if (card) {
+        const titleEl = card.querySelector('.font-headline');
+        if (titleEl) titleEl.innerText = title;
+      }
+    }
+
+    function deleteActiveEvent() {
+      if (!activeTrzId) return;
+      if (confirm(`¿Está completamente seguro de eliminar el reporte ${activeTrzId}? Esta acción no se puede deshacer.`)) {
+        let events = getStoredEvents();
+        events = events.filter(e => e.id !== activeTrzId);
+        saveStoredEvents(events);
+        
+        // Ocultar tarjeta en el DOM
+        const card = Array.from(document.querySelectorAll('.bg-surface')).find(el => el.innerText.includes(activeTrzId));
+        if (card) card.remove();
+        
+        closeTriajeModal();
+        showToast(`Reporte ${activeTrzId} eliminado definitivamente del sistema`, 'info');
+      }
+    }
+
+    function deleteActiveEventFromEdit() {
+      const trzId = document.getElementById('edit_trz_id').value;
+      if (!trzId) return;
+      if (confirm(`¿Está seguro de eliminar el reporte ${trzId}?`)) {
+        let events = getStoredEvents();
+        events = events.filter(e => e.id !== trzId);
+        saveStoredEvents(events);
+        
+        const card = Array.from(document.querySelectorAll('.bg-surface')).find(el => el.innerText.includes(trzId));
+        if (card) card.remove();
+
+        closeEditModal();
+        showToast(`Reporte ${trzId} eliminado del sistema`, 'info');
+      }
     }
 
     function saveTriajeDecision() {
@@ -885,8 +1051,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       showToast('Filtros restablecidos', 'info');
     }
 
-    // Convertir enlaces 'Triar →' en botones interactivos
+    // Convertir enlaces 'Triar →' en botones interactivos y agregar botón de Edición
     document.addEventListener('DOMContentLoaded', () => {
+      // Inyectar botón de edición en cada tarjeta Kanban
+      document.querySelectorAll('.grid.grid-cols-1.md\\:grid-cols-3.lg\\:grid-cols-5 > div .space-y-3 > div').forEach(card => {
+        const header = card.querySelector('.flex.items-center.justify-between');
+        const trzEl = card.querySelector('.font-code, .text-primary, .text-critical');
+        if (header && trzEl) {
+          const trzId = trzEl.innerText.trim();
+          if (!card.querySelector('.btn-edit-card')) {
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'btn-edit-card p-1 text-slate-400 hover:text-blue-600 rounded transition-colors';
+            editBtn.title = 'Editar datos del reporte';
+            editBtn.innerHTML = '<span class="material-symbols-outlined text-[15px]">edit</span>';
+            editBtn.onclick = (ev) => {
+              ev.stopPropagation();
+              openEditModal(trzId);
+            };
+            header.appendChild(editBtn);
+          }
+        }
+      });
+
       document.querySelectorAll('a[href*="AnalisisCausal.html"]').forEach(btn => {
         if (btn.innerText.includes('Triar') || btn.innerText.includes('Abrir Matriz') || btn.innerText.includes('Investigar')) {
           btn.addEventListener('click', (e) => {
