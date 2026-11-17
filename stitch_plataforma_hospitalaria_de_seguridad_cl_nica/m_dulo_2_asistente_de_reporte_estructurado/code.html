@@ -220,40 +220,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="bg-surface border border-outline-variant rounded-lg p-4 shadow-sm">
       <div class="flex items-center justify-between">
         
-        <!-- PASO 1: COMPLETADO -->
-        <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-full bg-success text-on-success flex items-center justify-center font-bold text-xs">
-            <span class="material-symbols-outlined text-[18px]">check</span>
+        <!-- PASO 1: DATOS ASISTENCIALES Y PACIENTE -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="goToStep(1)">
+          <div id="step-indicator-1" class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs ring-4 ring-primary-container">
+            1
           </div>
           <div>
-            <div class="text-xs font-bold text-on-surface">Paso 1: Ubicación &amp; Tiempo</div>
-            <div class="text-[11px] text-on-surface-variant">Sede Principal • UCI Adultos • Cama 302</div>
+            <div class="text-xs font-bold text-on-surface">Paso 1: Paciente &amp; Quien Reporta</div>
+            <div class="text-[11px] text-on-surface-variant" id="step1-summary">Documento, Habitación, Reportante</div>
           </div>
         </div>
 
-        <div class="flex-1 mx-4 h-0.5 bg-success"></div>
+        <div class="flex-1 mx-4 h-0.5 bg-outline-variant" id="step-line-1"></div>
 
-        <!-- PASO 2: COMPLETADO -->
-        <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-full bg-success text-on-success flex items-center justify-center font-bold text-xs">
-            <span class="material-symbols-outlined text-[18px]">check</span>
+        <!-- PASO 2: NARRATIVA CLÍNICA -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="goToStep(2)">
+          <div id="step-indicator-2" class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-bold text-xs">
+            2
           </div>
           <div>
-            <div class="text-xs font-bold text-on-surface">Paso 2: Paciente &amp; Diagnóstico</div>
-            <div class="text-[11px] text-on-surface-variant">Pac: <strong>J.P.P.</strong> • CIE-10: I21.0 (IAM)</div>
+            <div class="text-xs font-bold text-on-surface">Paso 2: ¿Qué Sucedió?</div>
+            <div class="text-[11px] text-on-surface-variant">Relato Narrativo y Contexto</div>
           </div>
         </div>
 
-        <div class="flex-1 mx-4 h-0.5 bg-primary"></div>
+        <div class="flex-1 mx-4 h-0.5 bg-outline-variant" id="step-line-2"></div>
 
-        <!-- PASO 3: ACTIVO -->
-        <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs ring-4 ring-primary-container">
+        <!-- PASO 3: CLASIFICACIÓN SOGCS -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="goToStep(3)">
+          <div id="step-indicator-3" class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-bold text-xs">
             3
           </div>
           <div>
-            <div class="text-xs font-bold text-primary">Paso 3: Clasificación &amp; Checklist</div>
-            <div class="text-[11px] text-primary font-semibold">Catálogo OMS ICPS / SOGCS</div>
+            <div class="text-xs font-bold text-on-surface">Paso 3: Tipificación &amp; Taxonomía</div>
+            <div class="text-[11px] text-on-surface-variant">SOGCS / Catálogo OMS ICPS</div>
           </div>
         </div>
 
@@ -263,16 +263,176 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- WIZARD WORKSPACE CONTAINER -->
     <div class="bg-surface border border-outline-variant rounded-lg p-6 shadow-sm space-y-6">
 
+      <!-- PASO 1 CONTAINER: DATOS DEL PACIENTE Y REPORTANTE -->
+      <div id="step-container-1" class="space-y-6">
+        <div class="pb-4 border-b border-outline-variant flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-bold text-primary tracking-wider uppercase">Paso 1 de 3 • Identificación Asistencial</span>
+            <h1 class="font-headline text-headline-md text-on-surface mt-0.5">Datos del Paciente y de Quién Reporta</h1>
+            <p class="text-xs text-on-surface-variant">Complete los campos del paciente involucrado y defina si el reporte es anónimo o identificado.</p>
+          </div>
+          <span class="px-2.5 py-1 rounded bg-secondary-container text-on-secondary-container text-xs font-mono font-bold">Habeas Data Ley 1581</span>
+        </div>
+
+        <!-- IDENTIFICACIÓN DEL REPORTANTE -->
+        <div class="p-4 bg-surface-variant/40 rounded-lg border border-outline-variant space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="font-headline text-xs font-bold text-primary uppercase tracking-wider flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]">person_pin</span> Información de Quién Reporta
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer bg-surface px-3 py-1 rounded border border-outline-variant text-xs">
+              <input type="checkbox" id="rep_anonimo" onchange="toggleAnonimo(this)" class="rounded text-primary focus:ring-primary">
+              <span class="font-semibold text-on-surface">Reporte Anónimo / Confidencial</span>
+            </label>
+          </div>
+
+          <div id="reportante_fields" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div>
+              <label class="block font-semibold text-on-surface mb-1">Nombre Completo de Quien Reporta:</label>
+              <input type="text" id="rep_nombre" placeholder="Ej: Lic. Marcela Gómez" class="w-full bg-surface border border-outline-variant rounded px-3 py-2 text-on-surface outline-none focus:border-primary">
+            </div>
+            <div>
+              <label class="block font-semibold text-on-surface mb-1">Cargo / Servicio del Reportante:</label>
+              <input type="text" id="rep_cargo" placeholder="Ej: Enfermera Jefe - UCI Adultos" class="w-full bg-surface border border-outline-variant rounded px-3 py-2 text-on-surface outline-none focus:border-primary">
+            </div>
+          </div>
+          <div id="anonimo_notice" class="hidden p-2 rounded bg-amber-50 text-amber-800 border border-amber-200 text-xs flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px]">verified_user</span>
+            <span><strong>Cultura Justa Activa:</strong> La identidad del reportante se mantendrá 100% anónima para el comité evaluador.</span>
+          </div>
+        </div>
+
+        <!-- DATOS DEL PACIENTE -->
+        <div class="space-y-4">
+          <label class="block font-headline text-xs font-bold text-on-surface uppercase tracking-wider flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-primary">personal_injury</span> Datos del Paciente Involucrado
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+            <div>
+              <label class="block font-semibold text-on-surface mb-1">Tipo y Documento de Identidad:</label>
+              <div class="flex gap-2">
+                <select id="pac_tipo_doc" class="bg-surface border border-outline-variant rounded px-2 py-2 text-on-surface outline-none focus:border-primary font-medium w-24">
+                  <option>CC</option>
+                  <option>TI</option>
+                  <option>CE</option>
+                  <option>PA</option>
+                  <option>RC</option>
+                </select>
+                <input type="text" id="pac_documento" placeholder="Número de doc." class="flex-1 bg-surface border border-outline-variant rounded px-3 py-2 text-on-surface outline-none focus:border-primary">
+              </div>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block font-semibold text-on-surface mb-1">Nombre Completo del Paciente:</label>
+              <input type="text" id="pac_nombre" placeholder="Nombres y Apellidos completos" class="w-full bg-surface border border-outline-variant rounded px-3 py-2 text-on-surface outline-none focus:border-primary">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs">
+            <div>
+              <label class="block font-semibold text-on-surface mb-1">Edad (Años):</label>
+              <input type="number" id="pac_edad" placeholder="Ej: 58" class="w-full bg-surface border border-outline-variant rounded px-3 py-2 text-on-surface outline-none focus:border-primary">
+            </div>
+
+            <div>
+              <label class="block font-semibold text-on-surface mb-1">Sexo Biológico:</label>
+              <select id="pac_sexo" class="w-full bg-surface border border-outline-variant rounded px-3 py-2 text-on-surface outline-none focus:border-primary">
+                <option value="">Seleccione...</option>
+                <option value="Femenino">Femenino</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Intersexual">Intersexual</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-on-surface mb-1">Asegurador / EPS:</label>
+              <input type="text" id="pac_asegurador" placeholder="Ej: Sura, Sanitas, Compensar" class="w-full bg-surface border border-outline-variant rounded px-3 py-2 text-on-surface outline-none focus:border-primary">
+            </div>
+
+            <div>
+              <label class="block font-semibold text-on-surface mb-1">Habitación / Cama:</label>
+              <input type="text" id="pac_habitacion" placeholder="Ej: UCI Cama 302 / Hab 412" class="w-full bg-surface border border-outline-variant rounded px-3 py-2 text-on-surface outline-none focus:border-primary font-bold">
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-outline-variant flex justify-end">
+          <button type="button" onclick="validateStep1AndNext()" class="px-5 py-2.5 bg-primary text-on-primary rounded-md font-bold text-xs hover:bg-primary/90 flex items-center gap-1.5 shadow-sm">
+            <span>Continuar a ¿Qué Sucedió?</span>
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PASO 2 CONTAINER: RELATO NARRATIVO Y FECHA/HORA -->
+      <div id="step-container-2" class="hidden space-y-6">
+        <div class="pb-4 border-b border-outline-variant flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-bold text-primary tracking-wider uppercase">Paso 2 de 3 • Relato Clínico</span>
+            <h2 class="font-headline text-headline-md text-on-surface mt-0.5">Descripción Detallada de los Hechos</h2>
+            <p class="text-xs text-on-surface-variant">Redacte de manera cronológica y objetiva qué ocurrió, evitando juicios de valor.</p>
+          </div>
+          <span class="px-2.5 py-1 rounded bg-primary-container text-primary text-xs font-mono font-bold" id="p2_pac_badge">Paciente: S/D</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div>
+            <label class="block font-semibold text-on-surface mb-1">Fecha y Hora del Suceso:</label>
+            <input type="datetime-local" id="suceso_fecha_hora" class="w-full bg-surface border border-outline-variant rounded px-3 py-2 text-on-surface outline-none focus:border-primary font-mono">
+          </div>
+          <div>
+            <label class="block font-semibold text-on-surface mb-1">Servicio Hospitalario donde ocurrió:</label>
+            <select id="suceso_servicio" class="w-full bg-surface border border-outline-variant rounded px-3 py-2 text-on-surface outline-none focus:border-primary font-medium">
+              <option value="">Seleccione el servicio...</option>
+              <option value="UCI Adultos">UCI Adultos</option>
+              <option value="Quirófano">Quirófano / Cirugía</option>
+              <option value="Urgencias">Urgencias</option>
+              <option value="Hospitalización">Hospitalización Adultos</option>
+              <option value="Pediatría">Pediatría / Neonatos</option>
+              <option value="Farmacia Satélite">Farmacia Satélite</option>
+              <option value="Laboratorio Clínico">Laboratorio Clínico</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <label class="block font-semibold text-on-surface flex items-center justify-between">
+            <span>¿Qué sucedió? (Texto narrativo de quien reporta):</span>
+            <span class="text-[11px] text-on-surface-variant">Obligatorio</span>
+          </label>
+          <textarea id="suceso_narrativa" rows="5" placeholder="Describa claramente: ¿Qué estaba ocurriendo? ¿Cuál fue el medicamento, dispositivo o procedimiento involucrado? ¿Qué reacción inmediata presentó el paciente? ¿Qué medidas correctivas iniciales se tomaron?..." class="w-full bg-surface border border-outline-variant rounded-lg p-3 text-on-surface text-xs outline-none focus:border-primary leading-relaxed"></textarea>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <label class="block font-semibold text-on-surface">Medidas Inmediatas Tomadas al Momento del Evento:</label>
+          <input type="text" id="suceso_medidas" placeholder="Ej: Suspensión de infusión, aviso inmediato a médico intensivista, signos vitales estables" class="w-full bg-surface border border-outline-variant rounded px-3 py-2 text-on-surface outline-none focus:border-primary">
+        </div>
+
+        <div class="pt-4 border-t border-outline-variant flex items-center justify-between">
+          <button type="button" onclick="goToStep(1)" class="px-4 py-2 border border-outline-variant rounded-md text-xs font-semibold text-on-surface hover:bg-surface-variant">
+            ← Paso Anterior
+          </button>
+          <button type="button" onclick="validateStep2AndNext()" class="px-5 py-2.5 bg-primary text-on-primary rounded-md font-bold text-xs hover:bg-primary/90 flex items-center gap-1.5 shadow-sm">
+            <span>Continuar a Tipificación SOGCS</span>
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PASO 3 CONTAINER: TIPIFICACIÓN TAXONÓMICA SOGCS Y OMS -->
+      <div id="step-container-3" class="hidden space-y-6">
+
       <!-- HEADER DEL FORMULARIO CON METADATOS INMUTABLES -->
       <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-4 border-b border-outline-variant gap-4">
         <div>
-          <span class="text-[11px] font-bold text-primary tracking-wider uppercase">Taxonomía Asistida &amp; Lógica Condicional</span>
+          <span class="text-[11px] font-bold text-primary tracking-wider uppercase">Paso 3 de 3 • Clasificación Técnica</span>
           <h1 class="font-headline text-headline-md text-on-surface mt-0.5">Clasificación Estructurada del Suceso de Seguridad</h1>
           <p class="text-xs text-on-surface-variant">Seleccione mediante tarjetas táctiles y listas estructuradas. No se requiere redacción narrativa libre.</p>
         </div>
         <div class="text-right">
           <div class="text-[11px] text-on-surface-variant">ID Trazador Inmutable:</div>
-          <div class="font-code text-sm font-bold text-primary">TRZ-2026-00092</div>
+          <div class="font-code text-sm font-bold text-primary" id="displayTrzId">TRZ-2026-00092</div>
         </div>
       </div>
 
@@ -518,8 +678,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="flex items-center gap-3">
-          <button type="button" onclick="goToStep(1)" class="px-4 py-2 border border-outline-variant rounded-md text-xs font-semibold text-on-surface hover:bg-surface-variant">
-            Paso Anterior
+          <button type="button" onclick="goToStep(2)" class="px-4 py-2 border border-outline-variant rounded-md text-xs font-semibold text-on-surface hover:bg-surface-variant">
+            ← Paso 2: Relato
           </button>
           
           <button type="button" onclick="submitNewReport(event)" class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/90 text-on-primary rounded-md text-xs font-bold shadow-sm transition-colors">
@@ -528,6 +688,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </button>
         </div>
       </div>
+
+      </div>
+      <!-- FIN PASO 3 -->
 
     </div>
 
@@ -540,14 +703,113 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     let selectedTaxonomy = null;
     let selectedSeverity = null;
 
+    function toggleAnonimo(checkbox) {
+      const fields = document.getElementById('reportante_fields');
+      const notice = document.getElementById('anonimo_notice');
+      if (checkbox.checked) {
+        fields.classList.add('hidden');
+        notice.classList.remove('hidden');
+        document.getElementById('rep_nombre').value = 'Reporte Anónimo (Confidencial)';
+        document.getElementById('rep_cargo').value = 'Personal Asistencial';
+      } else {
+        fields.classList.remove('hidden');
+        notice.classList.add('hidden');
+        document.getElementById('rep_nombre').value = '';
+        document.getElementById('rep_cargo').value = '';
+      }
+    }
+
     function goToStep(step) {
       currentStep = step;
-      showToast(`Visualizando Paso ${step} del Asistente`, 'info');
+      // Mostrar/ocultar contenedores
+      document.getElementById('step-container-1').classList.toggle('hidden', step !== 1);
+      document.getElementById('step-container-2').classList.toggle('hidden', step !== 2);
+      document.getElementById('step-container-3').classList.toggle('hidden', step !== 3);
+
+      // Actualizar indicadores del stepper
+      const ind1 = document.getElementById('step-indicator-1');
+      const ind2 = document.getElementById('step-indicator-2');
+      const ind3 = document.getElementById('step-indicator-3');
+      const line1 = document.getElementById('step-line-1');
+      const line2 = document.getElementById('step-line-2');
+
+      if (step === 1) {
+        ind1.className = 'w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs ring-4 ring-primary-container';
+        ind2.className = 'w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-bold text-xs';
+        ind3.className = 'w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-bold text-xs';
+        line1.className = 'flex-1 mx-4 h-0.5 bg-outline-variant';
+        line2.className = 'flex-1 mx-4 h-0.5 bg-outline-variant';
+      } else if (step === 2) {
+        ind1.className = 'w-8 h-8 rounded-full bg-success text-on-success flex items-center justify-center font-bold text-xs';
+        ind1.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span>';
+        ind2.className = 'w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs ring-4 ring-primary-container';
+        ind3.className = 'w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-bold text-xs';
+        line1.className = 'flex-1 mx-4 h-0.5 bg-success';
+        line2.className = 'flex-1 mx-4 h-0.5 bg-outline-variant';
+      } else if (step === 3) {
+        ind1.className = 'w-8 h-8 rounded-full bg-success text-on-success flex items-center justify-center font-bold text-xs';
+        ind1.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span>';
+        ind2.className = 'w-8 h-8 rounded-full bg-success text-on-success flex items-center justify-center font-bold text-xs';
+        ind2.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span>';
+        ind3.className = 'w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs ring-4 ring-primary-container';
+        line1.className = 'flex-1 mx-4 h-0.5 bg-success';
+        line2.className = 'flex-1 mx-4 h-0.5 bg-success';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function validateStep1AndNext() {
+      const isAnon = document.getElementById('rep_anonimo').checked;
+      const repNombre = document.getElementById('rep_nombre').value.trim();
+      const pacNombre = document.getElementById('pac_nombre').value.trim();
+      const pacDoc = document.getElementById('pac_documento').value.trim();
+      const pacHab = document.getElementById('pac_habitacion').value.trim();
+
+      if (!isAnon && !repNombre) {
+        showToast('Por favor ingrese el nombre de quien reporta o marque Reporte Anónimo.', 'error');
+        return;
+      }
+      if (!pacNombre) {
+        showToast('Por favor ingrese el nombre del paciente involucrado.', 'error');
+        return;
+      }
+      if (!pacDoc) {
+        showToast('Por favor ingrese el documento de identidad del paciente.', 'error');
+        return;
+      }
+      if (!pacHab) {
+        showToast('Por favor especifique la habitación o cama del paciente.', 'error');
+        return;
+      }
+
+      // Seudonimizar nombre del paciente para vistas posteriores
+      const initials = pacNombre.split(' ').map(n => n[0]).join('.').toUpperCase() + '.';
+      document.getElementById('p2_pac_badge').innerText = `Pac: ${initials} • Hab: ${pacHab}`;
+      
+      goToStep(2);
+      showToast('Paso 1 completado. Describa qué sucedió.', 'success');
+    }
+
+    function validateStep2AndNext() {
+      const servicio = document.getElementById('suceso_servicio').value;
+      const narrativa = document.getElementById('suceso_narrativa').value.trim();
+
+      if (!servicio) {
+        showToast('Por favor seleccione el servicio hospitalario donde ocurrió el suceso.', 'error');
+        return;
+      }
+      if (!narrativa || narrativa.length < 15) {
+        showToast('Por favor describa con detalle qué sucedió (mínimo 15 caracteres).', 'error');
+        return;
+      }
+
+      goToStep(3);
+      showToast('Paso 2 completado. Seleccione la tipificación y severidad.', 'success');
     }
 
     function selectTipificacion(tipoName, element) {
       selectedTipificacion = tipoName;
-      // Limpiar estilos previos en la seccion 1
       const section1Buttons = document.querySelectorAll('.grid.grid-cols-2.md\\:grid-cols-3.lg\\:grid-cols-6 > button');
       section1Buttons.forEach(btn => {
         btn.className = 'p-3 text-left rounded-lg border border-outline-variant hover:border-primary bg-surface transition-all flex flex-col justify-between';
@@ -565,7 +827,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function selectTaxonomyChip(chipName, element) {
       selectedTaxonomy = chipName;
-      // Limpiar estilos previos en la seccion 2
       const section2Buttons = document.querySelectorAll('.grid.grid-cols-2.md\\:grid-cols-4.lg\\:grid-cols-7 > button');
       section2Buttons.forEach(btn => {
         btn.className = 'p-2.5 rounded border border-outline-variant hover:border-primary text-left bg-surface';
@@ -592,11 +853,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (e) e.preventDefault();
 
       if (!selectedTipificacion) {
-        showToast('Por favor selecciona la Tipificación Taxonómica SOGCS (Paso 1).', 'error');
+        showToast('Por favor selecciona la Tipificación Taxonómica SOGCS.', 'error');
         return;
       }
       if (!selectedTaxonomy) {
-        showToast('Por favor selecciona la Categoría del Catálogo OMS (Paso 2).', 'error');
+        showToast('Por favor selecciona la Categoría del Catálogo OMS.', 'error');
         return;
       }
       if (!selectedSeverity) {
@@ -608,13 +869,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const nextNum = events.length + 92;
       const newTrz = `TRZ-2026-000${nextNum}`;
       
+      const pacNombre = document.getElementById('pac_nombre').value.trim();
+      const initials = pacNombre.split(' ').map(n => n[0]).join('.').toUpperCase() + '.';
+      const servicio = document.getElementById('suceso_servicio').value || 'Hospitalización';
+      const narrativa = document.getElementById('suceso_narrativa').value.trim();
+      const habitacion = document.getElementById('pac_habitacion').value.trim();
+      const asegurador = document.getElementById('pac_asegurador').value.trim();
+      const isAnon = document.getElementById('rep_anonimo').checked;
+      const reportante = isAnon ? 'Anónimo' : document.getElementById('rep_nombre').value.trim();
+
       const newEvent = {
         id: newTrz,
         timeAgo: "Hace 1m",
-        title: `Reporte Asistido: ${selectedTaxonomy} (${selectedSeverity})`,
-        patient: "P.T.N. (Seudónimo)",
-        service: "Urgencias / Hospitalización",
-        status: "causal",
+        title: `${selectedTaxonomy}: ${narrativa.substring(0, 60)}...`,
+        patient: initials,
+        patientFull: pacNombre,
+        document: document.getElementById('pac_tipo_doc').value + ' ' + document.getElementById('pac_documento').value,
+        age: document.getElementById('pac_edad').value,
+        sex: document.getElementById('pac_sexo').value,
+        insurer: asegurador,
+        room: habitacion,
+        narrative: narrativa,
+        reporter: reportante,
+        service: servicio,
+        status: "triaje",
         type: selectedTipificacion,
         severity: selectedSeverity,
         date: new Date().toISOString().replace('T', ' ').substring(0, 16)
@@ -623,14 +901,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       events.unshift(newEvent);
       saveStoredEvents(events);
 
-      showToast(`Reporte ${newTrz} radicado exitosamente. Abriendo Espacio Causal...`, 'success');
+      showToast(`Reporte ${newTrz} radicado exitosamente. Abriendo Consola de Triaje...`, 'success');
       setTimeout(() => {
-        window.location.href = '../analisis-causal/AnalisisCausal.html';
-      }, 900);
+        window.location.href = '../dashboard-triaje/DashboardTriaje.html';
+      }, 1000);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      // 1. Tipificación Taxonómica SOGCS (Sección 1)
+      // 1. Tipificación Taxonómica SOGCS
       document.querySelectorAll('.grid.grid-cols-2.md\\:grid-cols-3.lg\\:grid-cols-6 > button').forEach(btn => {
         btn.addEventListener('click', () => {
           const title = btn.querySelector('.text-xs')?.innerText.trim() || 'Tipo';
@@ -638,7 +916,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
 
-      // 2. Selección de Catálogo Específico OMS (Sección 2)
+      // 2. Selección de Catálogo OMS
       document.querySelectorAll('.grid.grid-cols-2.md\\:grid-cols-4.lg\\:grid-cols-7 > button').forEach(btn => {
         btn.addEventListener('click', () => {
           const title = btn.querySelector('.font-bold')?.innerText.trim() || 'Catálogo';
@@ -653,6 +931,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           selectSeverityCat(cat, btn);
         });
       });
+
+      // Pre-cargar fecha y hora actual
+      const now = new Date();
+      now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      const fechaEl = document.getElementById('suceso_fecha_hora');
+      if (fechaEl) fechaEl.value = now.toISOString().slice(0, 16);
     });
   </script>
 
