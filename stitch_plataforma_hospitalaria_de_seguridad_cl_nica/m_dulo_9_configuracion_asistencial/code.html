@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo 9: Configuración Asistencial y Parametrización — Mis Eventos RX by Quimera</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <script src="/assets/app_state.js"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-mono { font-family: 'Source Code Pro', monospace; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col antialiased">
+
+  <!-- TOP HEADER -->
+  <header class="bg-[#1E3A5F] text-white border-b border-slate-700 px-6 py-3 flex items-center justify-between sticky top-0 z-30 shadow-sm">
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-2">
+        <span class="p-2 rounded bg-white/10 text-white">
+          <span class="material-symbols-outlined text-2xl">settings_applications</span>
+        </span>
+        <div>
+          <div class="font-bold text-base tracking-tight flex items-center gap-2">
+            <span>Mis Eventos RX by Quimera</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-cyan-900 text-cyan-200 font-mono font-bold">Módulo 9</span>
+          </div>
+          <p class="text-xs text-slate-300">Configuración Asistencial • Servicios, Cargos y Profesionales</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- USER PROFILE CHIP -->
+    <div class="flex items-center gap-3">
+      <div class="pl-2 border-l border-white/20 flex items-center gap-2">
+        <div class="w-8 h-8 rounded-full bg-cyan-600 text-white flex items-center justify-center font-bold text-xs" id="userAvatar">
+          QF
+        </div>
+        <div class="text-left hidden sm:block">
+          <div class="text-xs font-semibold leading-tight" id="userNameDisplay">Químico Farmacéutico</div>
+          <div class="text-[10px] text-cyan-300">Super Usuario • Configuración</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BODY CONTENT -->
+  <div class="flex-1 flex min-h-0">
+    <!-- ASIDE NAV -->
+    <aside class="w-64 shrink-0 bg-white border-r border-slate-200 flex flex-col justify-between hidden md:flex">
+      <div class="p-3 space-y-1">
+        <div class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">Módulos del Sistema</div>
+        <a href="../dashboard-triaje/DashboardTriaje.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-medium text-xs"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>1. Triaje &amp; KPIs</span></a>
+        <a href="../wizard-reporte/WizardReporte.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-medium text-xs"><span class="material-symbols-outlined text-[18px]">assignment_add</span><span>2. Wizard Reporte</span></a>
+        <a href="../analisis-causal/AnalisisCausal.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-medium text-xs"><span class="material-symbols-outlined text-[18px]">account_tree</span><span>3. Análisis Causal</span></a>
+        <a href="../ciclo-phva/CicloPHVA.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-medium text-xs"><span class="material-symbols-outlined text-[18px]">view_kanban</span><span>4. Ciclo PHVA &amp; Mejora</span></a>
+        <a href="../radar-nlp/RadarNLP.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-medium text-xs"><span class="material-symbols-outlined text-[18px]">radar</span><span>5. Radar NLP &amp; Brotes IAAS</span></a>
+        <a href="../parametrizacion-rbac/ParametrizacionRBAC.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-medium text-xs"><span class="material-symbols-outlined text-[18px]">tune</span><span>6. Parametrización &amp; RBAC</span></a>
+        <a href="../comite-powerbi/ComitePowerBI.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-medium text-xs"><span class="material-symbols-outlined text-[18px]">insights</span><span>7. Comité 1-Click Power BI</span></a>
+        <a href="../ciberseguridad-audit/CiberseguridadAudit.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-medium text-xs"><span class="material-symbols-outlined text-[18px]">shield_lock</span><span>8. Ciberseguridad &amp; AuditLog</span></a>
+        <a href="code.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md bg-blue-100 text-blue-900 font-bold text-xs"><span class="material-symbols-outlined text-[18px]">build_circle</span><span>9. Config. Asistencial</span></a>
+      </div>
+      <div class="p-3 border-t border-slate-200 bg-slate-50 text-[11px] text-slate-500">
+        <div>Parámetros Hospitalarios</div>
+        <div class="font-bold text-slate-800">Clínica Santillana</div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONFIGURATION CONTENT -->
+    <main class="flex-1 p-6 space-y-6 max-w-7xl mx-auto w-full min-w-0">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-4 border-b border-slate-200 gap-4">
+        <div>
+          <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">Módulo 9 • Gobierno del Sistema</span>
+          <h1 class="text-2xl font-extrabold text-slate-900 mt-0.5">Configuración Asistencial del Hospital</h1>
+          <p class="text-xs text-slate-500">Parametrización dinámica de servicios hospitalarios, profesiones/cargos y directorio de profesionales para el reporte.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="restoreDefaults()" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold rounded-lg transition-colors flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]">restart_alt</span> Restaurar Valores
+          </button>
+        </div>
+      </div>
+
+      <!-- TABS DE CONFIGURACIÓN -->
+      <div class="flex border-b border-slate-200 gap-4 text-xs font-semibold">
+        <button id="tab-btn-servicios" onclick="switchTab('servicios')" class="pb-2 border-b-2 border-blue-600 text-blue-600 flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px]">domain</span>
+          <span>1. Servicios Asistenciales (<span id="count-servicios">0</span>)</span>
+        </button>
+        <button id="tab-btn-cargos" onclick="switchTab('cargos')" class="pb-2 text-slate-500 hover:text-slate-800 flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px]">badge</span>
+          <span>2. Profesiones / Cargos (<span id="count-cargos">0</span>)</span>
+        </button>
+        <button id="tab-btn-profesionales" onclick="switchTab('profesionales')" class="pb-2 text-slate-500 hover:text-slate-800 flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px]">group</span>
+          <span>3. Directorio de Profesionales (<span id="count-profesionales">0</span>)</span>
+        </button>
+      </div>
+
+      <!-- SECCIÓN 1: SERVICIOS ASISTENCIALES -->
+      <div id="tab-content-servicios" class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="text-xs text-slate-500">Servicios hospitalarios habilitados donde pueden ocurrir los eventos e incidentes clínicos.</div>
+          <button onclick="openServicioModal()" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-lg flex items-center gap-1 shadow-sm">
+            <span class="material-symbols-outlined text-[16px]">add</span> Agregar Servicio
+          </button>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-3">Código</th>
+                <th class="px-4 py-3">Nombre del Servicio</th>
+                <th class="px-4 py-3">Pabellón / Ubicación</th>
+                <th class="px-4 py-3">Camas / Capacidad</th>
+                <th class="px-4 py-3">Estado</th>
+                <th class="px-4 py-3 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="servicios-table-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 2: PROFESIONES Y CARGOS -->
+      <div id="tab-content-cargos" class="hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="text-xs text-slate-500">Roles y profesiones autorizados para el diligenciamiento del reporte asistencial.</div>
+          <button onclick="openCargoModal()" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-lg flex items-center gap-1 shadow-sm">
+            <span class="material-symbols-outlined text-[16px]">add</span> Agregar Profesión / Cargo
+          </button>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-3">Código</th>
+                <th class="px-4 py-3">Nombre del Cargo / Profesión</th>
+                <th class="px-4 py-3">Área Funcional</th>
+                <th class="px-4 py-3">Requiere Registro Profesional</th>
+                <th class="px-4 py-3">Estado</th>
+                <th class="px-4 py-3 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="cargos-table-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 3: DIRECTORIO DE PROFESIONALES -->
+      <div id="tab-content-profesionales" class="hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="text-xs text-slate-500">Personal asistencial registrado para autocompletar en el reporte identificado.</div>
+          <button onclick="openProfesionalModal()" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-lg flex items-center gap-1 shadow-sm">
+            <span class="material-symbols-outlined text-[16px]">person_add</span> Registrar Profesional
+          </button>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-3">Documento / Tarjeta</th>
+                <th class="px-4 py-3">Nombre del Profesional</th>
+                <th class="px-4 py-3">Cargo / Especialidad</th>
+                <th class="px-4 py-3">Servicio Asignado</th>
+                <th class="px-4 py-3">Correo Institucional</th>
+                <th class="px-4 py-3 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="profesionales-table-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- MODAL SERVICIO -->
+  <div id="modalServicio" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <h3 class="font-bold text-sm text-slate-900 flex items-center gap-1.5" id="modalServicioTitle">
+        <span class="material-symbols-outlined text-blue-600">domain</span> Agregar Servicio Asistencial
+      </h3>
+      <form onsubmit="saveServicio(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="editServicioId">
+        <div>
+          <label class="block font-semibold mb-1">Nombre del Servicio:</label>
+          <input type="text" id="serv_nombre" required placeholder="Ej: UCI Pediátrica" class="w-full border border-slate-300 rounded px-3 py-1.5 outline-none focus:border-blue-600">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold mb-1">Pabellón / Ubicación:</label>
+            <input type="text" id="serv_pabellon" required placeholder="Piso 3 Ala Sur" class="w-full border border-slate-300 rounded px-3 py-1.5 outline-none focus:border-blue-600">
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Capacidad Camas:</label>
+            <input type="number" id="serv_camas" required placeholder="12" class="w-full border border-slate-300 rounded px-3 py-1.5 outline-none focus:border-blue-600">
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t">
+          <button type="button" onclick="closeModal('modalServicio')" class="px-3 py-1.5 border rounded text-slate-600">Cancelar</button>
+          <button type="submit" class="px-4 py-1.5 bg-blue-600 text-white rounded font-bold">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL CARGO -->
+  <div id="modalCargo" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <h3 class="font-bold text-sm text-slate-900 flex items-center gap-1.5" id="modalCargoTitle">
+        <span class="material-symbols-outlined text-blue-600">badge</span> Agregar Cargo / Profesión
+      </h3>
+      <form onsubmit="saveCargo(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="editCargoId">
+        <div>
+          <label class="block font-semibold mb-1">Nombre del Cargo o Profesión:</label>
+          <input type="text" id="cargo_nombre" required placeholder="Ej: Fisioterapeuta Respiratorio" class="w-full border border-slate-300 rounded px-3 py-1.5 outline-none focus:border-blue-600">
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Área Funcional:</label>
+          <select id="cargo_area" class="w-full border border-slate-300 rounded px-3 py-1.5 outline-none focus:border-blue-600">
+            <option>Médica / Especialistas</option>
+            <option>Enfermería y Cuidados</option>
+            <option>Farmacia y Soporte Nutricional</option>
+            <option>Terapias y Rehabilitación</option>
+            <option>Laboratorio e Imágenes</option>
+            <option>Administrativa y Apoyo</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t">
+          <button type="button" onclick="closeModal('modalCargo')" class="px-3 py-1.5 border rounded text-slate-600">Cancelar</button>
+          <button type="submit" class="px-4 py-1.5 bg-blue-600 text-white rounded font-bold">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PROFESIONAL -->
+  <div id="modalProfesional" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <h3 class="font-bold text-sm text-slate-900 flex items-center gap-1.5" id="modalProfesionalTitle">
+        <span class="material-symbols-outlined text-blue-600">person_add</span> Registrar Profesional
+      </h3>
+      <form onsubmit="saveProfesional(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="editProfId">
+        <div>
+          <label class="block font-semibold mb-1">Nombre Completo:</label>
+          <input type="text" id="prof_nombre" required placeholder="Ej: Dr. Alejandro Morales" class="w-full border border-slate-300 rounded px-3 py-1.5 outline-none focus:border-blue-600">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold mb-1">Documento / Tarjeta Prof:</label>
+            <input type="text" id="prof_doc" required placeholder="CC 10234567" class="w-full border border-slate-300 rounded px-3 py-1.5 outline-none focus:border-blue-600">
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Cargo / Profesión:</label>
+            <select id="prof_cargo_select" class="w-full border border-slate-300 rounded px-2 py-1.5 outline-none focus:border-blue-600"></select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold mb-1">Servicio Asignado:</label>
+            <select id="prof_serv_select" class="w-full border border-slate-300 rounded px-2 py-1.5 outline-none focus:border-blue-600"></select>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Correo Institucional:</label>
+            <input type="email" id="prof_email" required placeholder="profesional@clinicasantillana.com" class="w-full border border-slate-300 rounded px-3 py-1.5 outline-none focus:border-blue-600">
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t">
+          <button type="button" onclick="closeModal('modalProfesional')" class="px-3 py-1.5 border rounded text-slate-600">Cancelar</button>
+          <button type="submit" class="px-4 py-1.5 bg-blue-600 text-white rounded font-bold">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Inicializar datos maestros en localStorage
+    const DEFAULT_SERVICIOS = [
+      { id: "SRV-01", nombre: "UCI Adultos", pabellon: "Piso 3 Torre Alta", camas: 24, estado: "Activo" },
+      { id: "SRV-02", nombre: "Quirófanos Centrales", pabellon: "Piso 2 Quirúrgico", camas: 8, estado: "Activo" },
+      { id: "SRV-03", nombre: "Urgencias y Reanimación", pabellon: "Piso 1 Urgencias", camas: 35, estado: "Activo" },
+      { id: "SRV-04", nombre: "Hospitalización Piso 4", pabellon: "Piso 4 Hospitalización", camas: 42, estado: "Activo" },
+      { id: "SRV-05", nombre: "Farmacia Satélite", pabellon: "Piso 3 Mezclas", camas: 0, estado: "Activo" },
+      { id: "SRV-06", nombre: "Ginecoobstetricia y Partos", pabellon: "Piso 2 Materno", camas: 18, estado: "Activo" }
+    ];
+
+    const DEFAULT_CARGOS = [
+      { id: "CRG-01", nombre: "Médico Especialista / Cirujano", area: "Médica / Especialistas", regProf: "Sí", estado: "Activo" },
+      { id: "CRG-02", nombre: "Médico General / Urgenciólogo", area: "Médica / Especialistas", regProf: "Sí", estado: "Activo" },
+      { id: "CRG-03", nombre: "Enfermera Jefe (Líder de Turno)", area: "Enfermería y Cuidados", regProf: "Sí", estado: "Activo" },
+      { id: "CRG-04", nombre: "Auxiliar de Enfermería", area: "Enfermería y Cuidados", regProf: "Sí", estado: "Activo" },
+      { id: "CRG-05", nombre: "Químico Farmacéutico", area: "Farmacia y Soporte Nutricional", regProf: "Sí", estado: "Activo" },
+      { id: "CRG-06", nombre: "Instrumentador Quirúrgico", area: "Quirófano / Procedimientos", regProf: "Sí", estado: "Activo" },
+      { id: "CRG-07", nombre: "Terapeuta Respiratorio / Fisioterapia", area: "Terapias y Rehabilitación", regProf: "Sí", estado: "Activo" }
+    ];
+
+    const DEFAULT_PROFESIONALES = [
+      { id: "PRF-01", doc: "CC 10204918", nombre: "Dr. Carlos Restrepo", cargo: "Médico Especialista / Cirujano", servicio: "Quirófanos Centrales", email: "crestrepo@clinicasantillana.com" },
+      { id: "PRF-02", doc: "CC 43901822", nombre: "Lic. Laura Mejía", cargo: "Enfermera Jefe (Líder de Turno)", servicio: "UCI Adultos", email: "lmejia@clinicasantillana.com" },
+      { id: "PRF-03", doc: "CC 79811234", nombre: "Q.F. Mauricio Suaza", cargo: "Químico Farmacéutico", servicio: "Farmacia Satélite", email: "quimicofarmaceutico@clinicasantillana.com" },
+      { id: "PRF-04", doc: "CC 52899014", nombre: "Enf. Marcela Gómez", cargo: "Auxiliar de Enfermería", servicio: "Hospitalización Piso 4", email: "mgomez@clinicasantillana.com" }
+    ];
+
+    function getParamData(key, defaults) {
+      const stored = localStorage.getItem('quimera_' + key);
+      if (!stored) {
+        localStorage.setItem('quimera_' + key, JSON.stringify(defaults));
+        return defaults;
+      }
+      return JSON.parse(stored);
+    }
+
+    function saveParamData(key, data) {
+      localStorage.setItem('quimera_' + key, JSON.stringify(data));
+    }
+
+    function switchTab(tab) {
+      ['servicios', 'cargos', 'profesionales'].forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const content = document.getElementById(`tab-content-${t}`);
+        if (t === tab) {
+          btn.className = 'pb-2 border-b-2 border-blue-600 text-blue-600 flex items-center gap-1.5';
+          content.classList.remove('hidden');
+        } else {
+          btn.className = 'pb-2 text-slate-500 hover:text-slate-800 flex items-center gap-1.5';
+          content.classList.add('hidden');
+        }
+      });
+    }
+
+    function renderAll() {
+      renderServicios();
+      renderCargos();
+      renderProfesionales();
+    }
+
+    function renderServicios() {
+      const data = getParamData('servicios', DEFAULT_SERVICIOS);
+      document.getElementById('count-servicios').innerText = data.length;
+      const tbody = document.getElementById('servicios-table-body');
+      tbody.innerHTML = data.map(s => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-2.5 font-mono font-bold text-slate-700">${s.id}</td>
+          <td class="px-4 py-2.5 font-bold text-slate-900">${s.nombre}</td>
+          <td class="px-4 py-2.5 text-slate-600">${s.pabellon}</td>
+          <td class="px-4 py-2.5 font-mono">${s.camas} camas</td>
+          <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">${s.estado}</span></td>
+          <td class="px-4 py-2.5 text-right space-x-1">
+            <button onclick="editServicio('${s.id}')" class="p-1 text-blue-600 hover:bg-slate-200 rounded" title="Editar"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+            <button onclick="deleteServicio('${s.id}')" class="p-1 text-rose-600 hover:bg-slate-200 rounded" title="Eliminar"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderCargos() {
+      const data = getParamData('cargos', DEFAULT_CARGOS);
+      document.getElementById('count-cargos').innerText = data.length;
+      const tbody = document.getElementById('cargos-table-body');
+      tbody.innerHTML = data.map(c => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-2.5 font-mono font-bold text-slate-700">${c.id}</td>
+          <td class="px-4 py-2.5 font-bold text-slate-900">${c.nombre}</td>
+          <td class="px-4 py-2.5 text-slate-600">${c.area}</td>
+          <td class="px-4 py-2.5 text-slate-600 font-semibold">${c.regProf}</td>
+          <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">${c.estado}</span></td>
+          <td class="px-4 py-2.5 text-right space-x-1">
+            <button onclick="editCargo('${c.id}')" class="p-1 text-blue-600 hover:bg-slate-200 rounded" title="Editar"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+            <button onclick="deleteCargo('${c.id}')" class="p-1 text-rose-600 hover:bg-slate-200 rounded" title="Eliminar"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderProfesionales() {
+      const data = getParamData('profesionales', DEFAULT_PROFESIONALES);
+      document.getElementById('count-profesionales').innerText = data.length;
+      const tbody = document.getElementById('profesionales-table-body');
+      tbody.innerHTML = data.map(p => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-2.5 font-mono font-bold text-slate-700">${p.doc}</td>
+          <td class="px-4 py-2.5 font-bold text-slate-900">${p.nombre}</td>
+          <td class="px-4 py-2.5 text-slate-600">${p.cargo}</td>
+          <td class="px-4 py-2.5 text-blue-700 font-semibold">${p.servicio}</td>
+          <td class="px-4 py-2.5 text-slate-500">${p.email}</td>
+          <td class="px-4 py-2.5 text-right space-x-1">
+            <button onclick="editProfesional('${p.id}')" class="p-1 text-blue-600 hover:bg-slate-200 rounded" title="Editar"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+            <button onclick="deleteProfesional('${p.id}')" class="p-1 text-rose-600 hover:bg-slate-200 rounded" title="Eliminar"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // Funciones Servicios
+    function openServicioModal() {
+      document.getElementById('editServicioId').value = '';
+      document.getElementById('serv_nombre').value = '';
+      document.getElementById('serv_pabellon').value = '';
+      document.getElementById('serv_camas').value = '';
+      document.getElementById('modalServicio').classList.remove('hidden');
+    }
+    function saveServicio(e) {
+      e.preventDefault();
+      const id = document.getElementById('editServicioId').value;
+      const nombre = document.getElementById('serv_nombre').value.trim();
+      const pabellon = document.getElementById('serv_pabellon').value.trim();
+      const camas = parseInt(document.getElementById('serv_camas').value) || 0;
+      let data = getParamData('servicios', DEFAULT_SERVICIOS);
+      if (id) {
+        data = data.map(s => s.id === id ? { ...s, nombre, pabellon, camas } : s);
+      } else {
+        data.push({ id: `SRV-0${data.length + 1}`, nombre, pabellon, camas, estado: 'Activo' });
+      }
+      saveParamData('servicios', data);
+      closeModal('modalServicio');
+      renderServicios();
+      showToast('Servicio asistencial guardado con éxito', 'success');
+    }
+    function editServicio(id) {
+      const data = getParamData('servicios', DEFAULT_SERVICIOS);
+      const s = data.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById('editServicioId').value = s.id;
+      document.getElementById('serv_nombre').value = s.nombre;
+      document.getElementById('serv_pabellon').value = s.pabellon;
+      document.getElementById('serv_camas').value = s.camas;
+      document.getElementById('modalServicio').classList.remove('hidden');
+    }
+    function deleteServicio(id) {
+      if (confirm('¿Desea retirar este servicio asistencial?')) {
+        let data = getParamData('servicios', DEFAULT_SERVICIOS);
+        data = data.filter(x => x.id !== id);
+        saveParamData('servicios', data);
+        renderServicios();
+        showToast('Servicio eliminado', 'info');
+      }
+    }
+
+    // Funciones Cargos
+    function openCargoModal() {
+      document.getElementById('editCargoId').value = '';
+      document.getElementById('cargo_nombre').value = '';
+      document.getElementById('modalCargo').classList.remove('hidden');
+    }
+    function saveCargo(e) {
+      e.preventDefault();
+      const id = document.getElementById('editCargoId').value;
+      const nombre = document.getElementById('cargo_nombre').value.trim();
+      const area = document.getElementById('cargo_area').value;
+      let data = getParamData('cargos', DEFAULT_CARGOS);
+      if (id) {
+        data = data.map(c => c.id === id ? { ...c, nombre, area } : c);
+      } else {
+        data.push({ id: `CRG-0${data.length + 1}`, nombre, area, regProf: 'Sí', estado: 'Activo' });
+      }
+      saveParamData('cargos', data);
+      closeModal('modalCargo');
+      renderCargos();
+      showToast('Cargo / Profesión guardado', 'success');
+    }
+    function editCargo(id) {
+      const data = getParamData('cargos', DEFAULT_CARGOS);
+      const c = data.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('editCargoId').value = c.id;
+      document.getElementById('cargo_nombre').value = c.nombre;
+      document.getElementById('cargo_area').value = c.area;
+      document.getElementById('modalCargo').classList.remove('hidden');
+    }
+    function deleteCargo(id) {
+      if (confirm('¿Desea retirar este cargo?')) {
+        let data = getParamData('cargos', DEFAULT_CARGOS);
+        data = data.filter(x => x.id !== id);
+        saveParamData('cargos', data);
+        renderCargos();
+        showToast('Cargo retirado', 'info');
+      }
+    }
+
+    // Funciones Profesionales
+    function populateProfSelects() {
+      const cargos = getParamData('cargos', DEFAULT_CARGOS);
+      const servicios = getParamData('servicios', DEFAULT_SERVICIOS);
+      document.getElementById('prof_cargo_select').innerHTML = cargos.map(c => `<option>${c.nombre}</option>`).join('');
+      document.getElementById('prof_serv_select').innerHTML = servicios.map(s => `<option>${s.nombre}</option>`).join('');
+    }
+    function openProfesionalModal() {
+      populateProfSelects();
+      document.getElementById('editProfId').value = '';
+      document.getElementById('prof_nombre').value = '';
+      document.getElementById('prof_doc').value = '';
+      document.getElementById('prof_email').value = '';
+      document.getElementById('modalProfesional').classList.remove('hidden');
+    }
+    function saveProfesional(e) {
+      e.preventDefault();
+      const id = document.getElementById('editProfId').value;
+      const nombre = document.getElementById('prof_nombre').value.trim();
+      const doc = document.getElementById('prof_doc').value.trim();
+      const cargo = document.getElementById('prof_cargo_select').value;
+      const servicio = document.getElementById('prof_serv_select').value;
+      const email = document.getElementById('prof_email').value.trim();
+      let data = getParamData('profesionales', DEFAULT_PROFESIONALES);
+      if (id) {
+        data = data.map(p => p.id === id ? { ...p, nombre, doc, cargo, servicio, email } : p);
+      } else {
+        data.push({ id: `PRF-0${data.length + 1}`, doc, nombre, cargo, servicio, email });
+      }
+      saveParamData('profesionales', data);
+      closeModal('modalProfesional');
+      renderProfesionales();
+      showToast('Profesional registrado correctamente', 'success');
+    }
+    function editProfesional(id) {
+      populateProfSelects();
+      const data = getParamData('profesionales', DEFAULT_PROFESIONALES);
+      const p = data.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('editProfId').value = p.id;
+      document.getElementById('prof_nombre').value = p.nombre;
+      document.getElementById('prof_doc').value = p.doc;
+      document.getElementById('prof_cargo_select').value = p.cargo;
+      document.getElementById('prof_serv_select').value = p.servicio;
+      document.getElementById('prof_email').value = p.email;
+      document.getElementById('modalProfesional').classList.remove('hidden');
+    }
+    function deleteProfesional(id) {
+      if (confirm('¿Desea eliminar a este profesional del directorio?')) {
+        let data = getParamData('profesionales', DEFAULT_PROFESIONALES);
+        data = data.filter(x => x.id !== id);
+        saveParamData('profesionales', data);
+        renderProfesionales();
+        showToast('Profesional retirado', 'info');
+      }
+    }
+
+    function restoreDefaults() {
+      if (confirm('¿Restablecer servicios, cargos y profesionales a los valores predeterminados?')) {
+        localStorage.removeItem('quimera_servicios');
+        localStorage.removeItem('quimera_cargos');
+        localStorage.removeItem('quimera_profesionales');
+        renderAll();
+        showToast('Configuración restablecida a valores estándar', 'success');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+
+  <!-- CLINICAL FOOTER -->
+  <footer class="bg-white border-t border-slate-200 px-6 py-3 text-xs text-slate-500 flex items-center justify-between">
+    <span>© 2026 Mis Eventos RX by Quimera • Clínica Santillana</span>
+    <span class="text-emerald-600 font-semibold flex items-center gap-1">
+      <span class="material-symbols-outlined text-[14px]">verified</span> Parametrización Asistencial Activa
+    </span>
+  </footer>
+
+</body>
+</html>
