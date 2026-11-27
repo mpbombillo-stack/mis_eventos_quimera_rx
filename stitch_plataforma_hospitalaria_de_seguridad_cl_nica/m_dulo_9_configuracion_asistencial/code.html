@@ -8,6 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
   <script src="/assets/app_state.js"></script>
+  <script src="/assets/diccionario_maestro.js"></script>
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
     .font-mono { font-family: 'Source Code Pro', monospace; }
@@ -279,25 +280,39 @@
   </div>
 
   <script>
-    // Inicializar datos maestros en localStorage
-    const DEFAULT_SERVICIOS = [
-      { id: "SRV-01", nombre: "UCI Adultos", pabellon: "Piso 3 Torre Alta", camas: 24, estado: "Activo" },
-      { id: "SRV-02", nombre: "Quirófanos Centrales", pabellon: "Piso 2 Quirúrgico", camas: 8, estado: "Activo" },
-      { id: "SRV-03", nombre: "Urgencias y Reanimación", pabellon: "Piso 1 Urgencias", camas: 35, estado: "Activo" },
-      { id: "SRV-04", nombre: "Hospitalización Piso 4", pabellon: "Piso 4 Hospitalización", camas: 42, estado: "Activo" },
-      { id: "SRV-05", nombre: "Farmacia Satélite", pabellon: "Piso 3 Mezclas", camas: 0, estado: "Activo" },
-      { id: "SRV-06", nombre: "Ginecoobstetricia y Partos", pabellon: "Piso 2 Materno", camas: 18, estado: "Activo" }
-    ];
+    // Inicializar datos maestros en localStorage alineados con GIC-SGP-FR-050
+    const DEFAULT_SERVICIOS = (window.DICCIONARIO_CLINICO && window.DICCIONARIO_CLINICO.unidades_atencion) ?
+      window.DICCIONARIO_CLINICO.unidades_atencion.map((u, i) => ({
+        id: `SRV-0${i + 1}`,
+        nombre: u,
+        pabellon: u.includes('UCI') ? 'Pabellón Crítico' : (u.includes('CIRUGIA') ? 'Bloque Quirúrgico' : 'Área Asistencial'),
+        camas: u.includes('CONSULTA') || u.includes('FARMACIA') || u.includes('LABORATORIO') ? 0 : 20,
+        estado: 'Activo'
+      })) : [
+        { id: "SRV-01", nombre: "UCI Adultos", pabellon: "Piso 3 Torre Alta", camas: 24, estado: "Activo" },
+        { id: "SRV-02", nombre: "Quirófanos Centrales", pabellon: "Piso 2 Quirúrgico", camas: 8, estado: "Activo" },
+        { id: "SRV-03", nombre: "Urgencias y Reanimación", pabellon: "Piso 1 Urgencias", camas: 35, estado: "Activo" },
+        { id: "SRV-04", nombre: "Hospitalización Piso 4", pabellon: "Piso 4 Hospitalización", camas: 42, estado: "Activo" },
+        { id: "SRV-05", nombre: "Farmacia Satélite", pabellon: "Piso 3 Mezclas", camas: 0, estado: "Activo" },
+        { id: "SRV-06", nombre: "Ginecoobstetricia y Partos", pabellon: "Piso 2 Materno", camas: 18, estado: "Activo" }
+      ];
 
-    const DEFAULT_CARGOS = [
-      { id: "CRG-01", nombre: "Médico Especialista / Cirujano", area: "Médica / Especialistas", regProf: "Sí", estado: "Activo" },
-      { id: "CRG-02", nombre: "Médico General / Urgenciólogo", area: "Médica / Especialistas", regProf: "Sí", estado: "Activo" },
-      { id: "CRG-03", nombre: "Enfermera Jefe (Líder de Turno)", area: "Enfermería y Cuidados", regProf: "Sí", estado: "Activo" },
-      { id: "CRG-04", nombre: "Auxiliar de Enfermería", area: "Enfermería y Cuidados", regProf: "Sí", estado: "Activo" },
-      { id: "CRG-05", nombre: "Químico Farmacéutico", area: "Farmacia y Soporte Nutricional", regProf: "Sí", estado: "Activo" },
-      { id: "CRG-06", nombre: "Instrumentador Quirúrgico", area: "Quirófano / Procedimientos", regProf: "Sí", estado: "Activo" },
-      { id: "CRG-07", nombre: "Terapeuta Respiratorio / Fisioterapia", area: "Terapias y Rehabilitación", regProf: "Sí", estado: "Activo" }
-    ];
+    const DEFAULT_CARGOS = (window.DICCIONARIO_CLINICO && window.DICCIONARIO_CLINICO.cargos_oficiales) ?
+      window.DICCIONARIO_CLINICO.cargos_oficiales.map((c, i) => ({
+        id: `CRG-${String(i + 1).padStart(2, '0')}`,
+        nombre: c,
+        area: c.includes('MEDICO') ? 'Médica / Especialistas' : (c.includes('ENFERM') ? 'Enfermería y Cuidados' : (c.includes('FARMAC') ? 'Farmacia / Suministros' : 'Asistencial General')),
+        regProf: 'Sí',
+        estado: 'Activo'
+      })) : [
+        { id: "CRG-01", nombre: "Médico Especialista / Cirujano", area: "Médica / Especialistas", regProf: "Sí", estado: "Activo" },
+        { id: "CRG-02", nombre: "Médico General / Urgenciólogo", area: "Médica / Especialistas", regProf: "Sí", estado: "Activo" },
+        { id: "CRG-03", nombre: "Enfermera Jefe (Líder de Turno)", area: "Enfermería y Cuidados", regProf: "Sí", estado: "Activo" },
+        { id: "CRG-04", nombre: "Auxiliar de Enfermería", area: "Enfermería y Cuidados", regProf: "Sí", estado: "Activo" },
+        { id: "CRG-05", nombre: "Químico Farmacéutico", area: "Farmacia y Soporte Nutricional", regProf: "Sí", estado: "Activo" },
+        { id: "CRG-06", nombre: "Instrumentador Quirúrgico", area: "Quirófano / Procedimientos", regProf: "Sí", estado: "Activo" },
+        { id: "CRG-07", nombre: "Terapeuta Respiratorio / Fisioterapia", area: "Terapias y Rehabilitación", regProf: "Sí", estado: "Activo" }
+      ];
 
     const DEFAULT_PROFESIONALES = [
       { id: "PRF-01", doc: "CC 10204918", nombre: "Dr. Carlos Restrepo", cargo: "Médico Especialista / Cirujano", servicio: "Quirófanos Centrales", email: "crestrepo@clinicasantillana.com" },

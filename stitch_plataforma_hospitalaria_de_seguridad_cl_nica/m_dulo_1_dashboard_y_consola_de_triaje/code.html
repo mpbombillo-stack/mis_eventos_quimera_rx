@@ -113,6 +113,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </style>
   <script src="/assets/app_state.js"></script>
+  <script src="/assets/diccionario_maestro.js"></script>
 </head>
 <body class="bg-surface-variant text-on-surface font-body min-h-[1024px] flex flex-col antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
@@ -343,11 +344,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <select id="quimera-service-select" onchange="filterDashboardCards()" class="text-xs bg-surface-variant border border-outline-variant rounded-md py-1.5 px-2.5 text-on-surface font-label">
             <option value="ALL">Todos los Servicios</option>
-            <option value="UCI">UCI Adultos</option>
-            <option value="Quirófano">Quirófanos Centrales</option>
-            <option value="Urgencias">Urgencias Alta Complejidad</option>
-            <option value="Farmacia">Farmacia Satélite</option>
-            <option value="Hospitalización">Hospitalización Piso 4</option>
           </select>
           <button type="button" onclick="resetFilters()" title="Restablecer Filtros" class="p-1.5 rounded border border-outline-variant hover:bg-surface-variant text-on-surface-variant">
             <span class="material-symbols-outlined text-[18px]">filter_list_off</span>
@@ -790,10 +786,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div>
           <label class="block font-semibold text-on-surface mb-1">Clasificación Taxonómica SOGCS:</label>
           <select id="modalEventClassification" class="w-full bg-surface border border-outline-variant rounded px-3 py-2 text-on-surface text-xs outline-none focus:border-primary">
-            <option value="Evento Adverso Prevenible">Evento Adverso Prevenible (Falla en barreras)</option>
-            <option value="Evento Adverso No Prevenible">Evento Adverso No Prevenible (Complicación esperada)</option>
-            <option value="Incidente / Near Miss">Incidente / Casi-Falla (Sin daño al paciente)</option>
-            <option value="Indicio Inseguro">Indicio Inseguro (Alerta preventiva)</option>
+            <option value="">Seleccione clasificación del suceso...</option>
           </select>
         </div>
 
@@ -1051,8 +1044,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       showToast('Filtros restablecidos', 'info');
     }
 
+    // Cargar listas maestras dinámicamente desde el diccionario institucional GIC-SGP-FR-050
+    function populateTriajeDropdowns() {
+      if (!window.DICCIONARIO_CLINICO) return;
+
+      // 1. Selector de filtro por Servicio
+      const svcSelect = document.getElementById('quimera-service-select');
+      if (svcSelect && window.DICCIONARIO_CLINICO.unidades_atencion) {
+        svcSelect.innerHTML = '<option value="ALL">Todos los Servicios</option>' +
+          window.DICCIONARIO_CLINICO.unidades_atencion.map(u => `<option value="${u}">${u}</option>`).join('');
+      }
+
+      // 2. Selector de clasificación en modal Triaje
+      const classSelect = document.getElementById('modalEventClassification');
+      if (classSelect && window.DICCIONARIO_CLINICO.clasificaciones_suceso) {
+        classSelect.innerHTML = '<option value="">Seleccione clasificación del suceso...</option>' +
+          window.DICCIONARIO_CLINICO.clasificaciones_suceso.map(c => `<option value="${c}">${c}</option>`).join('');
+      }
+
+      // 3. Selector de Servicio en modal de edición
+      const editSvc = document.getElementById('edit_trz_servicio');
+      if (editSvc && window.DICCIONARIO_CLINICO.unidades_atencion) {
+        editSvc.innerHTML = window.DICCIONARIO_CLINICO.unidades_atencion.map(u => `<option value="${u}">${u}</option>`).join('');
+      }
+
+      // 4. Selector de Clasificación en modal de edición
+      const editTipo = document.getElementById('edit_trz_tipo');
+      if (editTipo && window.DICCIONARIO_CLINICO.clasificaciones_suceso) {
+        editTipo.innerHTML = window.DICCIONARIO_CLINICO.clasificaciones_suceso.map(c => `<option value="${c}">${c}</option>`).join('');
+      }
+    }
+
     // Convertir enlaces 'Triar →' en botones interactivos y agregar botón de Edición
     document.addEventListener('DOMContentLoaded', () => {
+      populateTriajeDropdowns();
       // Inyectar botón de edición en cada tarjeta Kanban
       document.querySelectorAll('.grid.grid-cols-1.md\\:grid-cols-3.lg\\:grid-cols-5 > div .space-y-3 > div').forEach(card => {
         const header = card.querySelector('.flex.items-center.justify-between');

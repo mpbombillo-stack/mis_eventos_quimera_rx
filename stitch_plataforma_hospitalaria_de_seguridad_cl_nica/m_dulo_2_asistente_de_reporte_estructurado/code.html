@@ -113,6 +113,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </style>
   <script src="/assets/app_state.js"></script>
+  <script src="/assets/diccionario_maestro.js"></script>
 </head>
 <body class="bg-surface-variant text-on-surface font-body min-h-[1024px] flex flex-col antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
@@ -293,8 +294,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <input type="text" id="rep_nombre" placeholder="Ej: Lic. Marcela Gómez" class="w-full bg-surface border border-outline-variant rounded px-3 py-2 text-on-surface outline-none focus:border-primary">
             </div>
             <div>
-              <label class="block font-semibold text-on-surface mb-1">Cargo / Servicio del Reportante:</label>
-              <input type="text" id="rep_cargo" placeholder="Ej: Enfermera Jefe - UCI Adultos" class="w-full bg-surface border border-outline-variant rounded px-3 py-2 text-on-surface outline-none focus:border-primary">
+              <label class="block font-semibold text-on-surface mb-1">Cargo / Profesión del Reportante:</label>
+              <select id="rep_cargo" class="w-full bg-surface border border-outline-variant rounded px-3 py-2 text-on-surface outline-none focus:border-primary font-medium">
+                <option value="">Seleccione el cargo o profesión...</option>
+              </select>
             </div>
           </div>
           <div id="anonimo_notice" class="hidden p-2 rounded bg-amber-50 text-amber-800 border border-amber-200 text-xs flex items-center gap-2">
@@ -348,7 +351,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <div>
               <label class="block font-semibold text-on-surface mb-1">Asegurador / EPS:</label>
-              <input type="text" id="pac_asegurador" placeholder="Ej: Sura, Sanitas, Compensar" class="w-full bg-surface border border-outline-variant rounded px-3 py-2 text-on-surface outline-none focus:border-primary">
+              <select id="pac_asegurador" class="w-full bg-surface border border-outline-variant rounded px-3 py-2 text-on-surface outline-none focus:border-primary font-medium">
+                <option value="">Seleccione Aseguradora / EPS...</option>
+              </select>
             </div>
 
             <div>
@@ -383,16 +388,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <input type="datetime-local" id="suceso_fecha_hora" class="w-full bg-surface border border-outline-variant rounded px-3 py-2 text-on-surface outline-none focus:border-primary font-mono">
           </div>
           <div>
-            <label class="block font-semibold text-on-surface mb-1">Servicio Hospitalario donde ocurrió:</label>
+            <label class="block font-semibold text-on-surface mb-1">Unidad de Atención / Servicio donde ocurrió:</label>
             <select id="suceso_servicio" class="w-full bg-surface border border-outline-variant rounded px-3 py-2 text-on-surface outline-none focus:border-primary font-medium">
-              <option value="">Seleccione el servicio...</option>
-              <option value="UCI Adultos">UCI Adultos</option>
-              <option value="Quirófano">Quirófano / Cirugía</option>
-              <option value="Urgencias">Urgencias</option>
-              <option value="Hospitalización">Hospitalización Adultos</option>
-              <option value="Pediatría">Pediatría / Neonatos</option>
-              <option value="Farmacia Satélite">Farmacia Satélite</option>
-              <option value="Laboratorio Clínico">Laboratorio Clínico</option>
+              <option value="">Seleccione la unidad de atención...</option>
             </select>
           </div>
         </div>
@@ -1163,7 +1161,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }, 1000);
     }
 
+    function populateDropdownsFromDictionary() {
+      const dict = window.DICCIONARIO_CLINICO;
+      if (!dict) return;
+
+      // 1. Cargos Oficiales
+      const repCargoSelect = document.getElementById('rep_cargo');
+      if (repCargoSelect && dict.cargos_oficiales) {
+        repCargoSelect.innerHTML = '<option value="">Seleccione el cargo o profesión...</option>' + 
+          dict.cargos_oficiales.map(c => `<option value="${c}">${c}</option>`).join('');
+      }
+
+      // 2. Aseguradoras / EPS
+      const pacAseguradorSelect = document.getElementById('pac_asegurador');
+      if (pacAseguradorSelect && dict.aseguradoras) {
+        pacAseguradorSelect.innerHTML = '<option value="">Seleccione Aseguradora / EPS...</option>' + 
+          dict.aseguradoras.map(a => `<option value="${a}">${a}</option>`).join('');
+      }
+
+      // 3. Unidades de Atencion / Servicios
+      const sucesoServicioSelect = document.getElementById('suceso_servicio');
+      if (sucesoServicioSelect && dict.unidades_atencion) {
+        sucesoServicioSelect.innerHTML = '<option value="">Seleccione la unidad de atención...</option>' + 
+          dict.unidades_atencion.map(u => `<option value="${u}">${u}</option>`).join('');
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+      populateDropdownsFromDictionary();
       // 1. Tipificación Taxonómica SOGCS
       document.querySelectorAll('.grid.grid-cols-2.md\\:grid-cols-3.lg\\:grid-cols-6 > button').forEach(btn => {
         btn.addEventListener('click', () => {
