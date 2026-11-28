@@ -1168,27 +1168,47 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function populateDropdownsFromDictionary() {
       const dict = window.DICCIONARIO_CLINICO;
-      if (!dict) return;
 
-      // 1. Cargos Oficiales
+      // 1. Cargos Oficiales (ordenados alfabéticamente)
       const repCargoSelect = document.getElementById('rep_cargo');
-      if (repCargoSelect && dict.cargos_oficiales) {
+      if (repCargoSelect) {
+        let cargos = [];
+        if (dict && dict.cargos_oficiales) {
+          cargos = [...dict.cargos_oficiales];
+        } else {
+          const stored = localStorage.getItem('quimera_cargos');
+          if (stored) {
+            try { cargos = JSON.parse(stored).map(c => c.nombre); } catch(e) {}
+          }
+        }
+        cargos.sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }));
         repCargoSelect.innerHTML = '<option value="">Seleccione el cargo o profesión...</option>' + 
-          dict.cargos_oficiales.map(c => `<option value="${c}">${c}</option>`).join('');
+          cargos.map(c => `<option value="${c}">${c}</option>`).join('');
       }
 
-      // 2. Aseguradoras / EPS
+      // 2. Aseguradoras / EPS (ordenadas alfabéticamente)
       const pacAseguradorSelect = document.getElementById('pac_asegurador');
-      if (pacAseguradorSelect && dict.aseguradoras) {
+      if (pacAseguradorSelect && dict && dict.aseguradoras) {
+        const aseguradoras = [...dict.aseguradoras].sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }));
         pacAseguradorSelect.innerHTML = '<option value="">Seleccione Aseguradora / EPS...</option>' + 
-          dict.aseguradoras.map(a => `<option value="${a}">${a}</option>`).join('');
+          aseguradoras.map(a => `<option value="${a}">${a}</option>`).join('');
       }
 
-      // 3. Unidades de Atencion / Servicios
+      // 3. Unidades de Atencion / Servicios (ordenadas alfabéticamente)
       const sucesoServicioSelect = document.getElementById('suceso_servicio');
-      if (sucesoServicioSelect && dict.unidades_atencion) {
+      if (sucesoServicioSelect) {
+        let servicios = [];
+        if (dict && dict.unidades_atencion) {
+          servicios = [...dict.unidades_atencion];
+        } else {
+          const stored = localStorage.getItem('quimera_servicios');
+          if (stored) {
+            try { servicios = JSON.parse(stored).map(s => s.nombre); } catch(e) {}
+          }
+        }
+        servicios.sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }));
         sucesoServicioSelect.innerHTML = '<option value="">Seleccione la unidad de atención...</option>' + 
-          dict.unidades_atencion.map(u => `<option value="${u}">${u}</option>`).join('');
+          servicios.map(u => `<option value="${u}">${u}</option>`).join('');
       }
     }
 

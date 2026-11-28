@@ -294,12 +294,12 @@
         <div>
           <label class="block font-semibold mb-1">Área Funcional:</label>
           <select id="cargo_area" class="w-full border border-slate-300 rounded px-3 py-1.5 outline-none focus:border-blue-600">
-            <option>Médica / Especialistas</option>
+            <option>Administrativa y Apoyo</option>
             <option>Enfermería y Cuidados</option>
             <option>Farmacia y Soporte Nutricional</option>
-            <option>Terapias y Rehabilitación</option>
             <option>Laboratorio e Imágenes</option>
-            <option>Administrativa y Apoyo</option>
+            <option>Médica / Especialistas</option>
+            <option>Terapias y Rehabilitación</option>
           </select>
         </div>
         <div class="flex justify-end gap-2 pt-2 border-t">
@@ -430,7 +430,9 @@
     }
 
     function renderSedes() {
-      const data = getParamData('sedes', DEFAULT_SEDES);
+      const data = getParamData('sedes', DEFAULT_SEDES)
+        .slice()
+        .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', { sensitivity: 'base' }));
       document.getElementById('count-sedes').innerText = data.length;
       const tbody = document.getElementById('sedes-table-body');
       tbody.innerHTML = data.map(s => `
@@ -449,7 +451,9 @@
     }
 
     function renderServicios() {
-      const data = getParamData('servicios', DEFAULT_SERVICIOS);
+      const data = getParamData('servicios', DEFAULT_SERVICIOS)
+        .slice()
+        .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', { sensitivity: 'base' }));
       document.getElementById('count-servicios').innerText = data.length;
       const tbody = document.getElementById('servicios-table-body');
       tbody.innerHTML = data.map(s => `
@@ -468,7 +472,9 @@
     }
 
     function renderCargos() {
-      const data = getParamData('cargos', DEFAULT_CARGOS);
+      const data = getParamData('cargos', DEFAULT_CARGOS)
+        .slice()
+        .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', { sensitivity: 'base' }));
       document.getElementById('count-cargos').innerText = data.length;
       const tbody = document.getElementById('cargos-table-body');
       tbody.innerHTML = data.map(c => `
@@ -487,7 +493,9 @@
     }
 
     function renderProfesionales() {
-      const data = getParamData('profesionales', DEFAULT_PROFESIONALES);
+      const data = getParamData('profesionales', DEFAULT_PROFESIONALES)
+        .slice()
+        .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', { sensitivity: 'base' }));
       document.getElementById('count-profesionales').innerText = data.length;
       const tbody = document.getElementById('profesionales-table-body');
       tbody.innerHTML = data.map(p => `
@@ -647,8 +655,12 @@
 
     // Funciones Profesionales
     function populateProfSelects() {
-      const cargos = getParamData('cargos', DEFAULT_CARGOS);
-      const servicios = getParamData('servicios', DEFAULT_SERVICIOS);
+      const cargos = getParamData('cargos', DEFAULT_CARGOS)
+        .slice()
+        .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', { sensitivity: 'base' }));
+      const servicios = getParamData('servicios', DEFAULT_SERVICIOS)
+        .slice()
+        .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', { sensitivity: 'base' }));
       document.getElementById('prof_cargo_select').innerHTML = cargos.map(c => `<option>${c.nombre}</option>`).join('');
       document.getElementById('prof_serv_select').innerHTML = servicios.map(s => `<option>${s.nombre}</option>`).join('');
     }

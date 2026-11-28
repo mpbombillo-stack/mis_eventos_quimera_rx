@@ -362,22 +362,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </select>
           <select id="quimera-type-select" onchange="filterDashboardCards()" class="text-xs bg-surface-variant border border-outline-variant rounded-md py-1.5 px-2.5 text-on-surface font-label max-w-[200px] truncate" title="Filtrar por tipología del evento">
             <option value="ALL">Todos los Tipos de Eventos</option>
+            <option value="CANCELACIÓN QUIRÚRGICA">CANCELACIÓN QUIRÚRGICA</option>
+            <option value="CANCELACIÓN QUIRÚRGICA / CASA COMERCIAL">CANCELACIÓN QUIRÚRGICA / CASA COMERCIAL</option>
+            <option value="CANCELACIÓN QUIRÚRGICA / ESPECIALISTA">CANCELACIÓN QUIRÚRGICA / ESPECIALISTA</option>
+            <option value="CANCELACIÓN QUIRÚRGICA / INSTITUCIÓN">CANCELACIÓN QUIRÚRGICA / INSTITUCIÓN</option>
+            <option value="CANCELACIÓN QUIRÚRGICA / PACIENTE">CANCELACIÓN QUIRÚRGICA / PACIENTE</option>
+            <option value="COMPLICACIÓN QUIRÚRGICA">COMPLICACIÓN QUIRÚRGICA</option>
+            <option value="EVENTO ADVERSO GRAVE">EVENTO ADVERSO GRAVE</option>
             <option value="EVENTO ADVERSO LEVE">EVENTO ADVERSO LEVE</option>
             <option value="EVENTO ADVERSO MODERADO">EVENTO ADVERSO MODERADO</option>
-            <option value="EVENTO ADVERSO GRAVE">EVENTO ADVERSO GRAVE</option>
-            <option value="CANCELACIÓN QUIRÚRGICA / CASA COMERCIAL">CANCELACIÓN QUIRÚRGICA / CASA COMERCIAL</option>
-            <option value="CANCELACIÓN QUIRÚRGICA / INSTITUCIÓN">CANCELACIÓN QUIRÚRGICA / INSTITUCIÓN</option>
-            <option value="CANCELACIÓN QUIRÚRGICA / ESPECIALISTA">CANCELACIÓN QUIRÚRGICA / ESPECIALISTA</option>
-            <option value="CANCELACIÓN QUIRÚRGICA / PACIENTE">CANCELACIÓN QUIRÚRGICA / PACIENTE</option>
-            <option value="CANCELACIÓN QUIRÚRGICA">CANCELACIÓN QUIRÚRGICA</option>
-            <option value="COMPLICACIÓN QUIRÚRGICA">COMPLICACIÓN QUIRÚRGICA</option>
             <option value="EVENTO CENTINELA">EVENTO CENTINELA</option>
             <option value="INCIDENTE">INCIDENTE</option>
             <option value="INDICIO DE ATENCIÓN INSEGURA">INDICIO DE ATENCIÓN INSEGURA</option>
-            <option value="SE DESCARTA">SE DESCARTA</option>
-            <option value="REINGRESO">REINGRESO</option>
-            <option value="REACCIÓN MEDICAMENTOSA">REACCIÓN MEDICAMENTOSA</option>
             <option value="MORTALIDAD">MORTALIDAD</option>
+            <option value="REACCIÓN MEDICAMENTOSA">REACCIÓN MEDICAMENTOSA</option>
+            <option value="REINGRESO">REINGRESO</option>
+            <option value="SE DESCARTA">SE DESCARTA</option>
           </select>
           <button type="button" onclick="resetFilters()" title="Restablecer Filtros" class="p-1.5 rounded border border-outline-variant hover:bg-surface-variant text-on-surface-variant">
             <span class="material-symbols-outlined text-[18px]">filter_list_off</span>
@@ -849,32 +849,54 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     // Cargar listas maestras dinámicamente desde el diccionario institucional GIC-SGP-FR-050
     function populateTriajeDropdowns() {
-      if (!window.DICCIONARIO_CLINICO) return;
-
-      // 1. Selector de filtro por Servicio
+      // 1. Selector de filtro por Servicio (ordenado alfabéticamente)
       const svcSelect = document.getElementById('quimera-service-select');
-      if (svcSelect && window.DICCIONARIO_CLINICO.unidades_atencion) {
+      if (svcSelect) {
+        let servicios = [];
+        if (window.DICCIONARIO_CLINICO && window.DICCIONARIO_CLINICO.unidades_atencion) {
+          servicios = [...window.DICCIONARIO_CLINICO.unidades_atencion];
+        } else {
+          const stored = localStorage.getItem('quimera_servicios');
+          if (stored) {
+            try { servicios = JSON.parse(stored).map(s => s.nombre); } catch(e) {}
+          }
+        }
+        servicios.sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }));
         svcSelect.innerHTML = '<option value="ALL">Todos los Servicios</option>' +
-          window.DICCIONARIO_CLINICO.unidades_atencion.map(u => `<option value="${u}">${u}</option>`).join('');
+          servicios.map(u => `<option value="${u}">${u}</option>`).join('');
       }
 
-      // 2. Selector de clasificación en modal Triaje
+      // 2. Selector de clasificación en modal Triaje (ordenado alfabéticamente)
       const classSelect = document.getElementById('modalEventClassification');
-      if (classSelect && window.DICCIONARIO_CLINICO.clasificaciones_suceso) {
+      if (classSelect && window.DICCIONARIO_CLINICO && window.DICCIONARIO_CLINICO.clasificaciones_suceso) {
+        const clasificaciones = [...window.DICCIONARIO_CLINICO.clasificaciones_suceso]
+          .sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }));
         classSelect.innerHTML = '<option value="">Seleccione clasificación del suceso...</option>' +
-          window.DICCIONARIO_CLINICO.clasificaciones_suceso.map(c => `<option value="${c}">${c}</option>`).join('');
+          clasificaciones.map(c => `<option value="${c}">${c}</option>`).join('');
       }
 
-      // 3. Selector de Servicio en modal de edición
+      // 3. Selector de Servicio en modal de edición (ordenado alfabéticamente)
       const editSvc = document.getElementById('edit_trz_servicio');
-      if (editSvc && window.DICCIONARIO_CLINICO.unidades_atencion) {
-        editSvc.innerHTML = window.DICCIONARIO_CLINICO.unidades_atencion.map(u => `<option value="${u}">${u}</option>`).join('');
+      if (editSvc) {
+        let servicios = [];
+        if (window.DICCIONARIO_CLINICO && window.DICCIONARIO_CLINICO.unidades_atencion) {
+          servicios = [...window.DICCIONARIO_CLINICO.unidades_atencion];
+        } else {
+          const stored = localStorage.getItem('quimera_servicios');
+          if (stored) {
+            try { servicios = JSON.parse(stored).map(s => s.nombre); } catch(e) {}
+          }
+        }
+        servicios.sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }));
+        editSvc.innerHTML = servicios.map(u => `<option value="${u}">${u}</option>`).join('');
       }
 
-      // 4. Selector de Clasificación en modal de edición
+      // 4. Selector de Clasificación en modal de edición (ordenado alfabéticamente)
       const editTipo = document.getElementById('edit_trz_tipo');
-      if (editTipo && window.DICCIONARIO_CLINICO.clasificaciones_suceso) {
-        editTipo.innerHTML = window.DICCIONARIO_CLINICO.clasificaciones_suceso.map(c => `<option value="${c}">${c}</option>`).join('');
+      if (editTipo && window.DICCIONARIO_CLINICO && window.DICCIONARIO_CLINICO.clasificaciones_suceso) {
+        const clasificaciones = [...window.DICCIONARIO_CLINICO.clasificaciones_suceso]
+          .sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }));
+        editTipo.innerHTML = clasificaciones.map(c => `<option value="${c}">${c}</option>`).join('');
       }
     }
 

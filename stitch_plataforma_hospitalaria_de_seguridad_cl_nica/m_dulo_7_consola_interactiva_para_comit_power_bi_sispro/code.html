@@ -219,10 +219,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <select id="filtro-servicio" onchange="aplicarFiltrosComite()" class="text-xs bg-surface-variant border border-outline-variant rounded-md py-1 px-2.5 font-label">
           <option value="ALL">Todos los Servicios Hospitalarios</option>
-          <option value="UCI">UCI Adultos &amp; Quirófanos</option>
-          <option value="URGENCIAS">Urgencias Alta Complejidad</option>
+          <option value="FARMACIA">Farmacia / Servicio Farmacéutico</option>
           <option value="HOSPITALIZACION">Hospitalización y Ginecoobstetricia</option>
-          <option value="FARMACIA">Servicio Farmacéutico</option>
+          <option value="URGENCIAS">Urgencias Alta Complejidad</option>
+          <option value="UCI">UCI Adultos &amp; Quirófanos</option>
         </select>
 
         <select id="filtro-periodo" onchange="aplicarFiltrosComite()" class="text-xs bg-surface-variant border border-outline-variant rounded-md py-1 px-2.5 font-label">
@@ -233,22 +233,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <select id="filtro-tipologia" onchange="aplicarFiltrosComite()" class="text-xs bg-surface-variant border border-outline-variant rounded-md py-1 px-2.5 font-label max-w-xs truncate">
           <option value="ALL">Todas las Tipologías y Sucesos Clínicos</option>
+          <option value="CANCELACIÓN QUIRÚRGICA">CANCELACIÓN QUIRÚRGICA</option>
+          <option value="CANCELACIÓN QUIRÚRGICA / CASA COMERCIAL">CANCELACIÓN QUIRÚRGICA / CASA COMERCIAL</option>
+          <option value="CANCELACIÓN QUIRÚRGICA / ESPECIALISTA">CANCELACIÓN QUIRÚRGICA / ESPECIALISTA</option>
+          <option value="CANCELACIÓN QUIRÚRGICA / INSTITUCIÓN">CANCELACIÓN QUIRÚRGICA / INSTITUCIÓN</option>
+          <option value="CANCELACIÓN QUIRÚRGICA / PACIENTE">CANCELACIÓN QUIRÚRGICA / PACIENTE</option>
+          <option value="COMPLICACIÓN QUIRÚRGICA">COMPLICACIÓN QUIRÚRGICA</option>
+          <option value="EVENTO ADVERSO GRAVE">EVENTO ADVERSO GRAVE</option>
           <option value="EVENTO ADVERSO LEVE">EVENTO ADVERSO LEVE</option>
           <option value="EVENTO ADVERSO MODERADO">EVENTO ADVERSO MODERADO</option>
-          <option value="EVENTO ADVERSO GRAVE">EVENTO ADVERSO GRAVE</option>
-          <option value="CANCELACIÓN QUIRÚRGICA / CASA COMERCIAL">CANCELACIÓN QUIRÚRGICA / CASA COMERCIAL</option>
-          <option value="CANCELACIÓN QUIRÚRGICA / INSTITUCIÓN">CANCELACIÓN QUIRÚRGICA / INSTITUCIÓN</option>
-          <option value="CANCELACIÓN QUIRÚRGICA / ESPECIALISTA">CANCELACIÓN QUIRÚRGICA / ESPECIALISTA</option>
-          <option value="CANCELACIÓN QUIRÚRGICA / PACIENTE">CANCELACIÓN QUIRÚRGICA / PACIENTE</option>
-          <option value="CANCELACIÓN QUIRÚRGICA">CANCELACIÓN QUIRÚRGICA</option>
-          <option value="COMPLICACIÓN QUIRÚRGICA">COMPLICACIÓN QUIRÚRGICA</option>
           <option value="EVENTO CENTINELA">EVENTO CENTINELA</option>
           <option value="INCIDENTE">INCIDENTE</option>
           <option value="INDICIO DE ATENCIÓN INSEGURA">INDICIO DE ATENCIÓN INSEGURA</option>
-          <option value="SE DESCARTA">SE DESCARTA</option>
-          <option value="REINGRESO">REINGRESO</option>
-          <option value="REACCIÓN MEDICAMENTOSA">REACCIÓN MEDICAMENTOSA</option>
           <option value="MORTALIDAD">MORTALIDAD</option>
+          <option value="REACCIÓN MEDICAMENTOSA">REACCIÓN MEDICAMENTOSA</option>
+          <option value="REINGRESO">REINGRESO</option>
+          <option value="SE DESCARTA">SE DESCARTA</option>
         </select>
 
         <div class="flex items-center gap-1.5 pl-2 border-l border-outline-variant">
@@ -1169,6 +1169,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      // Poblar servicios dinámicamente en orden alfabético si hay diccionario o configuración
+      const fServ = document.getElementById('filtro-servicio');
+      if (fServ && window.DICCIONARIO_CLINICO && window.DICCIONARIO_CLINICO.unidades_atencion) {
+        const uList = [...window.DICCIONARIO_CLINICO.unidades_atencion].sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }));
+        fServ.innerHTML = '<option value="ALL">Todos los Servicios Hospitalarios</option>' + 
+          uList.map(u => `<option value="${u}">${u}</option>`).join('');
+      }
+
       // Cerrar modal con tecla Escape
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') cerrarModalCausalidad();
