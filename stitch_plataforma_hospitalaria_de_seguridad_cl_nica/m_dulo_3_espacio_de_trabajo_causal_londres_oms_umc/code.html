@@ -567,19 +567,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <!-- BARRERAS DE SEGURIDAD DEFENSIVAS EVALUADAS -->
-          <div class="pt-3 border-t border-outline-variant space-y-2">
-            <h3 class="font-headline text-xs font-bold text-on-surface uppercase tracking-wider">
-              Evaluación de Barreras de Seguridad (Modelo del Queso Suizo de Reason)
-            </h3>
+          <div class="pt-3 border-t border-outline-variant space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-headline text-xs font-bold text-on-surface uppercase tracking-wider flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px] text-primary">shield</span>
+                  Evaluación de Barreras de Seguridad (Modelo de Reason)
+                </h3>
+                <span class="text-[11px] text-on-surface-variant">Físicas/Tecnológicas, Humanas, Administrativas y Naturales</span>
+              </div>
+              <button type="button" onclick="abrirModalBarreras()" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-bold flex items-center gap-1 shadow-xs transition-colors">
+                <span class="material-symbols-outlined text-[14px]">add_moderator</span>
+                <span>Gestionar Barreras (4 Clases)</span>
+              </button>
+            </div>
             
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs" id="grid-barreras-evaluadas">
               <div class="p-2.5 rounded border border-critical bg-critical-container/20 space-y-1">
                 <div class="flex items-center justify-between font-bold text-critical">
-                  <span>Barrera Física / Digital</span>
+                  <span>Barrera Física y Tecnológica</span>
                   <span class="material-symbols-outlined text-[16px]">cancel</span>
                 </div>
-                <div class="font-semibold">Lector de Código de Barras</div>
-                <p class="text-[11px] text-on-surface-variant">Falló por desconnexión de red Wi-Fi.</p>
+                <div class="font-semibold">Lector de Código de Barras / Prescripción Electrónica</div>
+                <p class="text-[11px] text-on-surface-variant">Caída del sistema Hosvital y desconexión Wi-Fi.</p>
               </div>
 
               <div class="p-2.5 rounded border border-critical bg-critical-container/20 space-y-1">
@@ -587,16 +597,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span>Barrera Administrativa</span>
                   <span class="material-symbols-outlined text-[16px]">cancel</span>
                 </div>
-                <div class="font-semibold">Doble Chequeo Independiente</div>
+                <div class="font-semibold">Supervisión al personal &amp; Doble Chequeo</div>
                 <p class="text-[11px] text-on-surface-variant">Omitido por asunción y prisa en emergencia.</p>
               </div>
 
               <div class="p-2.5 rounded border border-success bg-success-container/30 space-y-1">
                 <div class="flex items-center justify-between font-bold text-success">
-                  <span>Barrera de Rescate</span>
+                  <span>Barrera Humana (Rescate)</span>
                   <span class="material-symbols-outlined text-[16px]">check_circle</span>
                 </div>
-                <div class="font-semibold">Detección Precoz Hemoglobinuria</div>
+                <div class="font-semibold">Herramientas Soporte Vital &amp; Detección Precoz</div>
                 <p class="text-[11px] text-on-surface-variant">Detención inmediata de infusión a los 30ml.</p>
               </div>
             </div>
@@ -767,6 +777,71 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </button>
             <button type="button" onclick="confirmarFallaActivaSeleccionada()" class="px-4 py-1.5 bg-primary hover:bg-primary/90 text-on-primary rounded text-xs font-bold transition-all shadow-xs">
               Vincular a Factor 2 (Tarea y Tecnología)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL CATÁLOGO INSTITUCIONAL DE BARRERAS DE SEGURIDAD (4 CATEGORÍAS) -->
+    <div id="modal-barreras-seguridad" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+      <div class="bg-surface rounded-xl shadow-2xl border border-outline-variant w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+        <!-- HEADER MODAL -->
+        <div class="px-6 py-4 bg-emerald-800 text-white flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="p-1.5 rounded bg-white/10">
+              <span class="material-symbols-outlined text-xl">shield</span>
+            </span>
+            <div>
+              <h3 class="font-headline font-bold text-sm tracking-tight">Catálogo Institucional de Barreras de Seguridad</h3>
+              <p class="text-[11px] text-emerald-100">Físicas y Tecnológicas, Humanas, Administrativas y Naturales (Modelo de Reason / GIC-SGP-FR-050)</p>
+            </div>
+          </div>
+          <button type="button" onclick="cerrarModalBarreras()" class="text-white/70 hover:text-white p-1 rounded-full hover:bg-white/10 transition-colors">
+            <span class="material-symbols-outlined text-xl">close</span>
+          </button>
+        </div>
+
+        <!-- SEARCH / FILTER -->
+        <div class="p-4 border-b border-outline-variant bg-surface-variant/30 flex items-center gap-3">
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-[18px]">search</span>
+            <input type="text" id="buscador-barreras" oninput="filtrarBarrerasModal(this.value)" placeholder="Buscar barrera de seguridad o salvaguarda..." class="w-full pl-9 pr-3 py-1.5 bg-surface border border-outline-variant rounded-md text-xs focus:outline-hidden focus:ring-1 focus:ring-emerald-600 text-on-surface">
+          </div>
+          <span class="text-[11px] text-on-surface-variant font-mono font-bold" id="badge-total-barreras">4 Categorías</span>
+        </div>
+
+        <!-- BODY: CATEGORÍAS Y COMPONENTES -->
+        <div class="p-6 overflow-y-auto space-y-4 flex-1 text-xs" id="lista-categorias-barreras">
+          <!-- Renderizado dinámico -->
+        </div>
+
+        <!-- ESTADO DE LA BARRERA EVALUADA (FALLIDA O EFECTIVA) -->
+        <div class="px-6 py-2.5 bg-surface-variant/20 border-t border-outline-variant flex items-center justify-between">
+          <div class="flex items-center gap-4 text-xs">
+            <span class="font-bold text-on-surface">Resultado de la Barrera:</span>
+            <label class="flex items-center gap-1.5 cursor-pointer text-critical font-bold">
+              <input type="radio" name="barrera_estado_radio" value="fallida" checked class="text-critical focus:ring-critical">
+              <span>Fallida / Vulnerada ✗</span>
+            </label>
+            <label class="flex items-center gap-1.5 cursor-pointer text-emerald-700 font-bold">
+              <input type="radio" name="barrera_estado_radio" value="efectiva" class="text-emerald-700 focus:ring-emerald-600">
+              <span>Efectiva / Contuvo el daño ✓</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- FOOTER MODAL -->
+        <div class="px-6 py-3 bg-surface-variant/40 border-t border-outline-variant flex items-center justify-between">
+          <div class="text-[11px] text-on-surface-variant truncate max-w-[60%]" id="barrera-seleccionada-preview">
+            Ninguna barrera seleccionada
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="cerrarModalBarreras()" class="px-3 py-1.5 border border-outline-variant rounded text-xs font-semibold hover:bg-surface-variant text-on-surface">
+              Cancelar
+            </button>
+            <button type="button" onclick="confirmarBarreraSeleccionada()" class="px-4 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded text-xs font-bold transition-all shadow-xs">
+              Vincular a Evaluación de Barreras
             </button>
           </div>
         </div>
@@ -1172,6 +1247,175 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       cerrarModalFallasActivas();
       showToast(`Falla activa vinculada: ${selectedFallaActiva.item}`, 'success');
+    }
+
+    // --- GESTIÓN DE MODAL Y CATÁLOGO DE BARRERAS (4 CATEGORÍAS) ---
+    let selectedBarrera = null;
+
+    function getBarrerasDict() {
+      if (window.DICCIONARIO_CLINICO && window.DICCIONARIO_CLINICO.barreras_seguridad_institucionales) {
+        return window.DICCIONARIO_CLINICO.barreras_seguridad_institucionales;
+      }
+      return {
+        "FISICAS Y TECNOLOGICAS": [
+          "Contar con tecnologías de prescripción electrónica personalizadas para el paciente pediátrico",
+          "Caida del sistema Hosvital",
+          "Asegurar la legibilidad de las formulaciones mediante el uso de fórmulas impresas o fórmulas electrónicas",
+          "Garantizar la disposición de guías de práctica clínica en el servicio de tal manera que sean de fácil acceso y consulta (físico, magnético)",
+          "Marcaje de los medicamentos de alto riesgo"
+        ],
+        "HUMANAS": [
+          "Adherencia a las guías y protocolos institucionales",
+          "Implementar herramientas de Soporte Vital Pediátrico Avanzado y Soporte Vital Básico",
+          "Implementar herramientas de Soporte Vital Avanzado y Soporte Vital Básico",
+          "Implementar adecuadas herramientas de comunicación con el resto del equipo",
+          "Compromiso del personal asistencial del servicio de urgencias por brindar una atención segura",
+          "Adoptar modelos de atención integrada",
+          "Hacer uso de herramientas clínicas para dosificación o prescripción"
+        ],
+        "ADMINISTRATIVAS": [
+          "Documentar, actualizar, socializar y medir la adherencia a guías de práctica clínica y protocolos de manejo",
+          "Supervisión al personal que administra medicamentos o fluidos",
+          "Implementar rondas de seguridad",
+          "Fomentar el uso de herramientas clínicas para ayudar a la dosificación y administración de medicamentos",
+          "Establecer políticas de capacitación del recurso humano en Soporte Vital Avanzado en adultos y niños.",
+          "Educar al personal asistencial en seguridad del paciente",
+          "Fomentar una cultura institucional de seguridad del paciente no punitiva",
+          "Capacitar al personal en estrategias de trabajo en equipo",
+          "Entrenar al personal de urgencias en escenarios simulados para el uso de guías de práctica clínica",
+          "Implementar políticas de selección del recurso humano basadas en la definición de competencias para el personal asistencial en las diferentes disciplinas",
+          "Establecer modelos de atención integrada al paciente pediátrico involucrando a sus cuidadores",
+          "Implementar rondas de seguridad en las que participen los líderes de servicio y ejecutivos de las instituciones",
+          "Implementar un sistema de reporte, investigación, análisis de incidentes y eventos adversos institucional que incluya ejecución de planes de acción con seguimiento a su impacto",
+          "Capacitar al recurso humano en adecuadas técnicas de comunicación",
+          "Desarrollar programas de educación continuada enfocados al personal asistencial Establecer políticas institucionales para diseño, actualización y socialización de guías de práctica clínica y protocolos"
+        ],
+        "NATURALES": [
+          "Contar con tecnologías de prescripción electrónica personalizadas para el paciente pediátrico",
+          "Caida del sistema Hosvital",
+          "Asegurar la legibilidad de las formulaciones mediante el uso de fórmulas impresas o fórmulas electrónicas",
+          "Garantizar la disposición de guías de práctica clínica en el servicio de tal manera que sean de fácil acceso y consulta (físico, magnético)",
+          "Marcaje de los medicamentos de alto riesgo"
+        ]
+      };
+    }
+
+    function abrirModalBarreras() {
+      const modal = document.getElementById('modal-barreras-seguridad');
+      if (modal) modal.classList.remove('hidden');
+      renderizarCategoriasBarreras();
+    }
+
+    function cerrarModalBarreras() {
+      const modal = document.getElementById('modal-barreras-seguridad');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function renderizarCategoriasBarreras(filtro = '') {
+      const container = document.getElementById('lista-categorias-barreras');
+      if (!container) return;
+      const dict = getBarrerasDict();
+      const term = filtro.toLowerCase().trim();
+
+      const categorias = Object.keys(dict).sort((a, b) => a.localeCompare(b));
+      let html = '';
+      let matchesCount = 0;
+
+      categorias.forEach((cat, idx) => {
+        const items = dict[cat] || [];
+        const itemsFiltrados = items.filter(it => !term || it.toLowerCase().includes(term) || cat.toLowerCase().includes(term));
+        if (itemsFiltrados.length === 0) return;
+
+        matchesCount += itemsFiltrados.length;
+        const isFirst = idx === 0 || term.length > 0;
+
+        html += `
+          <div class="border border-outline-variant rounded-lg overflow-hidden bg-surface">
+            <details class="group" ${isFirst ? 'open' : ''}>
+              <summary class="flex items-center justify-between p-3.5 bg-emerald-50/50 hover:bg-emerald-50/80 cursor-pointer select-none transition-colors">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                  <span class="font-headline font-bold text-xs text-on-surface uppercase tracking-wider">${cat}</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-surface border border-outline-variant font-mono font-bold text-emerald-800">${itemsFiltrados.length} barreras</span>
+                </div>
+                <span class="material-symbols-outlined text-[18px] text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+              </summary>
+              <div class="p-3 bg-surface space-y-1.5 divide-y divide-outline-variant/40">
+                ${itemsFiltrados.map(item => {
+                  const isChecked = selectedBarrera && selectedBarrera.item === item && selectedBarrera.categoria === cat;
+                  return `
+                    <label class="flex items-start gap-2.5 pt-1.5 pb-1 px-2 rounded hover:bg-emerald-50/50 cursor-pointer transition-colors">
+                      <input type="radio" name="barrera_item_radio" onchange="seleccionarBarreraItem('${cat.replace(/'/g, "\\'")}', '${item.replace(/'/g, "\\'")}')" ${isChecked ? 'checked' : ''} class="mt-0.5 text-emerald-600 focus:ring-emerald-500">
+                      <div class="flex-1">
+                        <span class="text-xs text-on-surface block font-medium leading-snug">${item}</span>
+                        <span class="text-[10px] text-emerald-700 font-mono font-semibold">${cat}</span>
+                      </div>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </details>
+          </div>
+        `;
+      });
+
+      if (!html) {
+        html = `
+          <div class="p-8 text-center text-on-surface-variant">
+            <span class="material-symbols-outlined text-3xl text-slate-400 mb-1">search_off</span>
+            <p>No se encontraron barreras que coincidan con "${filtro}".</p>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+      const badgeTotal = document.getElementById('badge-total-barreras');
+      if (badgeTotal) {
+        badgeTotal.innerText = `${matchesCount} Barreras en 4 Categorías`;
+      }
+    }
+
+    function filtrarBarrerasModal(query) {
+      renderizarCategoriasBarreras(query);
+    }
+
+    function seleccionarBarreraItem(categoria, item) {
+      selectedBarrera = { categoria, item };
+      const preview = document.getElementById('barrera-seleccionada-preview');
+      if (preview) {
+        preview.innerHTML = `
+          <span class="text-emerald-700 font-bold font-mono">[${categoria}]</span>: 
+          <span class="font-medium text-on-surface">${item}</span>
+        `;
+      }
+    }
+
+    function confirmarBarreraSeleccionada() {
+      if (!selectedBarrera) {
+        alert('Por favor elija una barrera del catálogo antes de confirmar.');
+        return;
+      }
+
+      const radioEstado = document.querySelector('input[name="barrera_estado_radio"]:checked');
+      const esEfectiva = radioEstado ? radioEstado.value === 'efectiva' : false;
+
+      const grid = document.getElementById('grid-barreras-evaluadas');
+      if (grid) {
+        const cardHtml = `
+          <div class="p-2.5 rounded border ${esEfectiva ? 'border-success bg-success-container/30' : 'border-critical bg-critical-container/20'} space-y-1 transition-all">
+            <div class="flex items-center justify-between font-bold ${esEfectiva ? 'text-success' : 'text-critical'}">
+              <span>${selectedBarrera.categoria}</span>
+              <span class="material-symbols-outlined text-[16px]">${esEfectiva ? 'check_circle' : 'cancel'}</span>
+            </div>
+            <div class="font-semibold text-on-surface">${selectedBarrera.item}</div>
+            <p class="text-[11px] text-on-surface-variant">${esEfectiva ? 'Barrera operativa: contuvo o mitigó la severidad.' : 'Barrera vulnerada: condición latente identificada.'}</p>
+          </div>
+        `;
+        grid.insertAdjacentHTML('afterbegin', cardHtml);
+      }
+
+      cerrarModalBarreras();
+      showToast(`Barrera vinculada (${esEfectiva ? 'Efectiva' : 'Fallida'}): ${selectedBarrera.item}`, 'success');
     }
 
     // --- GESTIÓN DE EVENTOS CRONOLÓGICOS ASCENDENTES, FILTROS Y PAGINACIÓN ---

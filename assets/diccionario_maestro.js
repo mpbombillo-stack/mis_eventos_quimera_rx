@@ -212,6 +212,48 @@ window.DICCIONARIO_CLINICO = {
       "Error de lectura de resultado"
     ]
   },
+  "barreras_seguridad_institucionales": {
+    "FISICAS Y TECNOLOGICAS": [
+      "Contar con tecnologías de prescripción electrónica personalizadas para el paciente pediátrico",
+      "Caida del sistema Hosvital",
+      "Asegurar la legibilidad de las formulaciones mediante el uso de fórmulas impresas o fórmulas electrónicas",
+      "Garantizar la disposición de guías de práctica clínica en el servicio de tal manera que sean de fácil acceso y consulta (físico, magnético)",
+      "Marcaje de los medicamentos de alto riesgo"
+    ],
+    "HUMANAS": [
+      "Adherencia a las guías y protocolos institucionales",
+      "Implementar herramientas de Soporte Vital Pediátrico Avanzado y Soporte Vital Básico",
+      "Implementar herramientas de Soporte Vital Avanzado y Soporte Vital Básico",
+      "Implementar adecuadas herramientas de comunicación con el resto del equipo",
+      "Compromiso del personal asistencial del servicio de urgencias por brindar una atención segura",
+      "Adoptar modelos de atención integrada",
+      "Hacer uso de herramientas clínicas para dosificación o prescripción"
+    ],
+    "ADMINISTRATIVAS": [
+      "Documentar, actualizar, socializar y medir la adherencia a guías de práctica clínica y protocolos de manejo",
+      "Supervisión al personal que administra medicamentos o fluidos",
+      "Implementar rondas de seguridad",
+      "Fomentar el uso de herramientas clínicas para ayudar a la dosificación y administración de medicamentos",
+      "Establecer políticas de capacitación del recurso humano en Soporte Vital Avanzado en adultos y niños.",
+      "Educar al personal asistencial en seguridad del paciente",
+      "Fomentar una cultura institucional de seguridad del paciente no punitiva",
+      "Capacitar al personal en estrategias de trabajo en equipo",
+      "Entrenar al personal de urgencias en escenarios simulados para el uso de guías de práctica clínica",
+      "Implementar políticas de selección del recurso humano basadas en la definición de competencias para el personal asistencial en las diferentes disciplinas",
+      "Establecer modelos de atención integrada al paciente pediátrico involucrando a sus cuidadores",
+      "Implementar rondas de seguridad en las que participen los líderes de servicio y ejecutivos de las instituciones",
+      "Implementar un sistema de reporte, investigación, análisis de incidentes y eventos adversos institucional que incluya ejecución de planes de acción con seguimiento a su impacto",
+      "Capacitar al recurso humano en adecuadas técnicas de comunicación",
+      "Desarrollar programas de educación continuada enfocados al personal asistencial Establecer políticas institucionales para diseño, actualización y socialización de guías de práctica clínica y protocolos"
+    ],
+    "NATURALES": [
+      "Contar con tecnologías de prescripción electrónica personalizadas para el paciente pediátrico",
+      "Caida del sistema Hosvital",
+      "Asegurar la legibilidad de las formulaciones mediante el uso de fórmulas impresas o fórmulas electrónicas",
+      "Garantizar la disposición de guías de práctica clínica en el servicio de tal manera que sean de fácil acceso y consulta (físico, magnético)",
+      "Marcaje de los medicamentos de alto riesgo"
+    ]
+  },
   "tipo_farma": [
     "NINGUNO",
     "URTICARIA Y ANAFILAXIA",
