@@ -697,9 +697,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Renderizado dinámico desde DICCIONARIO_CLINICO.clavien_dindo -->
       </div>
 
+      <!-- CITA BIBLIOGRÁFICA OFICIAL -->
+      <div class="p-3 bg-surface-variant/40 rounded-lg border border-outline-variant text-[11px] text-on-surface-variant flex items-start gap-2">
+        <span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5">menu_book</span>
+        <div class="leading-relaxed">
+          <strong class="text-on-surface">Referencia Bibliográfica:</strong> Dindo D, Demartines N, Clavien PA. <em>Classification of surgical complications: a new proposal with evaluation in a cohort of 6336 patients and results of a survey.</em> Ann Surg. 2004 Aug;240(2):205-13. doi: 10.1097/01.sla.0000133083.54934.ae. PMID: 15273542; PMCID: PMC1360123.
+        </div>
+      </div>
+
       <div class="p-4 bg-surface-variant/30 rounded-lg flex items-center justify-between border border-outline-variant">
         <div class="text-xs text-on-surface-variant">
-          Estratificación requerida para reportes quirúrgicos y comités de morbimortalidad.
+          Estratificación obligatoria para eventos y complicaciones perioperatorias y comités de morbimortalidad.
         </div>
         <button type="button" onclick="saveClavienResult()" class="px-4 py-2 bg-primary hover:bg-primary/90 text-on-primary font-bold text-xs rounded-md flex items-center gap-1.5 shadow-sm">
           <span class="material-symbols-outlined text-[16px]">save</span> Guardar Grado Clavien-Dindo
@@ -798,43 +806,72 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function initClavien() {
-      if (!window.DICCIONARIO_CLINICO || !window.DICCIONARIO_CLINICO.clavien_dindo) return;
       const grid = document.getElementById('clavien-cards-grid');
-      grid.innerHTML = window.DICCIONARIO_CLINICO.clavien_dindo.map(item => `
-        <div onclick="selectClavien('${item.grado}')" id="card-clavien-${item.grado.replace(/[^a-zA-Z0-9]/g, '_')}" class="p-4 rounded-lg border border-outline-variant bg-surface hover:border-primary cursor-pointer transition-all space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-headline font-bold text-xs px-2 py-0.5 rounded bg-primary-container text-on-primary-container">${item.grado}</span>
-            <span class="material-symbols-outlined text-[18px] text-outline-variant check-icon">radio_button_unchecked</span>
+      if (!grid) return;
+
+      // Obtener lista estructurada desde diccionario o fallback local
+      const items = (window.DICCIONARIO_CLINICO && Array.isArray(window.DICCIONARIO_CLINICO.clavien_dindo)) ?
+        window.DICCIONARIO_CLINICO.clavien_dindo : [
+          { grado: "Grado I", titulo: "Desviación sin tratamiento mayor", descripcion: "Cualquier desviación del curso postoperatorio normal sin necesidad de tratamiento farmacológico o quirúrgico. Se permiten antieméticos, antipiréticos, analgésicos, fisioterapia o nutrición enteral/parenteral." },
+          { grado: "Grado II", titulo: "Tratamiento farmacológico específico", descripcion: "Complicaciones que requieren tratamiento farmacológico distinto al del Grado I (incluye transfusiones sanguíneas y nutrición parenteral total)." },
+          { grado: "Grado III", titulo: "Intervención quirúrgica/endoscópica/radiológica", descripcion: "Complicaciones que requieren intervención quirúrgica, endoscópica o radiológica." },
+          { grado: "Grado IIIa", titulo: "Intervención sin anestesia general", descripcion: "Intervención sin anestesia general (con anestesia local o sedación leve)." },
+          { grado: "Grado IIIb", titulo: "Intervención con anestesia general", descripcion: "Intervención con anestesia general (reintervención quirúrgica mayor)." },
+          { grado: "Grado IV", titulo: "Riesgo vital con manejo en UCI", descripcion: "Complicaciones que ponen en peligro la vida del paciente (incluye fallo de un órgano) y requieren manejo en UCI." },
+          { grado: "Grado IVa", titulo: "Fallo de un solo órgano", descripcion: "Fallo de un solo órgano (incluye diálisis, soporte vasopresor único, soporte ventilatorio)." },
+          { grado: "Grado IVb", titulo: "Fallo multiorgánico", descripcion: "Fallo multiorgánico (falla simultánea de dos o más sistemas orgánicos con soporte intensivo)." },
+          { grado: "Grado V", titulo: "Muerte del paciente", descripcion: "Muerte del paciente por complicación quirúrgica (Evento Centinela)." }
+        ];
+
+      grid.innerHTML = items.map(item => {
+        const idSafe = (item.grado || 'grado').replace(/[^a-zA-Z0-9]/g, '_');
+        const desc = item.descripcion || (typeof item === 'string' ? item : '');
+        const titulo = item.titulo || '';
+        const isCentinela = item.grado === 'Grado V' || item.grado?.includes('IV');
+
+        return `
+          <div onclick="selectClavien('${item.grado}')" id="card-clavien-${idSafe}" class="p-4 rounded-lg border border-outline-variant bg-surface hover:border-primary hover:shadow-md cursor-pointer transition-all space-y-2 relative group">
+            <div class="flex items-center justify-between border-b border-outline-variant/60 pb-2">
+              <span class="font-headline font-bold text-xs px-2.5 py-0.5 rounded ${isCentinela ? 'bg-rose-100 text-rose-800 border border-rose-300' : 'bg-primary-container text-on-primary-container'}">${item.grado}</span>
+              <span class="material-symbols-outlined text-[20px] text-slate-400 check-icon group-hover:text-primary transition-colors">radio_button_unchecked</span>
+            </div>
+            ${titulo ? `<div class="font-bold text-xs text-on-surface">${titulo}</div>` : ''}
+            <p class="text-xs text-on-surface-variant leading-relaxed">${desc}</p>
           </div>
-          <p class="text-xs text-on-surface">${item.descripcion}</p>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function selectClavien(grado) {
       selectedClavienGrade = grado;
-      document.getElementById('clavien-selected-badge').innerText = grado;
+      const badge = document.getElementById('clavien-selected-badge');
+      if (badge) {
+        badge.innerText = grado;
+        badge.className = 'font-headline text-xs font-black px-3 py-1 rounded bg-primary text-on-primary shadow-xs';
+      }
+
       document.querySelectorAll('#clavien-cards-grid > div').forEach(c => {
         c.classList.remove('border-primary', 'bg-primary/5', 'ring-2', 'ring-primary');
         const icon = c.querySelector('.check-icon');
         if (icon) {
           icon.innerText = 'radio_button_unchecked';
           icon.classList.remove('text-primary');
-          icon.classList.add('text-outline-variant');
+          icon.classList.add('text-slate-400');
         }
       });
 
-      const activeCard = document.getElementById(`card-clavien-${grado.replace(/[^a-zA-Z0-9]/g, '_')}`);
+      const idSafe = grado.replace(/[^a-zA-Z0-9]/g, '_');
+      const activeCard = document.getElementById(`card-clavien-${idSafe}`);
       if (activeCard) {
         activeCard.classList.add('border-primary', 'bg-primary/5', 'ring-2', 'ring-primary');
         const icon = activeCard.querySelector('.check-icon');
         if (icon) {
           icon.innerText = 'check_circle';
-          icon.classList.remove('text-outline-variant');
+          icon.classList.remove('text-slate-400');
           icon.classList.add('text-primary');
         }
       }
-      showToast(`Grado de complicación quirúrgica: ${grado}`, 'info');
+      showToast(`Grado de complicación quirúrgica asignado: ${grado}`, 'success');
     }
 
     function saveClavienResult() {

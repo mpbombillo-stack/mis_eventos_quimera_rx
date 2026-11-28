@@ -827,12 +827,60 @@
     }
   ],
   "clavien_dindo": [
-    "Grado I: Cualquier desviación del curso postoperatorio normal sin necesidad de tratamiento farmacológico o quirúrgico. Se permiten tratamientos como antieméticos, antipiréticos, analgésicos, fisioterapia o nutrición enteral/parenteral.",
-    "Grado II: Complicaciones que requieren tratamiento farmacológico distinto al del Grado I (incluye transfusiones sanguíneas y nutrición parenteral total).",
-    "Grado III: Complicaciones que requieren intervención quirúrgica, endoscópica o radiológica.",
-    "Grado IV: Complicaciones que ponen en peligro la vida del paciente (incluye fallo de un órgano) y requieren manejo en UCI.",
-    "Grado V: Muerte del paciente.",
-    "Dindo D, Demartines N, Clavien PA. Classification of surgical complications: a new proposal with evaluation in a cohort of 6336 patients and results of a survey. Ann Surg. 2004 Aug;240(2):205-13. doi: 10.1097/01.sla.0000133083.54934.ae. PMID: 15273542; PMCID: PMC1360123."
+    {
+      "grado": "Grado I",
+      "titulo": "Desviación sin tratamiento quirúrgico ni farmacológico mayor",
+      "descripcion": "Cualquier desviación del curso postoperatorio normal sin necesidad de tratamiento farmacológico o quirúrgico. Se permiten tratamientos como antieméticos, antipiréticos, analgésicos, fisioterapia o nutrición enteral/parenteral.",
+      "color": "emerald"
+    },
+    {
+      "grado": "Grado II",
+      "titulo": "Complicaciones con tratamiento farmacológico específico",
+      "descripcion": "Complicaciones que requieren tratamiento farmacológico distinto al del Grado I (incluye transfusiones sanguíneas y nutrición parenteral total).",
+      "color": "blue"
+    },
+    {
+      "grado": "Grado III",
+      "titulo": "Intervención quirúrgica, endoscópica o radiológica",
+      "descripcion": "Complicaciones que requieren intervención quirúrgica, endoscópica o radiológica.",
+      "color": "amber"
+    },
+    {
+      "grado": "Grado IIIa",
+      "titulo": "Intervención sin anestesia general",
+      "descripcion": "Intervención quirúrgica, endoscópica o radiológica realizada sin anestesia general (con anestesia local o sedación leve).",
+      "color": "amber"
+    },
+    {
+      "grado": "Grado IIIb",
+      "titulo": "Intervención con anestesia general",
+      "descripcion": "Intervención quirúrgica, endoscópica o radiológica que requiere anestesia general (reintervención / relaparotomía).",
+      "color": "amber"
+    },
+    {
+      "grado": "Grado IV",
+      "titulo": "Complicaciones con riesgo vital y manejo en UCI",
+      "descripcion": "Complicaciones que ponen en peligro la vida del paciente (incluye fallo de un órgano) y requieren manejo en UCI.",
+      "color": "rose"
+    },
+    {
+      "grado": "Grado IVa",
+      "titulo": "Fallo de un solo órgano",
+      "descripcion": "Fallo de un solo órgano (incluye diálisis renal, soporte vasopresor único, soporte ventilatorio).",
+      "color": "rose"
+    },
+    {
+      "grado": "Grado IVb",
+      "titulo": "Fallo multiorgánico",
+      "descripcion": "Fallo multiorgánico (falla de dos o más sistemas orgánicos con soporte intensivo).",
+      "color": "rose"
+    },
+    {
+      "grado": "Grado V",
+      "titulo": "Muerte del paciente",
+      "descripcion": "Muerte del paciente a consecuencia de la complicación postoperatoria (Evento Centinela).",
+      "color": "red"
+    }
   ],
   "columnas_gic_sgp_fr_050": [
     {
@@ -1042,5 +1090,6 @@
     "Calidad",
     "Líder de enfermería",
     "Dirección médica"
-  ]
+  ],
+  "clavien_dindo_cita": "Dindo D, Demartines N, Clavien PA. Classification of surgical complications: a new proposal with evaluation in a cohort of 6336 patients and results of a survey. Ann Surg. 2004 Aug;240(2):205-13. doi: 10.1097/01.sla.0000133083.54934.ae. PMID: 15273542; PMCID: PMC1360123."
 }
