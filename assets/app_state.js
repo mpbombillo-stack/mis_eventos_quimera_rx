@@ -6,16 +6,18 @@ const QUIMERA_DEFAULT_EVENTS = [];
 
 function getStoredEvents() {
   const data = localStorage.getItem('quimera_clinical_events');
-  if (!data) {
-    const initial = (window.EVENTOS_INSTITUCIONALES_GIC_SGP && window.EVENTOS_INSTITUCIONALES_GIC_SGP.length) ? window.EVENTOS_INSTITUCIONALES_GIC_SGP : QUIMERA_DEFAULT_EVENTS;
-    localStorage.setItem('quimera_clinical_events', JSON.stringify(initial));
-    return initial;
+  if (data !== null) {
+    try {
+      const parsed = JSON.parse(data);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    } catch(e) {}
   }
-  try {
-    return JSON.parse(data);
-  } catch(e) {
-    return [];
+  // Si no hay datos en localStorage o es arreglo vacío pero existe el maestro institucional, inicializarlo
+  if (window.EVENTOS_INSTITUCIONALES_GIC_SGP && window.EVENTOS_INSTITUCIONALES_GIC_SGP.length > 0) {
+    localStorage.setItem('quimera_clinical_events', JSON.stringify(window.EVENTOS_INSTITUCIONALES_GIC_SGP));
+    return window.EVENTOS_INSTITUCIONALES_GIC_SGP;
   }
+  return [];
 }
 
 function saveStoredEvents(events) {

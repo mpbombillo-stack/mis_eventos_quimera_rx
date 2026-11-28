@@ -1123,47 +1123,93 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return;
       }
 
-      let events = getStoredEvents();
-      const nextNum = events.length + 92;
-      const newTrz = `TRZ-2026-000${nextNum}`;
+      // Obtener lista completa actual
+      let events = [];
+      const local = localStorage.getItem('quimera_clinical_events');
+      if (local) {
+        try { events = JSON.parse(local); } catch(err) {}
+      }
+      if (!events || events.length === 0) {
+        if (window.EVENTOS_INSTITUCIONALES_GIC_SGP && window.EVENTOS_INSTITUCIONALES_GIC_SGP.length > 0) {
+          events = [...window.EVENTOS_INSTITUCIONALES_GIC_SGP];
+        }
+      }
+
+      const nextNum = events.length + 1;
+      const newTrz = `TRZ-2026-${String(nextNum).padStart(5, '0')}`;
       
-      const pacNombre = document.getElementById('pac_nombre').value.trim();
+      const pacNombre = document.getElementById('pac_nombre').value.trim() || 'Paciente No Identificado';
       const initials = pacNombre.split(' ').map(n => n[0]).join('.').toUpperCase() + '.';
       const servicio = document.getElementById('suceso_servicio').value || 'Hospitalización';
-      const narrativa = document.getElementById('suceso_narrativa').value.trim();
-      const habitacion = document.getElementById('pac_habitacion').value.trim();
-      const asegurador = document.getElementById('pac_asegurador').value.trim();
+      const narrativa = document.getElementById('suceso_narrativa').value.trim() || 'Sin narrativa descrita';
+      const habitacion = document.getElementById('pac_habitacion').value.trim() || 'S/D';
+      const asegurador = document.getElementById('pac_asegurador').value.trim() || 'Particular';
+      const docTipo = document.getElementById('pac_tipo_doc').value;
+      const docNum = document.getElementById('pac_documento').value.trim();
+      const edad = document.getElementById('pac_edad').value || '';
+      const sexo = document.getElementById('pac_sexo').value || 'NO ESPECIFICADO';
       const isAnon = document.getElementById('rep_anonimo').checked;
-      const reportante = isAnon ? 'Anónimo' : document.getElementById('rep_nombre').value.trim();
+      const reportante = isAnon ? 'Anónimo' : (document.getElementById('rep_nombre').value.trim() || 'Personal Asistencial');
+      const cargo = document.getElementById('rep_cargo').value || 'Asistencial';
+      
+      // Fecha en formato estándar YYYY-MM-DD
+      const fechaSucesoInput = document.getElementById('suceso_fecha_hora')?.value;
+      const now = new Date();
+      const todayISO = now.toISOString().slice(0, 10);
+      const dateStr = fechaSucesoInput ? fechaSucesoInput.slice(0, 10) : todayISO;
+
+      // Normalizar severidad general para filtros y KPIs
+      let sevGeneral = 'Leve';
+      if (['Cat G', 'Cat H', 'Cat I'].includes(selectedSeverity) || selectedTipificacion.includes('GRAVE') || selectedTipificacion.includes('CENTINELA') || selectedTipificacion.includes('MORTALIDAD')) {
+        sevGeneral = 'Severo';
+      } else if (['Cat E', 'Cat F'].includes(selectedSeverity) || selectedTipificacion.includes('MODERADO')) {
+        sevGeneral = 'Moderado';
+      }
 
       const newEvent = {
         id: newTrz,
-        timeAgo: "Hace 1m",
-        title: `${selectedTaxonomy}: ${selectedSubtipo}`,
+        num: String(nextNum),
+        timeAgo: "Hace un momento",
+        title: narrativa.length > 90 ? narrativa.slice(0, 90) + '...' : `${selectedTaxonomy}: ${selectedSubtipo}`,
+        fullDescription: narrativa,
         subtipo: selectedSubtipo,
         patient: initials,
-        patientFull: pacNombre,
-        document: document.getElementById('pac_tipo_doc').value + ' ' + document.getElementById('pac_documento').value,
-        age: document.getElementById('pac_edad').value,
-        sex: document.getElementById('pac_sexo').value,
+        patientFullName: pacNombre,
+        documento: `${docTipo} ${docNum}`.trim(),
+        document: `${docTipo} ${docNum}`.trim(),
+        edad: edad,
+        sexo: sexo,
+        eps: asegurador,
         insurer: asegurador,
         room: habitacion,
         narrative: narrativa,
         reporter: reportante,
+        cargo: cargo,
         service: servicio,
-        status: "triaje",
+        serviceReporta: servicio,
+        status: "reportado", // Columna 1 del Kanban
+        estadoGestion: "EN REPORTE",
         type: selectedTipificacion,
-        severity: selectedSeverity,
-        date: new Date().toISOString().replace('T', ' ').substring(0, 16)
+        severity: sevGeneral,
+        severityNCCMERP: selectedSeverity,
+        date: dateStr,
+        dateAtencion: dateStr,
+        prevenible: "PREVENIBLE",
+        fallaActiva: selectedSubtipo,
+        fallaLatente: selectedTaxonomy,
+        barreras: "En evaluación por Comité de Seguridad",
+        factoresContrib: "En evaluación",
+        analisis: narrativa
       };
 
+      // Insertar al inicio de la lista para que sea el primer evento visible
       events.unshift(newEvent);
-      saveStoredEvents(events);
+      localStorage.setItem('quimera_clinical_events', JSON.stringify(events));
 
-      showToast(`Reporte ${newTrz} radicado exitosamente. Abriendo Consola de Triaje...`, 'success');
+      showToast(`Reporte ${newTrz} radicado exitosamente. Redirigiendo a Consola de Triaje...`, 'success');
       setTimeout(() => {
         window.location.href = '../dashboard-triaje/DashboardTriaje.html';
-      }, 1000);
+      }, 900);
     }
 
     function populateDropdownsFromDictionary() {

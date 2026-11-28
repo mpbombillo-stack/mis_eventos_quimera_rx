@@ -25,7 +25,7 @@ window.GLOSARIO_SIGLAS = [
   { sigla: "FOREAM", desc: "Formato Oficial de Reporte de Sospecha de Eventos Adversos a Medicamentos (INVIMA)." },
   { sigla: "FOREIA", desc: "Formato de Reporte de Eventos e Incidentes Adversos con Dispositivos Médicos (Tecnovigilancia INVIMA)." },
   { sigla: "LASA", desc: "Look-Alike, Sound-Alike (Medicamentos con alta similitud fonética, ortográfica o de empaque)." },
-  { sigla: "NCC MERP", desc: "National Coordinating Council for Medication Error Reporting and Prevention (Clasificación de errores Cat. A-I)." },
+  { sigla: "NCC MERP", desc: "National Coordinating Council for Medication Error Reporting and Prevention (Índice Internacional de Severidad de Errores y Eventos en Salud: Categorías A a I; Cat. A: Circunstancia de riesgo sin error; Cat. B-D: Error sin daño; Cat. E-H: Eventos con daño temporal o permanente; Cat. I: Muerte)." },
   { sigla: "AMFE / HFMEA", desc: "Análisis Modal de Fallos y Efectos en Salud (Evaluación de IPR: Severidad x Ocurrencia x Detección)." },
   { sigla: "IPR", desc: "Índice de Prioridad de Riesgo cuantitativo para la priorización de barreras de seguridad." },
   { sigla: "CIE-10", desc: "Clasificación Estadística Internacional de Enfermedades y Problemas Relacionados con la Salud (10ª Rev)." },
@@ -80,6 +80,8 @@ function renderGlosarioSiglasBar() {
         <span><strong class="text-cyan-300">PHVA:</strong> Planear-Hacer-Verificar-Actuar</span>
         <span class="text-slate-600">•</span>
         <span><strong class="text-cyan-300">SLA:</strong> Acuerdos Nivel de Servicio (72h)</span>
+        <span class="text-slate-600">•</span>
+        <span><strong class="text-cyan-300">NCC MERP:</strong> Severidad Cat. A-I (Sin Daño a Muerte)</span>
         <span class="text-slate-600">•</span>
         <span><strong class="text-cyan-300">TEA / PEP:</strong> Tasa EA / % Prevenibles</span>
       </div>
