@@ -113,6 +113,105 @@ window.DICCIONARIO_CLINICO = {
     "ERROR DIAGNÓSTICO",
     "ERROR FORMULACIÓN"
   ],
+  "fallas_activas_institucionales": {
+    "DOCUMENTACIÓN": [
+      "Diligenciamiento incompleto de la historia clínica",
+      "Consentimiento informado ausente o incompleto",
+      "Omisión de reporte de eventos adversos e incidentes por el personal",
+      "Deficiencia en el funcionamiento de la historia clínica electrónica"
+    ],
+    "IDENTIFICACIÓN DEL PACIENTE": [
+      "Falla de identificación al atender el paciente",
+      "Datos incompletos de mala calidad o equivocados",
+      "Traslado y movimiento del paciente sin adecuado proceso de identificación."
+    ],
+    "ADMINISTRACIÓN DE MEDICAMENTOS": [
+      "Error en formulación (no indicado/ inapropiado, contraindicado, duplicidad terapéutica, etc.)",
+      "Prescripción incompleta / Error en la dosis, vía de administración, frecuencia y duración de tratamiento.",
+      "Incumplimiento de los correctos en la administración de medicamentos: verificación de alergias, paciente, medicamento, dosis, frecuencia, hora, caducidad del medicamento, registro.",
+      "Vía/Sitio de administración no pertinente",
+      "Técnica incorrecta de aplicación",
+      "Mezcla de medicamentos",
+      "Medicamento no disponible por falta de stock o tipo de móvil",
+      "Administración errónea de medicamento por denominación y/o apariencia común (LASA)",
+      "Falla en identificar y definir los medicamentos con efectos secundarios importantes y molestos para los pacientes",
+      "Falta información al paciente en relación con el medicamento prescrito",
+      "Falta marcaje de medicamentos de alto riesgo clínico",
+      "Compra o formulación de medicamentos sin registro INVIMA",
+      "Prescripción de medicamento a un paciente con alergia conocida",
+      "Omisión en la Conciliación Medicamentosa durante la atención y/o traslado del paciente",
+      "Administración de medicamento por fuera del stock"
+    ],
+    "INFECCIONES (IAAS)": [
+      "Omisión en la higiene de manos en los 5 momentos de la OMS",
+      "Inadecuada asepsia y antisepsia",
+      "Contaminación del ventilador por mala manipulación",
+      "No aplicación de técnicas asépticas en procedimientos",
+      "Errores en la técnica para la ejecución de los procedimientos",
+      "Realizar procedimientos en áreas inadecuadas",
+      "Omisión de protocolos de aislamiento para la atención y traslado de pacientes con indicación de aislamiento",
+      "Omisión en la descontaminación y limpieza de equipos e implementos para la prestación de la atención (aseo terminal, contención de derrames, etc.)"
+    ],
+    "ATENCIÓN DEL PACIENTE CRÍTICO": [
+      "Falta de acompañamiento y monitoreo al paciente.",
+      "Error en la prescripción y administración de medicamentos de alto riesgo/falta de control sobre el efecto adverso del medicamento.",
+      "No identificar riesgos del paciente (Riesgo de caída, UPP, trombosis venosa, sangrado gastrointestinal, infección)",
+      "Inadecuado manejo del paciente con ventilación mecánica.",
+      "Error de diagnóstico/retraso injustificado en el diagnóstico por no toma de examen complementario / equivocación / retraso en la interpretación de los resultados.",
+      "Delirium secundario (mal manejo de la enfermedad, medicamentos, procedimientos o ambiente)",
+      "Extracción accidental de dispositivos biomédicos (tubos endotraqueales, tubos de drenaje, sondas, accesos venosos centrales y periféricos, catéteres de presiones intracardiacas o intracraneales)."
+    ],
+    "RIESGO EN PACIENTES CARDIOVASCULARES": [
+      "Error en el diagnóstico y/o manejo del paciente con enfermedad cardiovascular (infarto agudo de miocardio, otros)",
+      "Inadecuada monitorización y manejo del paciente con infarto de miocardio",
+      "No identificación del riesgo cardiovascular"
+    ],
+    "RIESGO EN LA ATENCIÓN DE PACIENTES PSIQUIÁTRICOS": [
+      "No valoración de riesgo de crisis en la fase prodrómica",
+      "Error en el diagnóstico o plan de tratamiento durante la atención",
+      "Error en la evaluación o identificación de riesgos en paciente con enfermedad mental",
+      "Manejo inadecuado del paciente con riesgo suicida y/o de autolesiones u omisión en la identificación del riesgo.",
+      "Manejo inadecuado del paciente con riesgo de agitación, heteroagresividad y/o comportamientos antisociales u omisión en la identificación del riesgo.",
+      "Manejo inadecuado del paciente con riesgo de evasión",
+      "Error en la prescripción o aplicación de medidas restrictivas",
+      "Omisión o monitoreo deficiente de efectos secundarios de los medicamentos prescritos"
+    ],
+    "PROCEDIMIENTOS QUIRÚRGICOS": [
+      "Procedimientos quirúrgicos no pertinentes",
+      "Contaminación de sitio operatorio",
+      "Realizar procedimientos en áreas inadecuadas",
+      "Técnica inapropiada",
+      "Cancelación de cirugía"
+    ],
+    "ATENCIÓN SEGURA MADRE HIJO": [
+      "Utilización inadecuada de antibióticos, anticonvulsivantes, antihipertensivo, oxitócicos, líquidos, hemoderivados y sustitutos en la atención de las mujeres durante la gestación, el parto y el puerperio.",
+      "No traslado de materna a un nivel de complejidad mayor al necesitado",
+      "Omisión en la identificación de paciente de alto riesgo",
+      "Inadecuada evaluación del trabajo de parto y omisión en la detección de signos de estado fetal insatisfactorio",
+      "Manejo sub-óptimo en el diagnóstico de membranas rotas – no utilización de ayudas diagnósticas para confirmar el diagnóstico de ruptura de membranas"
+    ],
+    "CAIDAS O TRAUMAS": [
+      "Inmovilización Inadecuada u omisión de esta",
+      "Movilización inapropiada del paciente",
+      "Falta de acompañamiento y/o monitoreo al paciente",
+      "Falta de fijación de equipos e insumos en la móvil",
+      "Identificación inadecuada del riesgo de caída del paciente",
+      "Omisión de las normas de tránsito"
+    ],
+    "FALLA POR EQUIPOS BIOMEDICOS": [
+      "Equipo biomédico no disponible",
+      "Equipo biomédico averiado/incompleto/desajustado"
+    ],
+    "FALLA POR DISPOSITIVOS MÉDICOS": [
+      "Dispositivo médico no disponible",
+      "Dispositivo médico averiado",
+      "Dispositivo médico vencido"
+    ],
+    "FALLA EN REACTIVOS DE QUÍMICA SANGUÍNEA": [
+      "Tiras de glucometría arrojan resultado errado",
+      "Error de lectura de resultado"
+    ]
+  },
   "tipo_farma": [
     "NINGUNO",
     "URTICARIA Y ANAFILAXIA",

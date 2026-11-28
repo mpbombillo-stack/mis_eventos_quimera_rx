@@ -470,11 +470,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </span>
                 <span class="text-[10px] px-1.5 py-0.2 rounded bg-warning text-on-warning font-bold">Falla Activa</span>
               </div>
-              <p class="text-xs text-on-surface">
+              <p class="text-xs text-on-surface" id="londres-falla-activa-texto">
                 Lector de código de barras de hemoderivados inoperativo en Quirófano 4 por falla de conectividad Wi-Fi hospitalaria. Se omitió la validación digital obligatoria a pie de cama.
               </p>
-              <div class="pt-1 flex items-center gap-2 text-[11px]">
-                <span class="px-2 py-0.5 rounded bg-warning-container text-warning font-bold">Barrera Tecnológica Rota</span>
+              <div class="pt-1 flex items-center justify-between gap-2 text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-warning-container text-warning font-bold" id="londres-falla-activa-tag">Barrera Tecnológica Rota</span>
+                <button type="button" onclick="abrirModalFallasActivas()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-600 hover:bg-amber-700 text-white font-semibold text-[11px] shadow-xs transition-colors">
+                  <span class="material-symbols-outlined text-[14px]">checklist</span>
+                  <span>Seleccionar Falla Activa (13 Categorías)</span>
+                </button>
               </div>
             </div>
 
@@ -609,6 +613,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span>Protocolo de Londres completado por Comité de Seguridad Clínica</span>
         </div>
         <div class="flex items-center gap-3">
+          <button type="button" onclick="abrirModalFallasActivas()" class="px-3 py-1.5 border border-amber-500/50 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded text-xs font-semibold flex items-center gap-1.5 transition-colors">
+            <span class="material-symbols-outlined text-[16px] text-amber-600">checklist</span>
+            <span>Catálogo Fallas Activas (13 Categorías)</span>
+          </button>
           <button type="button" onclick="addContributingFactor()" class="px-3 py-1.5 border border-outline-variant rounded text-xs font-semibold text-on-surface hover:bg-surface-variant flex items-center gap-1">
             <span class="material-symbols-outlined text-[15px]">add</span> Agregar Factor
           </button>
@@ -712,6 +720,56 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <button type="button" onclick="saveClavienResult()" class="px-4 py-2 bg-primary hover:bg-primary/90 text-on-primary font-bold text-xs rounded-md flex items-center gap-1.5 shadow-sm">
           <span class="material-symbols-outlined text-[16px]">save</span> Guardar Grado Clavien-Dindo
         </button>
+      </div>
+    </div>
+
+    <!-- MODAL CATÁLOGO INSTITUCIONAL DE FALLAS ACTIVAS (13 CATEGORÍAS Y COMPONENTES) -->
+    <div id="modal-fallas-activas" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+      <div class="bg-surface rounded-xl shadow-2xl border border-outline-variant w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+        <!-- HEADER MODAL -->
+        <div class="px-6 py-4 bg-primary text-on-primary flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="p-1.5 rounded bg-surface/10">
+              <span class="material-symbols-outlined text-xl">warning</span>
+            </span>
+            <div>
+              <h3 class="font-headline font-bold text-sm tracking-tight">Catálogo Institucional de Fallas Activas (Acciones Inseguras)</h3>
+              <p class="text-[11px] text-on-primary/80">Seleccione la categoría y el componente específico identificado en el análisis causal (GIC-SGP-FR-050)</p>
+            </div>
+          </div>
+          <button type="button" onclick="cerrarModalFallasActivas()" class="text-on-primary/70 hover:text-on-primary p-1 rounded-full hover:bg-surface/10 transition-colors">
+            <span class="material-symbols-outlined text-xl">close</span>
+          </button>
+        </div>
+
+        <!-- SEARCH / FILTER -->
+        <div class="p-4 border-b border-outline-variant bg-surface-variant/30 flex items-center gap-3">
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-[18px]">search</span>
+            <input type="text" id="buscador-fallas-activas" oninput="filtrarFallasActivasModal(this.value)" placeholder="Buscar acción insegura o componente causal..." class="w-full pl-9 pr-3 py-1.5 bg-surface border border-outline-variant rounded-md text-xs focus:outline-hidden focus:ring-1 focus:ring-primary text-on-surface">
+          </div>
+          <span class="text-[11px] text-on-surface-variant font-mono font-bold" id="badge-total-fallas">13 Categorías</span>
+        </div>
+
+        <!-- BODY: CATEGORÍAS Y COMPONENTES -->
+        <div class="p-6 overflow-y-auto space-y-4 flex-1 text-xs" id="lista-categorias-fallas-activas">
+          <!-- Renderizado dinámico -->
+        </div>
+
+        <!-- FOOTER MODAL -->
+        <div class="px-6 py-3 bg-surface-variant/40 border-t border-outline-variant flex items-center justify-between">
+          <div class="text-[11px] text-on-surface-variant" id="falla-activa-seleccionada-preview">
+            Ninguna falla seleccionada
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="cerrarModalFallasActivas()" class="px-3 py-1.5 border border-outline-variant rounded text-xs font-semibold hover:bg-surface-variant text-on-surface">
+              Cancelar
+            </button>
+            <button type="button" onclick="confirmarFallaActivaSeleccionada()" class="px-4 py-1.5 bg-primary hover:bg-primary/90 text-on-primary rounded text-xs font-bold transition-all shadow-xs">
+              Vincular a Factor 2 (Tarea y Tecnología)
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -894,6 +952,226 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       setTimeout(() => {
         window.location.href = '../ciclo-phva/CicloPHVA.html';
       }, 700);
+    }
+
+    // --- GESTIÓN DE MODAL Y CATÁLOGO DE FALLAS ACTIVAS (13 CATEGORÍAS) ---
+    let selectedFallaActiva = null;
+
+    function getFallasActivasDict() {
+      if (window.DICCIONARIO_CLINICO && window.DICCIONARIO_CLINICO.fallas_activas_institucionales) {
+        return window.DICCIONARIO_CLINICO.fallas_activas_institucionales;
+      }
+      return {
+        "DOCUMENTACIÓN": [
+          "Diligenciamiento incompleto de la historia clínica",
+          "Consentimiento informado ausente o incompleto",
+          "Omisión de reporte de eventos adversos e incidentes por el personal",
+          "Deficiencia en el funcionamiento de la historia clínica electrónica"
+        ],
+        "IDENTIFICACIÓN DEL PACIENTE": [
+          "Falla de identificación al atender el paciente",
+          "Datos incompletos de mala calidad o equivocados",
+          "Traslado y movimiento del paciente sin adecuado proceso de identificación."
+        ],
+        "ADMINISTRACIÓN DE MEDICAMENTOS": [
+          "Error en formulación (no indicado/ inapropiado, contraindicado, duplicidad terapéutica, etc.)",
+          "Prescripción incompleta / Error en la dosis, vía de administración, frecuencia y duración de tratamiento.",
+          "Incumplimiento de los correctos en la administración de medicamentos: verificación de alergias, paciente, medicamento, dosis, frecuencia, hora, caducidad del medicamento, registro.",
+          "Vía/Sitio de administración no pertinente",
+          "Técnica incorrecta de aplicación",
+          "Mezcla de medicamentos",
+          "Medicamento no disponible por falta de stock o tipo de móvil",
+          "Administración errónea de medicamento por denominación y/o apariencia común (LASA)",
+          "Falla en identificar y definir los medicamentos con efectos secundarios importantes y molestos para los pacientes",
+          "Falta información al paciente en relación con el medicamento prescrito",
+          "Falta marcaje de medicamentos de alto riesgo clínico",
+          "Compra o formulación de medicamentos sin registro INVIMA",
+          "Prescripción de medicamento a un paciente con alergia conocida",
+          "Omisión en la Conciliación Medicamentosa durante la atención y/o traslado del paciente",
+          "Administración de medicamento por fuera del stock"
+        ],
+        "INFECCIONES (IAAS)": [
+          "Omisión en la higiene de manos en los 5 momentos de la OMS",
+          "Inadecuada asepsia y antisepsia",
+          "Contaminación del ventilador por mala manipulación",
+          "No aplicación de técnicas asépticas en procedimientos",
+          "Errores en la técnica para la ejecución de los procedimientos",
+          "Realizar procedimientos en áreas inadecuadas",
+          "Omisión de protocolos de aislamiento para la atención y traslado de pacientes con indicación de aislamiento",
+          "Omisión en la descontaminación y limpieza de equipos e implementos para la prestación de la atención (aseo terminal, contención de derrames, etc.)"
+        ],
+        "ATENCIÓN DEL PACIENTE CRÍTICO": [
+          "Falta de acompañamiento y monitoreo al paciente.",
+          "Error en la prescripción y administración de medicamentos de alto riesgo/falta de control sobre el efecto adverso del medicamento.",
+          "No identificar riesgos del paciente (Riesgo de caída, UPP, trombosis venosa, sangrado gastrointestinal, infección)",
+          "Inadecuado manejo del paciente con ventilación mecánica.",
+          "Error de diagnóstico/retraso injustificado en el diagnóstico por no toma de examen complementario / equivocación / retraso en la interpretación de los resultados.",
+          "Delirium secundario (mal manejo de la enfermedad, medicamentos, procedimientos o ambiente)",
+          "Extracción accidental de dispositivos biomédicos (tubos endotraqueales, tubos de drenaje, sondas, accesos venosos centrales y periféricos, catéteres de presiones intracardiacas o intracraneales)."
+        ],
+        "RIESGO EN PACIENTES CARDIOVASCULARES": [
+          "Error en el diagnóstico y/o manejo del paciente con enfermedad cardiovascular (infarto agudo de miocardio, otros)",
+          "Inadecuada monitorización y manejo del paciente con infarto de miocardio",
+          "No identificación del riesgo cardiovascular"
+        ],
+        "RIESGO EN LA ATENCIÓN DE PACIENTES PSIQUIÁTRICOS": [
+          "No valoración de riesgo de crisis en la fase prodrómica",
+          "Error en el diagnóstico o plan de tratamiento durante la atención",
+          "Error en la evaluación o identificación de riesgos en paciente con enfermedad mental",
+          "Manejo inadecuado del paciente con riesgo suicida y/o de autolesiones u omisión en la identificación del riesgo.",
+          "Manejo inadecuado del paciente con riesgo de agitación, heteroagresividad y/o comportamientos antisociales u omisión en la identificación del riesgo.",
+          "Manejo inadecuado del paciente con riesgo de evasión",
+          "Error en la prescripción o aplicación de medidas restrictivas",
+          "Omisión o monitoreo deficiente de efectos secundarios de los medicamentos prescritos"
+        ],
+        "PROCEDIMIENTOS QUIRÚRGICOS": [
+          "Procedimientos quirúrgicos no pertinentes",
+          "Contaminación de sitio operatorio",
+          "Realizar procedimientos en áreas inadecuadas",
+          "Técnica inapropiada",
+          "Cancelación de cirugía"
+        ],
+        "ATENCIÓN SEGURA MADRE HIJO": [
+          "Utilización inadecuada de antibióticos, anticonvulsivantes, antihipertensivo, oxitócicos, líquidos, hemoderivados y sustitutos en la atención de las mujeres durante la gestación, el parto y el puerperio.",
+          "No traslado de materna a un nivel de complejidad mayor al necesitado",
+          "Omisión en la identificación de paciente de alto riesgo",
+          "Inadecuada evaluación del trabajo de parto y omisión en la detección de signos de estado fetal insatisfactorio",
+          "Manejo sub-óptimo en el diagnóstico de membranas rotas – no utilización de ayudas diagnósticas para confirmar el diagnóstico de ruptura de membranas"
+        ],
+        "CAIDAS O TRAUMAS": [
+          "Inmovilización Inadecuada u omisión de esta",
+          "Movilización inapropiada del paciente",
+          "Falta de acompañamiento y/o monitoreo al paciente",
+          "Falta de fijación de equipos e insumos en la móvil",
+          "Identificación inadecuada del riesgo de caída del paciente",
+          "Omisión de las normas de tránsito"
+        ],
+        "FALLA POR EQUIPOS BIOMEDICOS": [
+          "Equipo biomédico no disponible",
+          "Equipo biomédico averiado/incompleto/desajustado"
+        ],
+        "FALLA POR DISPOSITIVOS MÉDICOS": [
+          "Dispositivo médico no disponible",
+          "Dispositivo médico averiado",
+          "Dispositivo médico vencido"
+        ],
+        "FALLA EN REACTIVOS DE QUÍMICA SANGUÍNEA": [
+          "Tiras de glucometría arrojan resultado errado",
+          "Error de lectura de resultado"
+        ]
+      };
+    }
+
+    function abrirModalFallasActivas() {
+      const modal = document.getElementById('modal-fallas-activas');
+      if (modal) modal.classList.remove('hidden');
+      renderizarCategoriasFallasActivas();
+    }
+
+    function cerrarModalFallasActivas() {
+      const modal = document.getElementById('modal-fallas-activas');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function renderizarCategoriasFallasActivas(filtro = '') {
+      const container = document.getElementById('lista-categorias-fallas-activas');
+      if (!container) return;
+      const dict = getFallasActivasDict();
+      const term = filtro.toLowerCase().trim();
+
+      const categorias = Object.keys(dict).sort((a, b) => a.localeCompare(b));
+      let html = '';
+      let matchesCount = 0;
+
+      categorias.forEach((cat, idx) => {
+        const items = dict[cat] || [];
+        const itemsFiltrados = items.filter(it => !term || it.toLowerCase().includes(term) || cat.toLowerCase().includes(term));
+        if (itemsFiltrados.length === 0) return;
+
+        matchesCount += itemsFiltrados.length;
+        const isFirst = idx === 0 || term.length > 0;
+
+        html += `
+          <div class="border border-outline-variant rounded-lg overflow-hidden bg-surface">
+            <details class="group" ${isFirst ? 'open' : ''}>
+              <summary class="flex items-center justify-between p-3.5 bg-surface-variant/40 hover:bg-surface-variant/70 cursor-pointer select-none transition-colors">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                  <span class="font-headline font-bold text-xs text-on-surface uppercase tracking-wider">${cat}</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-surface border border-outline-variant font-mono font-bold text-on-surface-variant">${itemsFiltrados.length} componentes</span>
+                </div>
+                <span class="material-symbols-outlined text-[18px] text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+              </summary>
+              <div class="p-3 bg-surface space-y-1.5 divide-y divide-outline-variant/40">
+                ${itemsFiltrados.map(item => {
+                  const isChecked = selectedFallaActiva && selectedFallaActiva.item === item && selectedFallaActiva.categoria === cat;
+                  return `
+                    <label class="flex items-start gap-2.5 pt-1.5 pb-1 px-2 rounded hover:bg-amber-50/60 cursor-pointer transition-colors">
+                      <input type="radio" name="falla_activa_radio" onchange="seleccionarFallaActivaItem('${cat.replace(/'/g, "\\'")}', '${item.replace(/'/g, "\\'")}')" ${isChecked ? 'checked' : ''} class="mt-0.5 text-amber-600 focus:ring-amber-500">
+                      <div class="flex-1">
+                        <span class="text-xs text-on-surface block font-medium leading-snug">${item}</span>
+                        <span class="text-[10px] text-on-surface-variant font-mono">${cat}</span>
+                      </div>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </details>
+          </div>
+        `;
+      });
+
+      if (!html) {
+        html = `
+          <div class="p-8 text-center text-on-surface-variant">
+            <span class="material-symbols-outlined text-3xl text-slate-400 mb-1">search_off</span>
+            <p>No se encontraron componentes de fallas activas que coincidan con "${filtro}".</p>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+      const badgeTotal = document.getElementById('badge-total-fallas');
+      if (badgeTotal) {
+        badgeTotal.innerText = `${matchesCount} Componentes en 13 Categorías`;
+      }
+    }
+
+    function filtrarFallasActivasModal(query) {
+      renderizarCategoriasFallasActivas(query);
+    }
+
+    function seleccionarFallaActivaItem(categoria, item) {
+      selectedFallaActiva = { categoria, item };
+      const preview = document.getElementById('falla-activa-seleccionada-preview');
+      if (preview) {
+        preview.innerHTML = `
+          <span class="text-amber-700 font-bold font-mono">[${categoria}]</span>: 
+          <span class="font-medium text-on-surface">${item}</span>
+        `;
+      }
+    }
+
+    function confirmarFallaActivaSeleccionada() {
+      if (!selectedFallaActiva) {
+        alert('Por favor elija un componente de falla activa antes de confirmar.');
+        return;
+      }
+
+      // Actualizar Factor 2 en el Protocolo de Londres
+      const textoEl = document.getElementById('londres-falla-activa-texto');
+      if (textoEl) {
+        textoEl.innerHTML = `<strong>[${selectedFallaActiva.categoria}]</strong>: ${selectedFallaActiva.item}`;
+      }
+
+      const tagEl = document.getElementById('londres-falla-activa-tag');
+      if (tagEl) {
+        tagEl.innerText = selectedFallaActiva.categoria;
+        tagEl.className = 'px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold border border-amber-300';
+      }
+
+      cerrarModalFallasActivas();
+      showToast(`Falla activa vinculada: ${selectedFallaActiva.item}`, 'success');
     }
 
     // --- GESTIÓN DE EVENTOS CRONOLÓGICOS ASCENDENTES, FILTROS Y PAGINACIÓN ---
