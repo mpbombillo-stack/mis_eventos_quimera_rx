@@ -165,10 +165,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex justify-between text-xs py-1"><span>Inventario INVIMA</span><span class="text-success font-bold">Sincronizado ✓</span></div>
         </div>
         <div class="bg-surface border border-outline-variant rounded-lg p-4 space-y-2">
-          <div class="text-xs font-bold text-primary uppercase">Estructura Hospitalaria</div>
-          <div class="flex justify-between text-xs py-1 border-b border-outline-variant"><span>Sedes Activas</span><span class="font-mono font-bold">3 Sedes</span></div>
-          <div class="flex justify-between text-xs py-1 border-b border-outline-variant"><span>Servicios / Pabellones</span><span class="font-mono font-bold">24 Unidades</span></div>
-          <div class="flex justify-between text-xs py-1"><span>Camas Habilitadas</span><span class="font-mono font-bold">510 Camas</span></div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-primary uppercase">Estructura Hospitalaria</span>
+            <a href="../configuracion-asistencial/ConfiguracionAsistencial.html" class="text-[10px] text-primary hover:underline font-bold flex items-center gap-0.5" title="Parametrizar sedes, unidades y capacidad">
+              <span class="material-symbols-outlined text-[13px]">tune</span> Parametrizar
+            </a>
+          </div>
+          <div class="flex justify-between text-xs py-1 border-b border-outline-variant">
+            <span>Sedes Activas</span>
+            <span class="font-mono font-bold" id="kpi-sedes-activas">3 Sedes</span>
+          </div>
+          <div class="flex justify-between text-xs py-1 border-b border-outline-variant">
+            <span>Servicios / Pabellones</span>
+            <span class="font-mono font-bold" id="kpi-servicios-unidades">24 Unidades</span>
+          </div>
+          <div class="flex justify-between text-xs py-1">
+            <span>Camas Habilitadas</span>
+            <span class="font-mono font-bold" id="kpi-camas-habilitadas">510 Camas</span>
+          </div>
         </div>
       </div>
 
@@ -509,9 +523,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       closeUserModal();
     }
 
+    function renderEstructuraHospitalaria() {
+      // Leer sedes parametrizadas
+      const sedesRaw = localStorage.getItem('quimera_sedes');
+      const sedes = sedesRaw ? JSON.parse(sedesRaw) : [
+        { id: "SDE-01", nombre: "Sede Principal - Alta Complejidad", ciudad: "Manizales", direccion: "Cra 23 # 65-12", estado: "Activa" },
+        { id: "SDE-02", nombre: "Sede Centro Quirúrgico Ambulatorio", ciudad: "Manizales", direccion: "Cl 54 # 25-10", estado: "Activa" },
+        { id: "SDE-03", nombre: "Sede Consulta Externa y Diagnóstico", ciudad: "Manizales", direccion: "Av Santander # 45-20", estado: "Activa" }
+      ];
+
+      // Leer servicios parametrizados
+      const serviciosRaw = localStorage.getItem('quimera_servicios');
+      const servicios = serviciosRaw ? JSON.parse(serviciosRaw) : [];
+
+      // Calcular número de sedes activas
+      const sedesActivas = sedes.filter(s => s.estado === 'Activa' || !s.estado).length;
+      
+      // Calcular número de unidades/servicios y camas totales habilitadas
+      const totalServicios = servicios.length > 0 ? servicios.length : 24;
+      const totalCamas = servicios.length > 0 ? 
+        servicios.reduce((acc, s) => acc + (parseInt(s.camas) || 0), 0) : 510;
+
+      const elSedes = document.getElementById('kpi-sedes-activas');
+      const elServ = document.getElementById('kpi-servicios-unidades');
+      const elCamas = document.getElementById('kpi-camas-habilitadas');
+
+      if (elSedes) elSedes.innerText = `${sedesActivas} Sede${sedesActivas !== 1 ? 's' : ''}`;
+      if (elServ) elServ.innerText = `${totalServicios} Unidades`;
+      if (elCamas) elCamas.innerText = `${totalCamas} Camas`;
+    }
+
     // Inicializar al cargar
     document.addEventListener('DOMContentLoaded', () => {
       renderUsers();
+      renderEstructuraHospitalaria();
     });
   </script>
 </body></html>

@@ -90,23 +90,52 @@
       </div>
 
       <!-- TABS DE CONFIGURACIÓN -->
-      <div class="flex border-b border-slate-200 gap-4 text-xs font-semibold">
-        <button id="tab-btn-servicios" onclick="switchTab('servicios')" class="pb-2 border-b-2 border-blue-600 text-blue-600 flex items-center gap-1.5">
+      <div class="flex border-b border-slate-200 gap-4 text-xs font-semibold overflow-x-auto pb-1">
+        <button id="tab-btn-sedes" onclick="switchTab('sedes')" class="pb-2 border-b-2 border-blue-600 text-blue-600 flex items-center gap-1.5 whitespace-nowrap">
+          <span class="material-symbols-outlined text-[16px]">apartment</span>
+          <span>1. Sedes Hospitalarias (<span id="count-sedes">0</span>)</span>
+        </button>
+        <button id="tab-btn-servicios" onclick="switchTab('servicios')" class="pb-2 text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap">
           <span class="material-symbols-outlined text-[16px]">domain</span>
-          <span>1. Servicios Asistenciales (<span id="count-servicios">0</span>)</span>
+          <span>2. Servicios / Pabellones (<span id="count-servicios">0</span>)</span>
         </button>
-        <button id="tab-btn-cargos" onclick="switchTab('cargos')" class="pb-2 text-slate-500 hover:text-slate-800 flex items-center gap-1.5">
+        <button id="tab-btn-cargos" onclick="switchTab('cargos')" class="pb-2 text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap">
           <span class="material-symbols-outlined text-[16px]">badge</span>
-          <span>2. Profesiones / Cargos (<span id="count-cargos">0</span>)</span>
+          <span>3. Profesiones / Cargos (<span id="count-cargos">0</span>)</span>
         </button>
-        <button id="tab-btn-profesionales" onclick="switchTab('profesionales')" class="pb-2 text-slate-500 hover:text-slate-800 flex items-center gap-1.5">
+        <button id="tab-btn-profesionales" onclick="switchTab('profesionales')" class="pb-2 text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap">
           <span class="material-symbols-outlined text-[16px]">group</span>
-          <span>3. Directorio de Profesionales (<span id="count-profesionales">0</span>)</span>
+          <span>4. Directorio Asistencial (<span id="count-profesionales">0</span>)</span>
         </button>
       </div>
 
+      <!-- SECCIÓN 0: SEDES HOSPITALARIAS -->
+      <div id="tab-content-sedes" class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="text-xs text-slate-500">Gestión de sedes físicas e infraestructura hospitalaria de la institución.</div>
+          <button onclick="openSedeModal()" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-lg flex items-center gap-1 shadow-sm">
+            <span class="material-symbols-outlined text-[16px]">add_business</span> Agregar Sede
+          </button>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-3">Código</th>
+                <th class="px-4 py-3">Nombre de la Sede</th>
+                <th class="px-4 py-3">Ciudad / Municipio</th>
+                <th class="px-4 py-3">Dirección</th>
+                <th class="px-4 py-3">Estado</th>
+                <th class="px-4 py-3 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="sedes-table-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- SECCIÓN 1: SERVICIOS ASISTENCIALES -->
-      <div id="tab-content-servicios" class="space-y-4">
+      <div id="tab-content-servicios" class="hidden space-y-4">
         <div class="flex items-center justify-between">
           <div class="text-xs text-slate-500">Servicios hospitalarios habilitados donde pueden ocurrir los eventos e incidentes clínicos.</div>
           <button onclick="openServicioModal()" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-lg flex items-center gap-1 shadow-sm">
@@ -181,6 +210,43 @@
       </div>
 
     </main>
+  </div>
+
+  <!-- MODAL SEDE -->
+  <div id="modalSede" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <h3 class="font-bold text-sm text-slate-900 flex items-center gap-1.5" id="modalSedeTitle">
+        <span class="material-symbols-outlined text-blue-600">apartment</span> <span id="modalSedeHeader">Agregar Sede Hospitalaria</span>
+      </h3>
+      <form onsubmit="saveSede(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="editSedeId">
+        <div>
+          <label class="block font-semibold mb-1">Nombre de la Sede:</label>
+          <input type="text" id="sede_nombre" required placeholder="Ej: Sede Principal - Alta Complejidad" class="w-full border border-slate-300 rounded px-3 py-1.5 outline-none focus:border-blue-600">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold mb-1">Ciudad / Municipio:</label>
+            <input type="text" id="sede_ciudad" required placeholder="Ej: Manizales" class="w-full border border-slate-300 rounded px-3 py-1.5 outline-none focus:border-blue-600">
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Estado Operativo:</label>
+            <select id="sede_estado" class="w-full border border-slate-300 rounded px-3 py-1.5 outline-none focus:border-blue-600">
+              <option value="Activa">Activa</option>
+              <option value="Inactiva">Inactiva</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Dirección Física:</label>
+          <input type="text" id="sede_direccion" required placeholder="Ej: Carrera 23 # 65-12" class="w-full border border-slate-300 rounded px-3 py-1.5 outline-none focus:border-blue-600">
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t">
+          <button type="button" onclick="closeModal('modalSede')" class="px-3 py-1.5 border rounded text-slate-600">Cancelar</button>
+          <button type="submit" class="px-4 py-1.5 bg-blue-600 text-white rounded font-bold">Guardar</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- MODAL SERVICIO -->
@@ -285,13 +351,20 @@
   </div>
 
   <script>
+    // Sedes hospitalarias parametrizables
+    const DEFAULT_SEDES = [
+      { id: "SDE-01", nombre: "Sede Principal - Alta Complejidad", ciudad: "Manizales", direccion: "Cra 23 # 65-12", estado: "Activa" },
+      { id: "SDE-02", nombre: "Sede Centro Quirúrgico Ambulatorio", ciudad: "Manizales", direccion: "Cl 54 # 25-10", estado: "Activa" },
+      { id: "SDE-03", nombre: "Sede Consulta Externa y Diagnóstico", ciudad: "Manizales", direccion: "Av Santander # 45-20", estado: "Activa" }
+    ];
+
     // Inicializar datos maestros en localStorage alineados con GIC-SGP-FR-050
     const DEFAULT_SERVICIOS = (window.DICCIONARIO_CLINICO && window.DICCIONARIO_CLINICO.unidades_atencion) ?
       window.DICCIONARIO_CLINICO.unidades_atencion.map((u, i) => ({
         id: `SRV-0${i + 1}`,
         nombre: u,
         pabellon: u.includes('UCI') ? 'Pabellón Crítico' : (u.includes('CIRUGIA') ? 'Bloque Quirúrgico' : 'Área Asistencial'),
-        camas: u.includes('CONSULTA') || u.includes('FARMACIA') || u.includes('LABORATORIO') ? 0 : 20,
+        camas: u.includes('CONSULTA') || u.includes('FARMACIA') || u.includes('LABORATORIO') ? 0 : 25,
         estado: 'Activo'
       })) : [
         { id: "SRV-01", nombre: "UCI Adultos", pabellon: "Piso 3 Torre Alta", camas: 24, estado: "Activo" },
@@ -335,23 +408,44 @@
     }
 
     function switchTab(tab) {
-      ['servicios', 'cargos', 'profesionales'].forEach(t => {
+      ['sedes', 'servicios', 'cargos', 'profesionales'].forEach(t => {
         const btn = document.getElementById(`tab-btn-${t}`);
         const content = document.getElementById(`tab-content-${t}`);
+        if (!btn || !content) return;
         if (t === tab) {
-          btn.className = 'pb-2 border-b-2 border-blue-600 text-blue-600 flex items-center gap-1.5';
+          btn.className = 'pb-2 border-b-2 border-blue-600 text-blue-600 flex items-center gap-1.5 whitespace-nowrap';
           content.classList.remove('hidden');
         } else {
-          btn.className = 'pb-2 text-slate-500 hover:text-slate-800 flex items-center gap-1.5';
+          btn.className = 'pb-2 text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap';
           content.classList.add('hidden');
         }
       });
     }
 
     function renderAll() {
+      renderSedes();
       renderServicios();
       renderCargos();
       renderProfesionales();
+    }
+
+    function renderSedes() {
+      const data = getParamData('sedes', DEFAULT_SEDES);
+      document.getElementById('count-sedes').innerText = data.length;
+      const tbody = document.getElementById('sedes-table-body');
+      tbody.innerHTML = data.map(s => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-2.5 font-mono font-bold text-slate-700">${s.id}</td>
+          <td class="px-4 py-2.5 font-bold text-slate-900">${s.nombre}</td>
+          <td class="px-4 py-2.5 text-slate-600">${s.ciudad}</td>
+          <td class="px-4 py-2.5 text-slate-600">${s.direccion}</td>
+          <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${s.estado === 'Activa' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">${s.estado}</span></td>
+          <td class="px-4 py-2.5 text-right space-x-1">
+            <button onclick="editSede('${s.id}')" class="p-1 text-blue-600 hover:bg-slate-200 rounded" title="Editar"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+            <button onclick="deleteSede('${s.id}')" class="p-1 text-rose-600 hover:bg-slate-200 rounded" title="Eliminar"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+          </td>
+        </tr>
+      `).join('');
     }
 
     function renderServicios() {
@@ -413,6 +507,56 @@
 
     function closeModal(id) {
       document.getElementById(id).classList.add('hidden');
+    }
+
+    // Funciones Sedes
+    function openSedeModal() {
+      document.getElementById('editSedeId').value = '';
+      document.getElementById('modalSedeHeader').innerText = 'Agregar Sede Hospitalaria';
+      document.getElementById('sede_nombre').value = '';
+      document.getElementById('sede_ciudad').value = 'Manizales';
+      document.getElementById('sede_direccion').value = '';
+      document.getElementById('sede_estado').value = 'Activa';
+      document.getElementById('modalSede').classList.remove('hidden');
+    }
+    function saveSede(e) {
+      e.preventDefault();
+      const id = document.getElementById('editSedeId').value;
+      const nombre = document.getElementById('sede_nombre').value.trim();
+      const ciudad = document.getElementById('sede_ciudad').value.trim();
+      const direccion = document.getElementById('sede_direccion').value.trim();
+      const estado = document.getElementById('sede_estado').value;
+      let data = getParamData('sedes', DEFAULT_SEDES);
+      if (id) {
+        data = data.map(s => s.id === id ? { ...s, nombre, ciudad, direccion, estado } : s);
+      } else {
+        data.push({ id: `SDE-0${data.length + 1}`, nombre, ciudad, direccion, estado });
+      }
+      saveParamData('sedes', data);
+      closeModal('modalSede');
+      renderSedes();
+      showToast('Sede hospitalaria guardada correctamente', 'success');
+    }
+    function editSede(id) {
+      const data = getParamData('sedes', DEFAULT_SEDES);
+      const s = data.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById('editSedeId').value = s.id;
+      document.getElementById('modalSedeHeader').innerText = 'Editar Sede Hospitalaria';
+      document.getElementById('sede_nombre').value = s.nombre;
+      document.getElementById('sede_ciudad').value = s.ciudad;
+      document.getElementById('sede_direccion').value = s.direccion;
+      document.getElementById('sede_estado').value = s.estado || 'Activa';
+      document.getElementById('modalSede').classList.remove('hidden');
+    }
+    function deleteSede(id) {
+      if (confirm('¿Desea retirar esta sede hospitalaria?')) {
+        let data = getParamData('sedes', DEFAULT_SEDES);
+        data = data.filter(x => x.id !== id);
+        saveParamData('sedes', data);
+        renderSedes();
+        showToast('Sede retirada de la configuración', 'info');
+      }
     }
 
     // Funciones Servicios
@@ -559,12 +703,13 @@
     }
 
     function restoreDefaults() {
-      if (confirm('¿Restablecer servicios, cargos y profesionales a los valores predeterminados?')) {
+      if (confirm('¿Restablecer sedes, servicios, cargos y profesionales a los valores predeterminados?')) {
+        localStorage.removeItem('quimera_sedes');
         localStorage.removeItem('quimera_servicios');
         localStorage.removeItem('quimera_cargos');
         localStorage.removeItem('quimera_profesionales');
         renderAll();
-        showToast('Configuración restablecida a valores estándar', 'success');
+        showToast('Configuración hospitalaria restablecida a valores estándar', 'success');
       }
     }
 
