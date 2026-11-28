@@ -73,16 +73,27 @@ function renderTriajeDashboard() {
     const text = `${ev.id} ${ev.title} ${ev.patient} ${ev.service} ${ev.type} ${ev.reporter || ''}`.toLowerCase();
     const matchQ = !q || text.includes(q);
     const matchS = (s === 'ALL') || (ev.service && ev.service.toLowerCase().includes(s.toLowerCase()));
-    const matchT = (tSel === 'ALL') || ((ev.type || '').toUpperCase() === tSel.toUpperCase());
+    
+    // Normalizar tipología para coincidencia exacta o inclusiva
+    let matchT = (tSel === 'ALL');
+    if (!matchT && ev.type) {
+      const evT = ev.type.trim().toUpperCase();
+      const targetT = tSel.trim().toUpperCase();
+      matchT = (evT === targetT) || 
+               (targetT === 'REACCIÓN MEDICAMENTOSA' && (evT.includes('REACCI') || evT.includes('MEDICAMENT'))) ||
+               (targetT.includes('CANCELACIÓN') && evT.includes(targetT));
+    }
     return matchQ && matchS && matchT;
   });
 
-  // 1. Recalcular KPIs superiores
-  const totalActivos = events.filter(e => e.status !== 'cerrado').length;
-  const pendientesTriaje = events.filter(e => e.status === 'reportado').length;
-  const enPhva = events.filter(e => e.status === 'phva').length;
-  const centinelas = events.filter(e => (e.type && e.type.toUpperCase().includes('CENTINELA')) || e.severity === 'Severo').length;
-  const cerrados = events.filter(e => e.status === 'cerrado').length;
+  // 1. Recalcular KPIs superiores DINÁMICAMENTE sobre el subconjunto filtrado (o total si es ALL)
+  const baseCalculo = (tSel !== 'ALL' || s !== 'ALL' || q) ? filtered : events;
+
+  const totalActivos = baseCalculo.filter(e => e.status !== 'cerrado').length;
+  const pendientesTriaje = baseCalculo.filter(e => e.status === 'reportado').length;
+  const enPhva = baseCalculo.filter(e => e.status === 'phva').length;
+  const centinelas = baseCalculo.filter(e => (e.type && e.type.toUpperCase().includes('CENTINELA')) || e.severity === 'Severo').length;
+  const cerrados = baseCalculo.filter(e => e.status === 'cerrado').length;
 
   const elTotal = document.getElementById('kpi-eventos-activos-num');
   if (elTotal) elTotal.innerText = totalActivos;
@@ -102,7 +113,7 @@ function renderTriajeDashboard() {
   if (centinelas === 0) {
     if (elCentTimer) elCentTimer.classList.add('hidden');
     if (elCentLink) elCentLink.classList.add('hidden');
-    if (elCentDesc) elCentDesc.innerText = 'Sin eventos centinela activos';
+    if (elCentDesc) elCentDesc.innerText = tSel !== 'ALL' ? `0 centinelas en tipo ${tSel}` : 'Sin eventos centinela activos';
     if (elCentCard) elCentCard.className = 'bg-surface border border-outline-variant rounded-lg p-4 shadow-sm relative overflow-hidden flex flex-col justify-between';
   } else {
     if (elCentTimer) elCentTimer.classList.remove('hidden');
@@ -112,7 +123,7 @@ function renderTriajeDashboard() {
   }
 
   // KPI 3: Brote IAAS
-  const iaasEvents = events.filter(e => {
+  const iaasEvents = baseCalculo.filter(e => {
     const t = (e.type || '').toUpperCase() + (e.title || '').toUpperCase() + (e.fullDescription || '').toUpperCase();
     return t.includes('IAAS') || t.includes('INFECC') || t.includes('BACTER') || t.includes('KPC') || t.includes('BROTE');
   });
@@ -124,7 +135,7 @@ function renderTriajeDashboard() {
 
   if (iaasEvents.length === 0) {
     if (elIaasNum) elIaasNum.innerText = '0 Aislados';
-    if (elIaasDesc) elIaasDesc.innerText = 'Sin alertas de brotes infecciosos activos';
+    if (elIaasDesc) elIaasDesc.innerText = tSel !== 'ALL' ? `0 IAAS en categoría seleccionada` : 'Sin alertas de brotes infecciosos activos';
     if (elIaasServ) elIaasServ.innerHTML = 'Servicio: <strong>Todos sin novedades</strong>';
     if (elIaasEst) {
       elIaasEst.innerText = 'Bajo Control';
@@ -153,7 +164,7 @@ function renderTriajeDashboard() {
   const elPep = document.getElementById('kpi-res256-pep');
   const elMeta = document.getElementById('kpi-res256-meta');
 
-  if (events.length === 0) {
+  if (baseCalculo.length === 0) {
     if (elTea) elTea.innerText = '0.00%';
     if (elPep) elPep.innerText = '0.0%';
     if (elMeta) {
@@ -161,11 +172,10 @@ function renderTriajeDashboard() {
       elMeta.className = 'text-on-surface-variant font-semibold';
     }
   } else {
-    const prevCount = events.filter(e => (e.prevenible || '').toUpperCase().includes('PREVENIBLE') && !(e.prevenible || '').toUpperCase().includes('NO PREVENIBLE')).length;
-    const pepCalc = events.length > 0 ? ((prevCount / events.length) * 100).toFixed(1) : '0.0';
-    // TEA estimada (ej. eventos adversos sobre egresos o sobre total)
-    const eaCount = events.filter(e => (e.type || '').toUpperCase().includes('EVENTO ADVERSO')).length;
-    const teaCalc = ((eaCount / 800) * 10).toFixed(2); // tasa estandarizada
+    const prevCount = baseCalculo.filter(e => (e.prevenible || '').toUpperCase().includes('PREVENIBLE') && !(e.prevenible || '').toUpperCase().includes('NO PREVENIBLE')).length;
+    const pepCalc = baseCalculo.length > 0 ? ((prevCount / baseCalculo.length) * 100).toFixed(1) : '0.0';
+    const eaCount = baseCalculo.filter(e => (e.type || '').toUpperCase().includes('EVENTO ADVERSO')).length;
+    const teaCalc = ((eaCount / 800) * 10).toFixed(2);
 
     if (elTea) elTea.innerText = `${teaCalc}%`;
     if (elPep) elPep.innerText = `${pepCalc}%`;
@@ -261,7 +271,7 @@ function createKanbanCardHTML(ev) {
         <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${badgeColor}">
           ${ev.type || 'Evento Clínico'}
         </span>
-        <button type="button" class="text-xs text-primary font-bold hover:underline flex items-center gap-0.5">
+        <button type="button" onclick="event.stopPropagation(); derivarEventoACausal('${ev.id}', '${escapeQuotes(ev.type)}')" class="text-xs text-primary font-bold hover:underline flex items-center gap-0.5" title="Abrir en Análisis Causal / Naranjo">
           <span>Gestionar</span>
           <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
         </button>
@@ -273,6 +283,15 @@ function createKanbanCardHTML(ev) {
 function escapeQuotes(str) {
   if (!str) return '';
   return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+}
+
+function derivarEventoACausal(trzId, type) {
+  const isRAM = type && (type.toUpperCase().includes('REACCI') || type.toUpperCase().includes('MEDICAMENT'));
+  const targetUrl = `../analisis-causal/AnalisisCausal.html?trzId=${encodeURIComponent(trzId)}${isRAM ? '&tab=naranjo' : ''}`;
+  showToast(`Derivando ${trzId} a Espacio Causal${isRAM ? ' (Algoritmo de Naranjo RAM)' : ' (Protocolo de Londres)'}...`, 'info');
+  setTimeout(() => {
+    window.location.href = targetUrl;
+  }, 400);
 }
 
 // Inyectar barra de control de datos (Limpiar y Cargar GIC-SGP-FR-050)
@@ -322,4 +341,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (sInput) sInput.addEventListener('input', renderTriajeDashboard);
   const sSelect = document.getElementById('quimera-service-select');
   if (sSelect) sSelect.addEventListener('change', renderTriajeDashboard);
+  const tSelect = document.getElementById('quimera-type-select');
+  if (tSelect) tSelect.addEventListener('change', renderTriajeDashboard);
 });

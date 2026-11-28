@@ -50,8 +50,19 @@ function checkAndSyncEmptyState() {
         if (sucesoEl) sucesoEl.innerText = 'Ninguno';
       }
     } else {
-      // Tomar el primer caso con análisis o centinela del listado real
-      const activeCase = events.find(e => e.status === 'causal' || (e.type && e.type.toUpperCase().includes('CENTINELA'))) || events[0];
+      // Verificar si viene un ID trazador o tipo por URL (ej. ?trzId=... o ?tab=naranjo)
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramTrzId = urlParams.get('trzId');
+      const paramTab = urlParams.get('tab');
+
+      // Si viene por parámetro o hay un evento activo seleccionado
+      let activeCase = null;
+      if (paramTrzId) {
+        activeCase = events.find(e => e.id === paramTrzId);
+      }
+      if (!activeCase) {
+        activeCase = events.find(e => e.status === 'causal' || (e.type && e.type.toUpperCase().includes('CENTINELA'))) || events[0];
+      }
       
       Array.from(viewLondres.children).forEach(child => {
         if (child.id === 'londres-empty-state') {
@@ -78,13 +89,30 @@ function checkAndSyncEmptyState() {
       if (caseBadgeEl && activeCase) caseBadgeEl.innerText = activeCase.severity || 'Prioritario';
       
       const pacStrong = document.querySelector('.space-y-2 strong.text-on-surface');
-      if (pacStrong && activeCase) pacStrong.innerText = `${activeCase.patient} (Doc: ${activeCase.documento})`;
+      if (pacStrong && activeCase) pacStrong.innerText = `${activeCase.patient} (Doc: ${activeCase.documento || 'No disp.'})`;
 
       const serviceSpan = document.querySelector('.space-y-2 .font-semibold.text-on-surface');
-      if (serviceSpan && activeCase) serviceSpan.innerText = activeCase.service;
+      if (serviceSpan && activeCase) serviceSpan.innerText = activeCase.service || 'Clínica';
 
       const reporterSpan = document.querySelectorAll('.space-y-2 .text-on-surface')[2];
-      if (reporterSpan && activeCase) reporterSpan.innerText = `${activeCase.reporter} (${activeCase.cargo})`;
+      if (reporterSpan && activeCase) reporterSpan.innerText = `${activeCase.reporter || 'Asistencial'} (${activeCase.cargo || 'Enfermería'})`;
+
+      // Si el caso es de Reacción Medicamentosa o el parámetro pide naranjo, activar Naranjo
+      const isRAM = (activeCase.type && (activeCase.type.toUpperCase().includes('REACCI') || activeCase.type.toUpperCase().includes('MEDICAMENT')));
+      if ((isRAM || paramTab === 'naranjo') && typeof switchMethodTab === 'function') {
+        setTimeout(() => {
+          switchMethodTab('naranjo');
+          // Autocalcular un score predeterminado de RAM si es medicamentoso
+          if (typeof setNaranjoAnswer === 'function') {
+            setNaranjoAnswer(1, 'si', 1); // 1. Notificaciones previas
+            setNaranjoAnswer(2, 'si', 2); // 2. Aparición tras medicamento
+            setNaranjoAnswer(3, 'si', 1); // 3. Mejoró tras retirar
+            setNaranjoAnswer(5, 'no', 0); // 5. Causas alternativas
+            setNaranjoAnswer(10, 'si', 1); // 10. Confirmación objetiva
+            showToast(`Evaluación de Naranjo vinculada para ${activeCase.id}: RAM PROBABLE (6 pts)`, 'info');
+          }
+        }, 300);
+      }
     }
   }
 

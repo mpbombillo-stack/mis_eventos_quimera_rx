@@ -834,20 +834,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function filterDashboardCards() {
-      const q = (document.getElementById('quimera-search-input')?.value || '').toLowerCase();
-      const s = document.getElementById('quimera-service-select')?.value || 'ALL';
-      
-      const cards = document.querySelectorAll('.grid.grid-cols-1.md\\:grid-cols-3.lg\\:grid-cols-5 > div .space-y-3 > div');
-      cards.forEach(c => {
-        const text = c.innerText.toLowerCase();
-        const matchesQuery = !q || text.includes(q);
-        const matchesService = (s === 'ALL') || text.includes(s.toLowerCase());
-        if (matchesQuery && matchesService) {
-          c.style.display = '';
-        } else {
-          c.style.display = 'none';
-        }
-      });
+      if (typeof renderTriajeDashboard === 'function') {
+        renderTriajeDashboard();
+      }
     }
 
     function resetFilters() {
