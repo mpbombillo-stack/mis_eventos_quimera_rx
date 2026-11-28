@@ -629,6 +629,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span>Protocolo de Londres completado por Comité de Seguridad Clínica</span>
         </div>
         <div class="flex items-center gap-3">
+          <button type="button" onclick="abrirModalFallasLatentes()" class="px-3 py-1.5 border border-purple-500/50 bg-purple-50 hover:bg-purple-100 text-purple-900 rounded text-xs font-semibold flex items-center gap-1.5 transition-colors">
+            <span class="material-symbols-outlined text-[16px] text-purple-600">psychology_alt</span>
+            <span>Fallas Latentes (6 Categorías)</span>
+          </button>
           <button type="button" onclick="abrirModalFallasActivas()" class="px-3 py-1.5 border border-amber-500/50 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded text-xs font-semibold flex items-center gap-1.5 transition-colors">
             <span class="material-symbols-outlined text-[16px] text-amber-600">checklist</span>
             <span>Catálogo Fallas Activas (13 Categorías)</span>
@@ -896,6 +900,56 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </button>
             <button type="button" onclick="confirmarBarreraSeleccionada()" class="px-4 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded text-xs font-bold transition-all shadow-xs">
               Vincular a Evaluación de Barreras
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL CATÁLOGO INSTITUCIONAL DE FALLAS LATENTES (6 CATEGORÍAS ORDENADAS ALFABÉTICAMENTE) -->
+    <div id="modal-fallas-latentes" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+      <div class="bg-surface rounded-xl shadow-2xl border border-outline-variant w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+        <!-- HEADER MODAL -->
+        <div class="px-6 py-4 bg-purple-900 text-white flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="p-1.5 rounded bg-white/10">
+              <span class="material-symbols-outlined text-xl">psychology_alt</span>
+            </span>
+            <div>
+              <h3 class="font-headline font-bold text-sm tracking-tight">Catálogo Institucional de Fallas Latentes (Protocolo de Londres)</h3>
+              <p class="text-[11px] text-purple-200">Factores organizacionales, de equipo, individuo, ambiente, paciente y tarea (GIC-SGP-FR-050)</p>
+            </div>
+          </div>
+          <button type="button" onclick="cerrarModalFallasLatentes()" class="text-white/70 hover:text-white p-1 rounded-full hover:bg-white/10 transition-colors">
+            <span class="material-symbols-outlined text-xl">close</span>
+          </button>
+        </div>
+
+        <!-- SEARCH / FILTER -->
+        <div class="p-4 border-b border-outline-variant bg-surface-variant/30 flex items-center gap-3">
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-[18px]">search</span>
+            <input type="text" id="buscador-fallas-latentes" oninput="filtrarFallasLatentesModal(this.value)" placeholder="Buscar condición latente o factor organizacional..." class="w-full pl-9 pr-3 py-1.5 bg-surface border border-outline-variant rounded-md text-xs focus:outline-hidden focus:ring-1 focus:ring-purple-700 text-on-surface">
+          </div>
+          <span class="text-[11px] text-on-surface-variant font-mono font-bold" id="badge-total-latentes">6 Categorías (Orden Alf.)</span>
+        </div>
+
+        <!-- BODY: CATEGORÍAS Y COMPONENTES EN ORDEN ALFABÉTICO -->
+        <div class="p-6 overflow-y-auto space-y-4 flex-1 text-xs" id="lista-categorias-fallas-latentes">
+          <!-- Renderizado dinámico -->
+        </div>
+
+        <!-- FOOTER MODAL -->
+        <div class="px-6 py-3 bg-surface-variant/40 border-t border-outline-variant flex items-center justify-between">
+          <div class="text-[11px] text-on-surface-variant truncate max-w-[60%]" id="falla-latente-seleccionada-preview">
+            Ninguna falla latente seleccionada
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="cerrarModalFallasLatentes()" class="px-3 py-1.5 border border-outline-variant rounded text-xs font-semibold hover:bg-surface-variant text-on-surface">
+              Cancelar
+            </button>
+            <button type="button" onclick="confirmarFallaLatenteSeleccionada()" class="px-4 py-1.5 bg-purple-700 hover:bg-purple-800 text-white rounded text-xs font-bold transition-all shadow-xs">
+              Vincular al Protocolo de Londres
             </button>
           </div>
         </div>
@@ -1557,6 +1611,138 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       cerrarModalBarreras();
       showToast(`Barrera vinculada (${esEfectiva ? 'Efectiva' : 'Fallida'}): ${selectedBarrera.item}`, 'success');
+    }
+
+    // --- GESTIÓN DE MODAL Y CATÁLOGO DE FALLAS LATENTES (6 CATEGORÍAS ORDENADAS ALFABÉTICAMENTE) ---
+    let selectedFallaLatente = null;
+
+    function getFallasLatentesDict() {
+      if (window.DICCIONARIO_CLINICO && window.DICCIONARIO_CLINICO.fallas_latentes_institucionales) {
+        return window.DICCIONARIO_CLINICO.fallas_latentes_institucionales;
+      }
+      return {};
+    }
+
+    function abrirModalFallasLatentes() {
+      const modal = document.getElementById('modal-fallas-latentes');
+      if (modal) modal.classList.remove('hidden');
+      renderizarCategoriasFallasLatentes();
+    }
+
+    function cerrarModalFallasLatentes() {
+      const modal = document.getElementById('modal-fallas-latentes');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function renderizarCategoriasFallasLatentes(filtro = '') {
+      const container = document.getElementById('lista-categorias-fallas-latentes');
+      if (!container) return;
+      const dict = getFallasLatentesDict();
+      const term = filtro.toLowerCase().trim();
+
+      // Categorías estrictamente en orden alfabético
+      const categorias = Object.keys(dict).sort((a, b) => a.localeCompare(b));
+      let html = '';
+      let matchesCount = 0;
+
+      categorias.forEach((cat, idx) => {
+        let items = dict[cat] || [];
+        // Orden alfabético de los ítems
+        items = [...items].sort((a, b) => a.localeCompare(b));
+
+        const itemsFiltrados = items.filter(it => !term || it.toLowerCase().includes(term) || cat.toLowerCase().includes(term));
+        if (itemsFiltrados.length === 0) return;
+
+        matchesCount += itemsFiltrados.length;
+        const isFirst = idx === 0 || term.length > 0;
+
+        html += `
+          <div class="border border-outline-variant rounded-lg overflow-hidden bg-surface">
+            <details class="group" ${isFirst ? 'open' : ''}>
+              <summary class="flex items-center justify-between p-3.5 bg-purple-50/50 hover:bg-purple-50/80 cursor-pointer select-none transition-colors">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
+                  <span class="font-headline font-bold text-xs text-on-surface uppercase tracking-wider">${cat}</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-surface border border-outline-variant font-mono font-bold text-purple-900">${itemsFiltrados.length} factores</span>
+                </div>
+                <span class="material-symbols-outlined text-[18px] text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+              </summary>
+              <div class="p-3 bg-surface space-y-1.5 divide-y divide-outline-variant/40">
+                ${itemsFiltrados.map(item => {
+                  const isChecked = selectedFallaLatente && selectedFallaLatente.item === item && selectedFallaLatente.categoria === cat;
+                  return `
+                    <label class="flex items-start gap-2.5 pt-1.5 pb-1 px-2 rounded hover:bg-purple-50/50 cursor-pointer transition-colors">
+                      <input type="radio" name="falla_latente_radio" onchange="seleccionarFallaLatenteItem('${cat.replace(/'/g, "\\'")}', '${item.replace(/'/g, "\\'")}')" ${isChecked ? 'checked' : ''} class="mt-0.5 text-purple-600 focus:ring-purple-500">
+                      <div class="flex-1">
+                        <span class="text-xs text-on-surface block font-medium leading-snug">${item}</span>
+                        <span class="text-[10px] text-purple-800 font-mono font-semibold">${cat}</span>
+                      </div>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </details>
+          </div>
+        `;
+      });
+
+      if (!html) {
+        html = `
+          <div class="p-8 text-center text-on-surface-variant">
+            <span class="material-symbols-outlined text-3xl text-slate-400 mb-1">search_off</span>
+            <p>No se encontraron condiciones latentes que coincidan con "${filtro}".</p>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+      const badgeTotal = document.getElementById('badge-total-latentes');
+      if (badgeTotal) {
+        badgeTotal.innerText = `${matchesCount} Factores en ${categorias.length} Categorías`;
+      }
+    }
+
+    function filtrarFallasLatentesModal(query) {
+      renderizarCategoriasFallasLatentes(query);
+    }
+
+    function seleccionarFallaLatenteItem(categoria, item) {
+      selectedFallaLatente = { categoria, item };
+      const preview = document.getElementById('falla-latente-seleccionada-preview');
+      if (preview) {
+        preview.innerHTML = `
+          <span class="text-purple-700 font-bold font-mono">[${categoria}]</span>: 
+          <span class="font-medium text-on-surface">${item}</span>
+        `;
+      }
+    }
+
+    function confirmarFallaLatenteSeleccionada() {
+      if (!selectedFallaLatente) {
+        alert('Por favor elija una condición latente antes de confirmar.');
+        return;
+      }
+
+      // Mapear y vincular al factor correspondiente del Protocolo de Londres
+      const cat = selectedFallaLatente.categoria;
+      let targetSelector = null;
+
+      if (cat.includes('INDIVIDUO')) targetSelector = '#view-londres .grid-cols-1 > div:nth-child(3) p';
+      else if (cat.includes('EQUIPO')) targetSelector = '#view-londres .grid-cols-1 > div:nth-child(4) p';
+      else if (cat.includes('AMBIENTE')) targetSelector = '#view-londres .grid-cols-1 > div:nth-child(5) p';
+      else if (cat.includes('ORGANIZACION')) targetSelector = '#view-londres .grid-cols-1 > div:nth-child(6) p';
+      else if (cat.includes('PACIENTE')) targetSelector = '#view-londres .grid-cols-1 > div:nth-child(1) p';
+      else if (cat.includes('TAREA')) targetSelector = '#londres-falla-activa-texto';
+
+      if (targetSelector) {
+        const el = document.querySelector(targetSelector);
+        if (el) {
+          el.innerHTML = `<strong>[Falla Latente: ${cat}]</strong> ${selectedFallaLatente.item}`;
+        }
+      }
+
+      cerrarModalFallasLatentes();
+      showToast(`Condición latente vinculada (${cat}): ${selectedFallaLatente.item}`, 'success');
     }
 
     // --- GESTIÓN DE EVENTOS CRONOLÓGICOS ASCENDENTES, FILTROS Y PAGINACIÓN ---
