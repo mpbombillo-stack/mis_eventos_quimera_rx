@@ -254,6 +254,56 @@ window.DICCIONARIO_CLINICO = {
       "Marcaje de los medicamentos de alto riesgo"
     ]
   },
+  "clasificacion_severidad_eventos": [
+    {
+      "nivel": 1,
+      "tipo": "IN",
+      "caracteristica": "Riesgo potencial leve que no afecta al paciente (IN)",
+      "criterio": "Circunstancia de riesgo que se identifica, que de ocurrir hubiese provocado un daño mínimo al paciente. Por ejemplo, una omisión de toma de signos vitales."
+    },
+    {
+      "nivel": 2,
+      "tipo": "IN",
+      "caracteristica": "Riesgo potencial moderado que no afecta al paciente (IN)",
+      "criterio": "Circunstancia de riesgo que se identifica, que de ocurrir hubiese provocado un daño no aparatoso o potencialmente letal para el paciente. Por ejemplo, detectar a tiempo la omisión de una dosis indicada, o evitar una caída. Se detecta, pero no se concreta."
+    },
+    {
+      "nivel": 3,
+      "tipo": "IN",
+      "caracteristica": "Riesgo potencial severo que no afecta al paciente (IN)",
+      "criterio": "Circunstancia de riesgo que se identifica, que de ocurrir hubiese provocado un daño aparatoso o potencialmente letal para el paciente. Por ejemplo, una aplicación de un fármaco o medicamento no indicada. Se detecta, pero no se concreta."
+    },
+    {
+      "nivel": 4,
+      "tipo": "EA",
+      "caracteristica": "Afectación mínima y transitoria, sin lesiones (EA)",
+      "criterio": "Daño mínimo al paciente. Por ejemplo, una caída u otro trauma que no deja ninguna secuela o amerita tratamiento luego de ser valorado por el personal de salón."
+    },
+    {
+      "nivel": 5,
+      "tipo": "EA",
+      "caracteristica": "Requirió valoraciones clínicas, pero sin secuelas (EA)",
+      "criterio": "Daño mínimo al paciente. Por ejemplo, una caída u otro trauma que no deja ninguna secuela o amerita tratamiento; pero que amerita la valoración de al menos un médico, que es llamado y deja una nota clínica de la atención, por la sospecha de un riesgo potencial."
+    },
+    {
+      "nivel": 6,
+      "tipo": "EA",
+      "caracteristica": "Requirió medidas clínicas con secuelas transitorias (EA)",
+      "criterio": "Daño al paciente. Por ejemplo, una caída u otro trauma, una herida, quemadura o reacción al tratamiento, que no deja ninguna secuela permanente, pero que amerita tratamiento de al menos un médico, que es llamado y deja una nota clínica de la atención."
+    },
+    {
+      "nivel": 7,
+      "tipo": "EA",
+      "caracteristica": "Requirió medidas clínicas con secuelas permanentes (EA)",
+      "criterio": "Daño al paciente. Por ejemplo, una caída u otro trauma, una herida, quemadura o reacción al tratamiento, que deja secuela permanente tal como la pérdida de una parte o función del cuerpo o un grave daño psicológico, y que amerita tratamiento de al menos un médico, que es llamado y deja una nota clínica de la atención."
+    },
+    {
+      "nivel": 8,
+      "tipo": "EA",
+      "caracteristica": "Requirió medidas clínicas, pero hubo fallecimiento (EA)",
+      "criterio": "Daño al paciente que causa su fallecimiento, y que amerita la intervención de al menos un médico, que es llamado y deja notas clínicas de la atención."
+    }
+  ],
   "tipo_farma": [
     "NINGUNO",
     "URTICARIA Y ANAFILAXIA",
