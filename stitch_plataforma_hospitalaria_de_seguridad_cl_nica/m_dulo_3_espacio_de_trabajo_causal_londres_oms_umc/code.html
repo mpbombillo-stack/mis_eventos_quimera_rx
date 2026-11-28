@@ -326,7 +326,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <p class="text-[11px] text-on-primary-container">
             Traslade las barreras fallidas detectadas directamente a tarjetas del Ciclo PHVA.
           </p>
-          <button type="button" class="w-full py-2 bg-primary hover:bg-primary/90 text-on-primary text-xs font-bold rounded-md transition-colors flex items-center justify-center gap-1.5">
+          <button type="button" onclick="crearAccionPHVADesdeLondres()" class="w-full py-2 bg-primary hover:bg-primary/90 text-on-primary text-xs font-bold rounded-md transition-colors flex items-center justify-center gap-1.5 shadow-sm">
             <span class="material-symbols-outlined text-[16px]">add_task</span>
             <span>Crear Acción en PHVA</span>
           </button>
@@ -763,10 +763,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
 
+    function crearAccionPHVADesdeLondres() {
+      showToast('Generando plan de mejora correctivo en Módulo 4 (PHVA)...', 'info');
+      setTimeout(() => {
+        window.location.href = '../ciclo-phva/CicloPHVA.html';
+      }, 700);
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       initNaranjo();
       initClavien();
       if (typeof checkAndSyncEmptyState === "function") checkAndSyncEmptyState();
+
+      // Hacer interactivos y clickeables los 7 factores de Londres
+      document.querySelectorAll('#view-londres .grid.grid-cols-1.md\\:grid-cols-2 > div').forEach(card => {
+        card.classList.add('cursor-pointer', 'hover:border-primary', 'hover:shadow-md', 'transition-all', 'group');
+        const header = card.querySelector('.font-headline');
+        if (header) {
+          header.innerHTML += ' <span class="material-symbols-outlined text-[13px] opacity-0 group-hover:opacity-100 text-primary transition-opacity inline-block ml-1">open_in_new</span>';
+        }
+        card.addEventListener('click', () => {
+          const title = card.querySelector('.font-headline')?.innerText.trim() || 'Factor Londres';
+          const desc = card.querySelector('p')?.innerText.trim() || '';
+          showToast(`Factor seleccionado: ${title}`, 'info');
+        });
+      });
 
       // Hacer clickeables los items del árbol causal
       document.querySelectorAll('.divide-y.divide-outline-variant\\/50 > div').forEach(item => {

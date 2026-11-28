@@ -284,6 +284,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
+    function inspectActionCard(trzId, title, resp, status) {
+      alert(
+        `📋 PLAN DE MEJORAMIENTO CLINICO (PHVA)\n\n` +
+        `• Trazador: ${trzId}\n` +
+        `• Acción Correctiva: ${title}\n` +
+        `• Responsable: ${resp}\n` +
+        `• Fase: ${status}\n` +
+        `• Estado: En seguimiento y trazabilidad SOGCS.`
+      );
+    }
+
     function approveActionClose(trzId) {
       let events = getStoredEvents();
       let evt = events.find(e => e.id === trzId);
@@ -314,6 +325,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         btn.innerHTML = '<span class="material-symbols-outlined text-[15px]">add_task</span> Formular Nueva Acción';
         mainHeader.parentNode.appendChild(btn);
       }
+
+      // Hacer clickeables e interactivas todas las tarjetas Kanban de PHVA
+      document.querySelectorAll('.grid.grid-cols-1.md\\:grid-cols-2.xl\\:grid-cols-4 > div .space-y-2').forEach(card => {
+        card.classList.add('cursor-pointer', 'hover:border-primary', 'hover:shadow-md', 'transition-all', 'group');
+        card.addEventListener('click', (e) => {
+          if (e.target.tagName === 'BUTTON') return;
+          const trzId = card.querySelector('.font-code')?.innerText.trim() || 'TRZ-ACCION';
+          const title = card.querySelector('p')?.innerText.trim() || 'Acción de Mejora';
+          const resp = card.querySelector('.text-on-surface-variant')?.innerText.trim() || 'Líder Asignado';
+          const colHeader = card.closest('.bg-surface')?.querySelector('span.text-xs')?.innerText.trim() || 'PHVA';
+          inspectActionCard(trzId, title, resp, colHeader);
+        });
+      });
     });
   </script>
 

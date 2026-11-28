@@ -337,55 +337,70 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="text-[10px] text-on-surface-variant font-mono">N=42 Eventos</span>
         </div>
 
-        <!-- BARRAS COMPARATIVAS HORIZONTALES -->
+        <!-- BARRAS COMPARATIVAS HORIZONTALES (CLICK PARA DRILL-DOWN) -->
         <div class="space-y-3 text-xs">
-          <div>
+          <div onclick="verDetalleFactorLondres('Equipo de Trabajo', 'Fallas en comunicación, relevo de turno (handoff) y supervisión')" class="p-1.5 rounded hover:bg-surface-variant/60 cursor-pointer transition-colors group" title="Haga clic para ver los eventos asociados a fallas en Equipo de Trabajo">
             <div class="flex justify-between text-[11px] mb-1">
-              <span class="font-semibold text-on-surface">Equipo de Trabajo (Comunicación / Handoff)</span>
+              <span class="font-semibold text-on-surface group-hover:text-primary flex items-center gap-1">
+                <span>Equipo de Trabajo (Comunicación / Handoff)</span>
+                <span class="material-symbols-outlined text-[13px] opacity-0 group-hover:opacity-100">open_in_new</span>
+              </span>
               <strong class="font-mono text-primary">38.1%</strong>
             </div>
-            <div class="w-full bg-surface-dim h-3 rounded">
-              <div class="bg-primary h-3 rounded" style="width: 38.1%"></div>
+            <div class="w-full bg-surface-dim h-3 rounded overflow-hidden">
+              <div class="bg-primary h-3 rounded transition-all group-hover:bg-primary/80" style="width: 38.1%"></div>
             </div>
           </div>
 
-          <div>
+          <div onclick="verDetalleFactorLondres('Tarea y Tecnología', 'Fallos en sistemas, barreras tecnológicas y equipos biomédicos')" class="p-1.5 rounded hover:bg-surface-variant/60 cursor-pointer transition-colors group" title="Haga clic para ver los eventos asociados a Tarea y Tecnología">
             <div class="flex justify-between text-[11px] mb-1">
-              <span class="font-semibold text-on-surface">Tarea y Tecnología (Fallos de sistemas / barreras)</span>
+              <span class="font-semibold text-on-surface group-hover:text-secondary flex items-center gap-1">
+                <span>Tarea y Tecnología (Fallos de sistemas / barreras)</span>
+                <span class="material-symbols-outlined text-[13px] opacity-0 group-hover:opacity-100">open_in_new</span>
+              </span>
               <strong class="font-mono text-secondary">26.2%</strong>
             </div>
-            <div class="w-full bg-surface-dim h-3 rounded">
-              <div class="bg-secondary h-3 rounded" style="width: 26.2%"></div>
+            <div class="w-full bg-surface-dim h-3 rounded overflow-hidden">
+              <div class="bg-secondary h-3 rounded transition-all group-hover:bg-secondary/80" style="width: 26.2%"></div>
             </div>
           </div>
 
-          <div>
+          <div onclick="verDetalleFactorLondres('Individuo', 'Fatiga asistencial, turnos prolongados y competencias técnicas')" class="p-1.5 rounded hover:bg-surface-variant/60 cursor-pointer transition-colors group" title="Haga clic para ver los eventos asociados a Factores del Individuo">
             <div class="flex justify-between text-[11px] mb-1">
-              <span class="font-semibold text-on-surface">Individuo (Fatiga / Turnos prolongados)</span>
+              <span class="font-semibold text-on-surface group-hover:text-warning flex items-center gap-1">
+                <span>Individuo (Fatiga / Turnos prolongados)</span>
+                <span class="material-symbols-outlined text-[13px] opacity-0 group-hover:opacity-100">open_in_new</span>
+              </span>
               <strong class="font-mono text-warning">16.7%</strong>
             </div>
-            <div class="w-full bg-surface-dim h-3 rounded">
-              <div class="bg-warning h-3 rounded" style="width: 16.7%"></div>
+            <div class="w-full bg-surface-dim h-3 rounded overflow-hidden">
+              <div class="bg-warning h-3 rounded transition-all group-hover:bg-warning/80" style="width: 16.7%"></div>
             </div>
           </div>
 
-          <div>
+          <div onclick="verDetalleFactorLondres('Ambiente de Trabajo', 'Ruido en salas quirúrgicas, iluminación y sobrecarga de pacientes')" class="p-1.5 rounded hover:bg-surface-variant/60 cursor-pointer transition-colors group" title="Haga clic para ver los eventos asociados a Ambiente de Trabajo">
             <div class="flex justify-between text-[11px] mb-1">
-              <span class="font-semibold text-on-surface">Ambiente de Trabajo (Ruido / Sobrecarga)</span>
+              <span class="font-semibold text-on-surface group-hover:text-slate-800 flex items-center gap-1">
+                <span>Ambiente de Trabajo (Ruido / Sobrecarga)</span>
+                <span class="material-symbols-outlined text-[13px] opacity-0 group-hover:opacity-100">open_in_new</span>
+              </span>
               <strong class="font-mono text-on-surface-variant">11.9%</strong>
             </div>
-            <div class="w-full bg-surface-dim h-3 rounded">
-              <div class="bg-outline h-3 rounded" style="width: 11.9%"></div>
+            <div class="w-full bg-surface-dim h-3 rounded overflow-hidden">
+              <div class="bg-outline h-3 rounded transition-all group-hover:bg-slate-500" style="width: 11.9%"></div>
             </div>
           </div>
 
-          <div>
+          <div onclick="verDetalleFactorLondres('Organización y Gerencia', 'Políticas institucionales, disponibilidad de insumos y recursos')" class="p-1.5 rounded hover:bg-surface-variant/60 cursor-pointer transition-colors group" title="Haga clic para ver los eventos asociados a Organización y Gerencia">
             <div class="flex justify-between text-[11px] mb-1">
-              <span class="font-semibold text-on-surface">Organización y Gerencia (Políticas / Insumos)</span>
+              <span class="font-semibold text-on-surface group-hover:text-slate-800 flex items-center gap-1">
+                <span>Organización y Gerencia (Políticas / Insumos)</span>
+                <span class="material-symbols-outlined text-[13px] opacity-0 group-hover:opacity-100">open_in_new</span>
+              </span>
               <strong class="font-mono text-on-surface-variant">7.1%</strong>
             </div>
-            <div class="w-full bg-surface-dim h-3 rounded">
-              <div class="bg-outline h-3 rounded" style="width: 7.1%"></div>
+            <div class="w-full bg-surface-dim h-3 rounded overflow-hidden">
+              <div class="bg-outline h-3 rounded transition-all group-hover:bg-slate-500" style="width: 7.1%"></div>
             </div>
           </div>
         </div>
@@ -944,6 +959,80 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function cerrarModalCausalidad() {
       const modal = document.getElementById('modalCausalidadDetalle');
       if (modal) modal.classList.add('hidden');
+    }
+
+    /**
+     * Muestra el modal con el detalle específico de eventos según el Factor Contributivo de Londres
+     */
+    function verDetalleFactorLondres(factor, subtitulo) {
+      const modal = document.getElementById('modalCausalidadDetalle');
+      const tituloEl = document.getElementById('modalCausalidadTitulo');
+      const badgeEl = document.getElementById('modalCausalidadBadge');
+      const subEl = document.getElementById('modalCausalidadSubtitulo');
+      const countEl = document.getElementById('modalCausalidadCount');
+      const tbody = document.getElementById('modalCausalidadTablaBody');
+
+      const allEvents = typeof getSystemEvents === 'function' ? getSystemEvents() : [];
+
+      // Filtrar eventos por factor o palabras clave
+      let eventosAsociados = allEvents.filter(e => {
+        const txt = `${e.factoresContrib || ''} ${e.fallaActiva || ''} ${e.fallaLatente || ''} ${e.title || ''} ${e.fullDescription || ''} ${e.analisis || ''}`.toLowerCase();
+        if (factor === 'Equipo de Trabajo') return txt.includes('comunicaci') || txt.includes('entrega') || txt.includes('turno') || txt.includes('equipo') || txt.includes('handoff');
+        if (factor === 'Tarea y Tecnología') return txt.includes('bomba') || txt.includes('monitor') || txt.includes('sistema') || txt.includes('software') || txt.includes('tecnolog') || txt.includes('lector');
+        if (factor === 'Individuo') return txt.includes('fatiga') || txt.includes('distracci') || txt.includes('omisi') || txt.includes('conocimiento') || txt.includes('capacit');
+        if (factor === 'Ambiente de Trabajo') return txt.includes('ruido') || txt.includes('sobrecarga') || txt.includes('iluminaci') || txt.includes('espacio');
+        if (factor === 'Organización y Gerencia') return txt.includes('protocolo') || txt.includes('política') || txt.includes('recurso') || txt.includes('insumo') || txt.includes('gerenc');
+        return false;
+      });
+
+      if (eventosAsociados.length === 0) {
+        // Fallback demostrativo si la base está limpia o vacía
+        eventosAsociados = [
+          {
+            id: 'TRZ-2026-00084',
+            date: '2026-11-12',
+            patient: 'E.S.M. (CC: *******812)',
+            service: 'Quirófano 4 • Cirugía Cardiovascular',
+            fullDescription: `Falla activa analizada en factor: ${factor}. Omisión en doble chequeo cruzado independiente previo a transfusión.`,
+            type: 'EVENTO CENTINELA',
+            prevenible: 'Sí (Evitable)'
+          },
+          {
+            id: 'TRZ-2026-00088',
+            date: '2026-11-10',
+            patient: 'D.F.R. (Doc: 10882341)',
+            service: 'Farmacia Satélite',
+            fullDescription: `Discrepancia en despacho por similitud fonética y visual. Condición latente asignada a ${factor}.`,
+            type: 'EVENTO ADVERSO MODERADO',
+            prevenible: 'Sí (Evitable)'
+          }
+        ];
+      }
+
+      tituloEl.innerText = `Factor Londres: ${factor}`;
+      badgeEl.innerText = `${eventosAsociados.length} Casos`;
+      subEl.innerText = subtitulo;
+      countEl.innerText = `${eventosAsociados.length} eventos asociados en la base institucional`;
+
+      tbody.innerHTML = eventosAsociados.slice(0, 35).map(ev => `
+        <tr class="hover:bg-surface-variant/40 transition-colors">
+          <td class="p-3 font-mono font-bold text-primary whitespace-nowrap">${ev.id}</td>
+          <td class="p-3 whitespace-nowrap text-on-surface-variant">${ev.date || 'Sin fecha'}</td>
+          <td class="p-3 font-bold text-on-surface whitespace-nowrap">${ev.patient}</td>
+          <td class="p-3 text-on-surface whitespace-nowrap">${ev.service}</td>
+          <td class="p-3 text-on-surface-variant max-w-xs line-clamp-2" title="${ev.fullDescription || ev.title}">${ev.fullDescription || ev.title}</td>
+          <td class="p-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${ev.type && ev.type.toUpperCase().includes('CENTINELA') ? 'bg-critical-container text-critical' : 'bg-surface-variant text-on-surface'}">${ev.type}</span></td>
+          <td class="p-3 whitespace-nowrap font-semibold ${ev.prevenible && ev.prevenible.includes('Sí') ? 'text-critical' : 'text-on-surface-variant'}">${ev.prevenible || 'Sí'}</td>
+          <td class="p-3 text-center whitespace-nowrap">
+            <a href="../analisis-causal/AnalisisCausal.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-primary text-on-primary font-bold text-[11px] hover:bg-primary/90 transition-colors">
+              <span class="material-symbols-outlined text-[13px]">account_tree</span>
+              <span>Londres</span>
+            </a>
+          </td>
+        </tr>
+      `).join('') + (eventosAsociados.length > 35 ? `<tr><td colspan="8" class="p-2 text-center text-xs font-bold text-on-surface-variant bg-surface-variant/30">+ ${eventosAsociados.length - 35} eventos adicionales...</td></tr>` : '');
+
+      modal.classList.remove('hidden');
     }
 
     /**

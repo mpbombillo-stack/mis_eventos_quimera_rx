@@ -227,13 +227,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- MAIN DASHBOARD CONTENT -->
     <main class="flex-1 p-6 space-y-6 min-w-0">
 
-    <!-- REAL-TIME KPI CLINICAL METRICS (SOGCS / RES 256/2016) -->
+    <!-- REAL-TIME KPI CLINICAL METRICS (SOGCS / RES 256/2016) CON DRILL-DOWN INTERACTIVO -->
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
       
       <!-- KPI 1: EVENTOS ACTIVOS EN GESTIÓN -->
-      <div class="bg-surface border border-outline-variant rounded-lg p-4 shadow-sm relative overflow-hidden flex flex-col justify-between">
+      <div onclick="abrirDrillDownKpi('activos', 'Eventos Clínicos Activos en Gestión')" class="bg-surface border border-outline-variant rounded-lg p-4 shadow-sm relative overflow-hidden flex flex-col justify-between cursor-pointer hover:border-primary/60 hover:shadow-md transition-all group" title="Haga clic para ver el listado de eventos activos">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Eventos Activos</span>
+          <span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider flex items-center gap-1">
+            <span>Eventos Activos</span>
+            <span class="material-symbols-outlined text-[13px] opacity-0 group-hover:opacity-100 text-primary transition-opacity">open_in_new</span>
+          </span>
           <span class="p-1.5 rounded-md bg-primary-container text-on-primary-container">
             <span class="material-symbols-outlined text-[18px]">pending_actions</span>
           </span>
@@ -254,11 +257,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <!-- KPI 2: ALERTAS CENTINELA ACTIVAS (72H COUNTDOWN SLA) -->
-      <div id="kpi-card-centinela" class="bg-surface border-2 border-critical/30 rounded-lg p-4 shadow-sm relative overflow-hidden flex flex-col justify-between bg-critical-container/10">
+      <div id="kpi-card-centinela" onclick="abrirDrillDownKpi('centinela', 'Eventos Centinela Prioritarios (SLA 72h)')" class="bg-surface border-2 border-critical/30 rounded-lg p-4 shadow-sm relative overflow-hidden flex flex-col justify-between bg-critical-container/10 cursor-pointer hover:border-critical hover:shadow-md transition-all group" title="Haga clic para ver los casos centinela">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-critical uppercase tracking-wider flex items-center gap-1">
             <span class="material-symbols-outlined text-[16px] text-critical animate-pulse">emergency</span>
-            Alertas Centinela Activas
+            <span>Alertas Centinela Activas</span>
+            <span class="material-symbols-outlined text-[13px] opacity-0 group-hover:opacity-100 text-critical transition-opacity">open_in_new</span>
           </span>
           <span id="kpi-centinela-sla-badge" class="px-2 py-0.5 rounded text-[11px] bg-critical text-on-critical font-bold">
             SLA 72h
@@ -275,16 +279,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="mt-3 pt-2 border-t border-critical/20 flex items-center justify-between text-[11px]">
           <span id="kpi-centinela-footer-label" class="text-on-surface-variant">Vigilancia SIVIGILA activa</span>
-          <a id="kpi-centinela-link" href="../analisis-causal/AnalisisCausal.html" class="text-critical underline font-semibold hidden">Investigar Ahora →</a>
+          <span id="kpi-centinela-link" class="text-critical underline font-semibold hidden">Investigar Ahora →</span>
         </div>
       </div>
 
       <!-- KPI 3: ALERTAS EPIDEMIOLÓGICAS BROTES IAAS -->
-      <div class="bg-surface border border-outline-variant rounded-lg p-4 shadow-sm relative overflow-hidden flex flex-col justify-between">
+      <div onclick="abrirDrillDownKpi('iaas', 'Alertas Epidemiológicas de Brotes e Infecciones IAAS')" class="bg-surface border border-outline-variant rounded-lg p-4 shadow-sm relative overflow-hidden flex flex-col justify-between cursor-pointer hover:border-warning hover:shadow-md transition-all group" title="Haga clic para ver los eventos asociados a IAAS">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-warning uppercase tracking-wider flex items-center gap-1">
             <span class="material-symbols-outlined text-[16px]">biotech</span>
-            Alerta Brote IAAS
+            <span>Alerta Brote IAAS</span>
+            <span class="material-symbols-outlined text-[13px] opacity-0 group-hover:opacity-100 text-warning transition-opacity">open_in_new</span>
           </span>
           <span id="kpi-iaas-nivel-badge" class="px-2 py-0.5 rounded text-[11px] bg-surface-variant text-on-surface-variant font-bold">
             Vigilancia Activa
@@ -301,9 +306,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <!-- KPI 4: TASAS DE SEGURIDAD (RES. 256/2016) -->
-      <div class="bg-surface border border-outline-variant rounded-lg p-4 shadow-sm relative overflow-hidden flex flex-col justify-between">
+      <div onclick="abrirDrillDownKpi('res256', 'Indicadores de Calidad en Salud (Resolución 256 de 2016)')" class="bg-surface border border-outline-variant rounded-lg p-4 shadow-sm relative overflow-hidden flex flex-col justify-between cursor-pointer hover:border-secondary hover:shadow-md transition-all group" title="Haga clic para ver los eventos que conforman las tasas de la Res. 256">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Métricas Res. 256</span>
+          <span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider flex items-center gap-1">
+            <span>Métricas Res. 256</span>
+            <span class="material-symbols-outlined text-[13px] opacity-0 group-hover:opacity-100 text-secondary transition-opacity">open_in_new</span>
+          </span>
           <span class="p-1.5 rounded-md bg-secondary-container text-on-secondary-container">
             <span class="material-symbols-outlined text-[18px]">query_stats</span>
           </span>
@@ -568,8 +576,125 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </div>
 
+  <!-- MODAL DE DRILL-DOWN PARA KPIS (LISTADO DE EVENTOS AL HACER CLIC) -->
+  <div id="modalKpiDrillDown" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-surface rounded-xl border border-outline-variant shadow-2xl max-w-4xl w-full max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in duration-200">
+      <div class="px-6 py-4 bg-[#1E3A5F] text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="p-2 rounded-lg bg-white/10 text-cyan-300">
+            <span class="material-symbols-outlined text-2xl">insights</span>
+          </span>
+          <div>
+            <h3 class="font-headline text-base font-bold text-white flex items-center gap-2">
+              <span id="drillDownKpiTitulo">Eventos Asociados al Indicador</span>
+              <span id="drillDownKpiBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-cyan-900 text-cyan-200 font-mono font-bold">0 Casos</span>
+            </h3>
+            <p class="text-xs text-slate-300" id="drillDownKpiSubtitulo">Auditoría clínica y trazabilidad individualizada</p>
+          </div>
+        </div>
+        <button type="button" onclick="cerrarDrillDownKpi()" class="p-1 rounded-lg hover:bg-white/10 text-white/80 hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-2xl">close</span>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex-1 space-y-4">
+        <div class="border border-outline-variant rounded-lg overflow-hidden">
+          <div class="overflow-x-auto max-h-[48vh]">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-surface-variant text-on-surface font-semibold sticky top-0 border-b border-outline-variant z-10">
+                <tr>
+                  <th class="p-3 font-mono">ID Trazador</th>
+                  <th class="p-3">Fecha</th>
+                  <th class="p-3">Paciente</th>
+                  <th class="p-3">Servicio</th>
+                  <th class="p-3">Descripción Suceso</th>
+                  <th class="p-3">Tipología</th>
+                  <th class="p-3 text-center">Gestión</th>
+                </tr>
+              </thead>
+              <tbody id="drillDownKpiTablaBody" class="divide-y divide-outline-variant/60">
+                <!-- Se puebla dinámicamente -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-3 bg-surface-variant/50 border-t border-outline-variant flex items-center justify-between text-xs">
+        <span class="text-on-surface-variant">Haga clic en 'Editar' o 'Triar' en cualquier caso para modificarlo.</span>
+        <button type="button" onclick="cerrarDrillDownKpi()" class="px-4 py-2 rounded-md bg-primary text-on-primary font-semibold hover:bg-primary/90 transition-colors">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     let activeTrzId = null;
+
+    function abrirDrillDownKpi(tipo, titulo) {
+      const modal = document.getElementById('modalKpiDrillDown');
+      const tituloEl = document.getElementById('drillDownKpiTitulo');
+      const badgeEl = document.getElementById('drillDownKpiBadge');
+      const subEl = document.getElementById('drillDownKpiSubtitulo');
+      const tbody = document.getElementById('drillDownKpiTablaBody');
+      const allEvents = typeof getActiveEvents === 'function' ? getActiveEvents() : [];
+
+      let filtrados = [];
+      if (tipo === 'activos') {
+        filtrados = allEvents.filter(e => e.status !== 'cerrado');
+        subEl.innerText = 'Total de eventos en curso de triaje, análisis causal o plan de mejora PHVA';
+      } else if (tipo === 'centinela') {
+        filtrados = allEvents.filter(e => (e.type && e.type.toUpperCase().includes('CENTINELA')) || e.severity === 'Severo');
+        subEl.innerText = 'Eventos adversos con daño severo o fallecimiento bajo plazo de 72h Ley Centinela';
+      } else if (tipo === 'iaas') {
+        filtrados = allEvents.filter(e => {
+          const t = `${e.type || ''} ${e.title || ''} ${e.fullDescription || ''}`.toUpperCase();
+          return t.includes('IAAS') || t.includes('INFECC') || t.includes('BACTER') || t.includes('KPC') || t.includes('BROTE') || t.includes('FLEBITIS');
+        });
+        subEl.innerText = 'Eventos asociados a infecciones intrahospitalarias o sospecha de brotes';
+      } else if (tipo === 'res256') {
+        filtrados = allEvents.filter(e => (e.type && e.type.toUpperCase().includes('EVENTO ADVERSO')));
+        subEl.innerText = 'Casos auditados para el reporte de indicadores obligatorios del SOGCS (Resolución 256/2016)';
+      }
+
+      tituloEl.innerText = titulo;
+      badgeEl.innerText = `${filtrados.length} Casos`;
+
+      if (filtrados.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="p-8 text-center text-on-surface-variant">
+              <span class="material-symbols-outlined text-3xl block mb-1">search_off</span>
+              No hay eventos registrados en esta categoría (0 casos).
+            </td>
+          </tr>
+        `;
+      } else {
+        tbody.innerHTML = filtrados.slice(0, 50).map(ev => `
+          <tr class="hover:bg-surface-variant/40 transition-colors">
+            <td class="p-3 font-mono font-bold text-primary whitespace-nowrap">${ev.id}</td>
+            <td class="p-3 text-on-surface-variant whitespace-nowrap">${ev.date || 'Sin fecha'}</td>
+            <td class="p-3 font-bold text-on-surface whitespace-nowrap">${ev.patient}</td>
+            <td class="p-3 whitespace-nowrap">${ev.service}</td>
+            <td class="p-3 text-on-surface-variant max-w-xs line-clamp-2" title="${ev.fullDescription || ev.title}">${ev.title}</td>
+            <td class="p-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${ev.type && ev.type.toUpperCase().includes('CENTINELA') ? 'bg-critical-container text-critical' : 'bg-surface-variant text-on-surface'}">${ev.type}</span></td>
+            <td class="p-3 text-center whitespace-nowrap">
+              <button type="button" onclick="cerrarDrillDownKpi(); openEditModal('${ev.id}')" class="px-2.5 py-1 rounded bg-surface border border-outline-variant hover:bg-surface-dim font-bold text-[11px] text-primary">
+                Editar
+              </button>
+            </td>
+          </tr>
+        `).join('') + (filtrados.length > 50 ? `<tr><td colspan="7" class="p-2 text-center text-xs font-bold text-on-surface-variant bg-surface-variant/30">+ ${filtrados.length - 50} casos adicionales en la base de datos...</td></tr>` : '');
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function cerrarDrillDownKpi() {
+      const modal = document.getElementById('modalKpiDrillDown');
+      if (modal) modal.classList.add('hidden');
+    }
 
     function openTriajeModal(trzId, title, type) {
       activeTrzId = trzId;
