@@ -55,15 +55,27 @@ function checkAndSyncEmptyState() {
       const paramTrzId = urlParams.get('trzId');
       const paramTab = urlParams.get('tab');
 
-      // Si viene por parámetro o hay un evento activo seleccionado
+      // Si viene por parámetro trzId o hay selección manual
       let activeCase = null;
       if (paramTrzId) {
         activeCase = events.find(e => e.id === paramTrzId);
       }
-      if (!activeCase) {
-        activeCase = events.find(e => e.status === 'causal' || (e.type && e.type.toUpperCase().includes('CENTINELA'))) || events[0];
-      }
+      // Nota: Si no viene trzId, NO forzar activeCase para permitir vista inicial sin caso precargado
       
+      if (!activeCase) {
+        // Ningún caso seleccionado inicialmente
+        if (caseHeaderBadge) {
+          caseHeaderBadge.innerText = 'Seleccionar caso...';
+          caseHeaderBadge.className = 'font-code text-xs font-bold text-slate-400 bg-slate-800 px-2 py-0.5 rounded';
+        }
+        if (secNavPatient) {
+          secNavPatient.innerHTML = 'Paciente: <strong class="font-bold text-slate-400">Sin caso seleccionado</strong>';
+          const sucesoEl = secNavPatient.parentElement?.querySelector('.text-critical');
+          if (sucesoEl) sucesoEl.innerText = 'Pendiente selección';
+        }
+        return; // El componente de UI de Módulo 3 manejará la visualización condicional
+      }
+
       Array.from(viewLondres.children).forEach(child => {
         if (child.id === 'londres-empty-state') {
           child.classList.add('hidden');

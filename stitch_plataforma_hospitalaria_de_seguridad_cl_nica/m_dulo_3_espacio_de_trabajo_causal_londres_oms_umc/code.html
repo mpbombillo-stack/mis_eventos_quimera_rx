@@ -148,8 +148,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- CASO EN INVESTIGACIÓN ACTIVA -->
       <div class="bg-surface/15 px-3 py-1.5 rounded-md border border-surface/20 flex items-center gap-2">
         <span class="text-xs text-on-primary/80 font-mono">Caso en Investigación:</span>
-        <span class="font-code text-xs font-bold text-critical bg-critical-container px-2 py-0.5 rounded">TRZ-2026-00084 (Centinela)</span>
-        <span class="text-[11px] font-mono text-warning font-bold">⏱ 18h 42m</span>
+        <span class="font-code text-xs font-bold text-slate-300 bg-surface/30 px-2 py-0.5 rounded" id="header-caso-badge">Ninguno seleccionado</span>
       </div>
 
       <a href="../comite-powerbi/ComitePowerBI.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-secondary hover:bg-secondary/90 text-on-secondary text-xs font-semibold transition-colors">
@@ -193,14 +192,100 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <a href="../normatividad-legal/NormatividadLegal.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-medium text-xs"><span class="material-symbols-outlined text-[18px]">gavel</span><span>10. Normatividad Legal</span></a>
     </div>
     <div class="flex items-center gap-4 text-xs">
-      <span class="text-on-surface">Paciente: <strong class="font-bold">E.S.M. (Seudonimizado)</strong></span>
+      <span class="text-on-surface">Paciente: <strong class="font-bold text-slate-400">Sin caso seleccionado</strong></span>
       <span>•</span>
-      <span>Suceso: <strong class="text-critical">Incompatibilidad Transfusional ABO</strong></span>
+      <span>Suceso: <strong class="text-on-surface-variant font-medium">Pendiente selección</strong></span>
     </div>
   </nav>
 
   <!-- MAIN CAUSAL WORKSPACE -->
   <main class="flex-1 p-6 max-w-[1600px] w-full mx-auto space-y-6">
+
+    <!-- PANEL DE SELECCIÓN Y FILTRO CRONOLÓGICO ASCENDENTE DE EVENTOS -->
+    <div class="bg-surface border border-outline-variant rounded-xl p-4 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-3">
+        <div class="flex items-center gap-2">
+          <span class="p-1.5 rounded-lg bg-primary/10 text-primary">
+            <span class="material-symbols-outlined text-lg">calendar_month</span>
+          </span>
+          <div>
+            <h2 class="font-headline text-xs font-bold text-on-surface uppercase tracking-wider">Eventos para Análisis Causal (Orden Cronológico Ascendente)</h2>
+            <p class="text-[11px] text-on-surface-variant">Seleccione un evento de la lista para desplegar y documentar su Protocolo de Londres.</p>
+          </div>
+        </div>
+
+        <!-- CONTROLES DE FILTRO: AÑO, MES Y EVENTOS POR PÁGINA -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <div class="flex items-center gap-1 bg-surface-variant border border-outline-variant rounded-md px-2 py-1">
+            <label for="filtro-causal-year" class="font-bold text-[11px] text-on-surface-variant">Año:</label>
+            <select id="filtro-causal-year" onchange="actualizarListaCausal(1)" class="bg-transparent text-xs text-on-surface outline-none font-semibold cursor-pointer">
+              <option value="ALL">Todos los Años</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-1 bg-surface-variant border border-outline-variant rounded-md px-2 py-1">
+            <label for="filtro-causal-month" class="font-bold text-[11px] text-on-surface-variant">Mes:</label>
+            <select id="filtro-causal-month" onchange="actualizarListaCausal(1)" class="bg-transparent text-xs text-on-surface outline-none font-semibold cursor-pointer">
+              <option value="ALL">Todos los Meses</option>
+              <option value="01">01 - Enero</option>
+              <option value="02">02 - Febrero</option>
+              <option value="03">03 - Marzo</option>
+              <option value="04">04 - Abril</option>
+              <option value="05">05 - Mayo</option>
+              <option value="06">06 - Junio</option>
+              <option value="07">07 - Julio</option>
+              <option value="08">08 - Agosto</option>
+              <option value="09">09 - Septiembre</option>
+              <option value="10">10 - Octubre</option>
+              <option value="11">11 - Noviembre</option>
+              <option value="12">12 - Diciembre</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-1 bg-surface-variant border border-outline-variant rounded-md px-2 py-1">
+            <label for="filtro-causal-pagesize" class="font-bold text-[11px] text-on-surface-variant">Mostrar:</label>
+            <select id="filtro-causal-pagesize" onchange="actualizarListaCausal(1)" class="bg-transparent text-xs text-on-surface outline-none font-semibold cursor-pointer">
+              <option value="10">10 por página</option>
+              <option value="20" selected>20 por página</option>
+              <option value="30">30 por página</option>
+              <option value="ALL">Todos los eventos</option>
+            </select>
+          </div>
+
+          <button type="button" onclick="resetFiltrosCausal()" class="px-2.5 py-1 text-slate-500 hover:text-slate-800 hover:bg-surface-variant rounded border border-outline-variant text-[11px] font-semibold" title="Restablecer filtros">
+            Limpiar Filtros
+          </button>
+        </div>
+      </div>
+
+      <!-- LISTA DESPLEGABLE / TABLA COMPACTA DE EVENTOS ASCENDENTE -->
+      <div class="overflow-x-auto max-h-56 overflow-y-auto border border-outline-variant rounded-lg bg-surface-variant/20">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-surface-variant text-on-surface uppercase text-[10px] tracking-wider sticky top-0 border-b border-outline-variant z-10">
+            <tr>
+              <th class="p-2.5">ID Trazador</th>
+              <th class="p-2.5">Fecha Suceso ↑</th>
+              <th class="p-2.5">Paciente</th>
+              <th class="p-2.5">Servicio</th>
+              <th class="p-2.5">Tipología Clínica</th>
+              <th class="p-2.5">Prevenibilidad</th>
+              <th class="p-2.5 text-right">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="lista-eventos-causal-body" class="divide-y divide-outline-variant/40">
+            <!-- Renderizado dinámico en orden cronológico ascendente -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PAGINADOR Y CONTEO -->
+      <div class="flex items-center justify-between text-xs text-on-surface-variant pt-1 px-1">
+        <div id="conteo-eventos-causal">Cargando eventos...</div>
+        <div id="paginador-causal" class="flex items-center gap-1">
+          <!-- Botones de página dinámicos -->
+        </div>
+      </div>
+    </div>
 
     <!-- METODOLOGY SELECTOR TABS -->
     <div class="bg-surface border border-outline-variant rounded-lg p-2 shadow-sm flex items-center justify-between">
@@ -234,27 +319,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
 
     <!-- CONTENEDOR PRINCIPAL: PROTOCOLO DE LONDRES (MATRIZ INTERACTIVA) -->
-    <div id="view-londres" class="grid grid-cols-1 xl:grid-cols-4 gap-6">
-      <!-- ESTADO LIMPIO (CUANDO NO HAY CASO SELECCIONADO) -->
-      <div id="londres-empty-state" class="hidden xl:col-span-4 bg-surface border border-outline-variant rounded-xl p-12 text-center space-y-4 shadow-sm">
-        <div class="inline-flex p-4 rounded-full bg-surface-variant text-on-surface-variant mb-2">
-          <span class="material-symbols-outlined text-4xl">folder_off</span>
+    <div id="view-londres">
+      <!-- ESTADO LIMPIO O SIN SELECCIÓN INICIAL (HASTA QUE SE SELECCIONE UN EVENTO) -->
+      <div id="londres-empty-state" class="bg-surface border border-outline-variant rounded-xl p-12 text-center space-y-4 shadow-sm">
+        <div class="inline-flex p-4 rounded-full bg-primary/10 text-primary mb-2">
+          <span class="material-symbols-outlined text-4xl">account_tree</span>
         </div>
-        <h2 class="font-headline text-xl font-bold text-on-surface">No hay ningún caso seleccionado para investigación causal</h2>
+        <h2 class="font-headline text-xl font-bold text-on-surface">Seleccione un Evento para Cargar su Protocolo de Londres</h2>
         <p class="text-xs text-on-surface-variant max-w-lg mx-auto leading-relaxed">
-          La aplicación se encuentra en estado limpio sin sucesos activos. Para investigar un evento, seleccione uno desde la <strong>Consola de Triaje</strong> o cree un <strong>Nuevo Reporte</strong>.
+          En cumplimiento de la gestión causal, la matriz de los 7 factores contributivos y las barreras de defensa se desplegarán inmediatamente tras hacer clic en <strong>"Analizar Evento"</strong> de la lista cronológica superior.
         </p>
-        <div class="flex items-center justify-center gap-3 pt-3">
-          <a href="../wizard-reporte/WizardReporte.html" class="px-4 py-2 bg-primary hover:bg-primary/90 text-on-primary rounded text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors">
-            <span class="material-symbols-outlined text-[16px]">add_circle</span>
-            <span>Crear Nuevo Reporte</span>
-          </a>
-          <a href="../dashboard-triaje/DashboardTriaje.html" class="px-4 py-2 bg-surface-variant hover:bg-surface text-on-surface border border-outline-variant rounded text-xs font-bold flex items-center gap-1.5 transition-colors">
-            <span class="material-symbols-outlined text-[16px]">dashboard</span>
-            <span>Ir a Consola de Triaje</span>
-          </a>
-        </div>
       </div>
+
+      <!-- DETALLE DEL CASO Y PROTOCOLO DE LONDRES (OCULTO HASTA SELECCIÓN) -->
+      <div id="londres-detail-container" class="hidden grid grid-cols-1 xl:grid-cols-4 gap-6">
 
       <!-- COLUMNA LATERAL: METADATOS DEL CASO & ACCIONES DE TRANSPARENCIA -->
       <div class="space-y-4">
@@ -262,26 +340,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- FICHA RESUMEN DEL CASO -->
         <div class="bg-surface border border-outline-variant rounded-lg p-4 shadow-sm space-y-3">
           <div class="flex items-center justify-between border-b border-outline-variant pb-2">
-            <span class="font-code text-xs font-bold text-critical">TRZ-2026-00084</span>
-            <span class="px-2 py-0.5 rounded bg-critical text-on-critical text-[10px] font-bold">Centinela</span>
+            <span class="font-code text-xs font-bold text-critical" id="caso-activo-trz">TRZ-2026-00084</span>
+            <span class="px-2 py-0.5 rounded bg-critical text-on-critical text-[10px] font-bold" id="caso-activo-tipo">Centinela</span>
           </div>
 
           <div class="space-y-2 text-xs">
             <div>
               <span class="text-on-surface-variant block text-[11px]">Paciente Seudonimizado:</span>
-              <strong class="text-on-surface text-sm">E.S.M. (CC: *******812)</strong>
+              <strong class="text-on-surface text-sm" id="caso-activo-paciente">E.S.M. (CC: *******812)</strong>
+            </div>
+            <div>
+              <span class="text-on-surface-variant block text-[11px]">Fecha del Suceso:</span>
+              <span class="text-on-surface font-semibold font-mono" id="caso-activo-fecha">-</span>
             </div>
             <div>
               <span class="text-on-surface-variant block text-[11px]">Ubicación del Suceso:</span>
-              <span class="text-on-surface font-semibold">Quirófano 4 • Cirugía Cardiovascular</span>
+              <span class="text-on-surface font-semibold" id="caso-activo-servicio">Quirófano 4 • Cirugía Cardiovascular</span>
             </div>
             <div>
-              <span class="text-on-surface-variant block text-[11px]">Diagnóstico CIE-10:</span>
-              <span class="font-code text-primary font-bold">I35.0 (Estenosis valvular aórtica)</span>
+              <span class="text-on-surface-variant block text-[11px]">Descripción / Narrativa:</span>
+              <p class="text-on-surface text-[11px] leading-relaxed italic" id="caso-activo-desc">Sin descripción</p>
             </div>
             <div>
               <span class="text-on-surface-variant block text-[11px]">Equipo Involucrado:</span>
-              <span class="text-on-surface">Dr. J.C.M. (Cirujano) • Lic. P.A. (Instrumentadora) • Enf. M.L.</span>
+              <span class="text-on-surface" id="caso-activo-equipo">Dr. J.C.M. (Cirujano) • Lic. P.A. (Instrumentadora) • Enf. M.L.</span>
             </div>
           </div>
         </div>
@@ -531,7 +613,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </div>
 
-    </div>
+      </div><!-- Fin de londres-detail-container -->
+    </div><!-- Fin de view-londres -->
 
     <!-- CONTENEDOR 2: ALGORITMO DE NARANJO (RAM / FARMACOVIGILANCIA OFICIAL) -->
     <div id="view-naranjo" class="hidden bg-surface border border-outline-variant rounded-lg p-6 shadow-sm space-y-6">
@@ -770,10 +853,236 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }, 700);
     }
 
+    // --- GESTIÓN DE EVENTOS CRONOLÓGICOS ASCENDENTES, FILTROS Y PAGINACIÓN ---
+    let eventosCausalData = [];
+    let causalCurrentPage = 1;
+    let selectedEventId = null;
+
+    function initFiltrosCausal() {
+      // 1. Obtener eventos
+      eventosCausalData = typeof getSystemEvents === 'function' ? getSystemEvents() : [];
+      if (eventosCausalData.length === 0) {
+        const stored = localStorage.getItem('quimera_clinical_events');
+        if (stored) {
+          try { eventosCausalData = JSON.parse(stored); } catch(e) {}
+        }
+      }
+
+      // 2. Extraer años únicos disponibles para el selector
+      const years = new Set();
+      eventosCausalData.forEach(ev => {
+        if (ev.date) {
+          const match = ev.date.match(/(\d{4})/);
+          if (match) years.add(match[1]);
+        }
+      });
+      const yearSelect = document.getElementById('filtro-causal-year');
+      if (yearSelect) {
+        const sortedYears = Array.from(years).sort();
+        yearSelect.innerHTML = '<option value="ALL">Todos los Años</option>' +
+          sortedYears.map(y => `<option value="${y}">${y}</option>`).join('');
+      }
+
+      // 3. Revisar si viene trazador por URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlTrzId = urlParams.get('trzId');
+
+      actualizarListaCausal(1);
+
+      if (urlTrzId) {
+        seleccionarEventoParaLondres(urlTrzId);
+      }
+    }
+
+    function resetFiltrosCausal() {
+      if (document.getElementById('filtro-causal-year')) document.getElementById('filtro-causal-year').value = 'ALL';
+      if (document.getElementById('filtro-causal-month')) document.getElementById('filtro-causal-month').value = 'ALL';
+      if (document.getElementById('filtro-causal-pagesize')) document.getElementById('filtro-causal-pagesize').value = '20';
+      actualizarListaCausal(1);
+    }
+
+    function actualizarListaCausal(page) {
+      causalCurrentPage = page || 1;
+      const year = document.getElementById('filtro-causal-year')?.value || 'ALL';
+      const month = document.getElementById('filtro-causal-month')?.value || 'ALL';
+      const pageSizeVal = document.getElementById('filtro-causal-pagesize')?.value || '20';
+
+      // Filtrar
+      let filtrados = eventosCausalData.filter(ev => {
+        if (!ev.date) return true;
+        const parts = ev.date.split('-');
+        if (parts.length >= 2) {
+          const evYear = parts[0];
+          const evMonth = parts[1];
+          if (year !== 'ALL' && evYear !== year) return false;
+          if (month !== 'ALL' && evMonth !== month) return false;
+        }
+        return true;
+      });
+
+      // Orden cronológico estrictamente ASCENDENTE (del más antiguo al más reciente)
+      filtrados.sort((a, b) => {
+        const dateA = a.date || '';
+        const dateB = b.date || '';
+        return dateA.localeCompare(dateB);
+      });
+
+      // Paginación
+      const total = filtrados.length;
+      let pageSize = pageSizeVal === 'ALL' ? total : parseInt(pageSizeVal, 10);
+      if (!pageSize || pageSize <= 0) pageSize = 20;
+
+      const totalPages = Math.max(1, Math.ceil(total / pageSize));
+      if (causalCurrentPage > totalPages) causalCurrentPage = totalPages;
+
+      const startIdx = (causalCurrentPage - 1) * pageSize;
+      const paginatedItems = pageSizeVal === 'ALL' ? filtrados : filtrados.slice(startIdx, startIdx + pageSize);
+
+      // Renderizar tabla
+      const tbody = document.getElementById('lista-eventos-causal-body');
+      if (tbody) {
+        if (paginatedItems.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="7" class="p-6 text-center text-on-surface-variant text-xs">
+                No se encontraron eventos con los filtros seleccionados (${year !== 'ALL' ? 'Año: ' + year : ''} ${month !== 'ALL' ? 'Mes: ' + month : ''}).
+              </td>
+            </tr>
+          `;
+        } else {
+          tbody.innerHTML = paginatedItems.map(ev => {
+            const isSelected = ev.id === selectedEventId;
+            return `
+              <tr class="${isSelected ? 'bg-primary/10 border-l-4 border-primary font-semibold' : 'hover:bg-surface-variant/40'} transition-colors cursor-pointer" onclick="seleccionarEventoParaLondres('${ev.id}')">
+                <td class="p-2.5 font-mono font-bold text-primary">${ev.id}</td>
+                <td class="p-2.5 font-mono text-slate-700">${ev.date || 'S/F'}</td>
+                <td class="p-2.5 font-bold">${ev.patient}</td>
+                <td class="p-2.5">${ev.service}</td>
+                <td class="p-2.5">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold ${ev.type && ev.type.toUpperCase().includes('CENTINELA') ? 'bg-critical-container text-critical' : 'bg-slate-200 text-slate-800'}">
+                    ${ev.type}
+                  </span>
+                </td>
+                <td class="p-2.5 font-mono text-[11px]">${ev.prevenible || 'Evitable'}</td>
+                <td class="p-2.5 text-right">
+                  <button type="button" onclick="event.stopPropagation(); seleccionarEventoParaLondres('${ev.id}')" class="px-2.5 py-1 ${isSelected ? 'bg-primary text-on-primary' : 'bg-surface-variant hover:bg-primary hover:text-on-primary'} rounded text-[11px] font-bold transition-colors">
+                    ${isSelected ? 'Analizando ✓' : 'Analizar Evento →'}
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+
+      // Conteo
+      const conteoEl = document.getElementById('conteo-eventos-causal');
+      if (conteoEl) {
+        if (total === 0) {
+          conteoEl.innerText = '0 eventos encontrados';
+        } else {
+          const fromN = startIdx + 1;
+          const toN = Math.min(startIdx + paginatedItems.length, total);
+          conteoEl.innerHTML = `Mostrando <strong>${fromN}-${toN}</strong> de <strong>${total}</strong> eventos (Orden Ascendente ↑)`;
+        }
+      }
+
+      // Paginador
+      const pagEl = document.getElementById('paginador-causal');
+      if (pagEl) {
+        if (totalPages <= 1 || pageSizeVal === 'ALL') {
+          pagEl.innerHTML = '';
+        } else {
+          let buttons = '';
+          // Botón Anterior
+          buttons += `<button type="button" onclick="actualizarListaCausal(${causalCurrentPage - 1})" ${causalCurrentPage === 1 ? 'disabled' : ''} class="px-2 py-0.5 border rounded text-[11px] font-bold ${causalCurrentPage === 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-surface-variant'}">«</button>`;
+          
+          for (let p = 1; p <= totalPages; p++) {
+            if (p === 1 || p === totalPages || (p >= causalCurrentPage - 1 && p <= causalCurrentPage + 1)) {
+              buttons += `<button type="button" onclick="actualizarListaCausal(${p})" class="px-2.5 py-0.5 rounded text-[11px] font-bold ${p === causalCurrentPage ? 'bg-primary text-on-primary' : 'border hover:bg-surface-variant'}">${p}</button>`;
+            } else if (p === causalCurrentPage - 2 || p === causalCurrentPage + 2) {
+              buttons += `<span class="px-1 text-[11px] text-slate-400">...</span>`;
+            }
+          }
+
+          // Botón Siguiente
+          buttons += `<button type="button" onclick="actualizarListaCausal(${causalCurrentPage + 1})" ${causalCurrentPage === totalPages ? 'disabled' : ''} class="px-2 py-0.5 border rounded text-[11px] font-bold ${causalCurrentPage === totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-surface-variant'}">»</button>`;
+          pagEl.innerHTML = buttons;
+        }
+      }
+    }
+
+    function seleccionarEventoParaLondres(trzId) {
+      selectedEventId = trzId;
+      const ev = eventosCausalData.find(e => e.id === trzId);
+      if (!ev) return;
+
+      // 1. Ocultar estado vacío y revelar contenedor de detalles de Londres
+      const emptyState = document.getElementById('londres-empty-state');
+      const detailContainer = document.getElementById('londres-detail-container');
+      if (emptyState) emptyState.classList.add('hidden');
+      if (detailContainer) detailContainer.classList.remove('hidden');
+
+      // 2. Actualizar badges globales en la cabecera
+      const headerTrz = document.querySelector('.bg-surface\\/15 .font-code');
+      if (headerTrz) {
+        headerTrz.innerText = `${ev.id} (${ev.type})`;
+        headerTrz.className = 'font-code text-xs font-bold text-critical bg-critical-container px-2 py-0.5 rounded';
+      }
+
+      const navPatient = document.querySelector('nav .text-on-surface');
+      if (navPatient) {
+        navPatient.innerHTML = `Paciente: <strong class="font-bold">${ev.patient} (Seudonimizado)</strong>`;
+        const sucesoEl = navPatient.parentElement?.querySelector('.text-critical');
+        if (sucesoEl) sucesoEl.innerText = ev.type;
+      }
+
+      // 3. Actualizar tarjeta lateral del caso
+      const trzEl = document.getElementById('caso-activo-trz');
+      if (trzEl) trzEl.innerText = ev.id;
+
+      const tipoEl = document.getElementById('caso-activo-tipo');
+      if (tipoEl) {
+        tipoEl.innerText = ev.type;
+        tipoEl.className = `px-2 py-0.5 rounded text-[10px] font-bold ${ev.type && ev.type.toUpperCase().includes('CENTINELA') ? 'bg-critical text-on-critical' : 'bg-primary text-on-primary'}`;
+      }
+
+      const pacEl = document.getElementById('caso-activo-paciente');
+      if (pacEl) pacEl.innerText = `${ev.patient} (Doc: ${ev.documento || 'No disp.'})`;
+
+      const fechaEl = document.getElementById('caso-activo-fecha');
+      if (fechaEl) fechaEl.innerText = ev.date || 'S/F';
+
+      const servEl = document.getElementById('caso-activo-servicio');
+      if (servEl) servEl.innerText = ev.service || 'Clínica';
+
+      const descEl = document.getElementById('caso-activo-desc');
+      if (descEl) descEl.innerText = ev.description || ev.narrativa || 'Descripción de suceso clínico registrado';
+
+      const eqEl = document.getElementById('caso-activo-equipo');
+      if (eqEl) eqEl.innerText = `${ev.reporter || 'Personal Asistencial'} (${ev.cargo || 'Asistencial'})`;
+
+      // 4. Si es reacción medicamentosa, habilitar o sugerir Naranjo
+      const isRAM = (ev.type && (ev.type.toUpperCase().includes('REACCI') || ev.type.toUpperCase().includes('MEDICAMENT')));
+      if (isRAM) {
+        setNaranjoAnswer(1, 'si', 1);
+        setNaranjoAnswer(2, 'si', 2);
+        setNaranjoAnswer(3, 'si', 1);
+        setNaranjoAnswer(5, 'no', 0);
+        setNaranjoAnswer(10, 'si', 1);
+      }
+
+      // Re-renderizar lista para marcar el seleccionado
+      actualizarListaCausal(causalCurrentPage);
+
+      showToast(`Protocolo de Londres cargado para el caso: ${ev.id}`, 'success');
+      detailContainer?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       initNaranjo();
       initClavien();
-      if (typeof checkAndSyncEmptyState === "function") checkAndSyncEmptyState();
+      initFiltrosCausal();
 
       // Hacer interactivos y clickeables los 7 factores de Londres
       document.querySelectorAll('#view-londres .grid.grid-cols-1.md\\:grid-cols-2 > div').forEach(card => {
