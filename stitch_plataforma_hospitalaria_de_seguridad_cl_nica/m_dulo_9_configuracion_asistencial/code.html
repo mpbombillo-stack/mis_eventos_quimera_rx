@@ -15,6 +15,7 @@
   </style>
   <script src="/assets/glosario_siglas.js"></script>
   <script src="/assets/nav_enhancer.js"></script>
+  <script src="/assets/cleaner.js"></script>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col antialiased">
 
@@ -316,12 +317,7 @@
         { id: "CRG-07", nombre: "Terapeuta Respiratorio / Fisioterapia", area: "Terapias y Rehabilitación", regProf: "Sí", estado: "Activo" }
       ];
 
-    const DEFAULT_PROFESIONALES = [
-      { id: "PRF-01", doc: "CC 10204918", nombre: "Dr. Carlos Restrepo", cargo: "Médico Especialista / Cirujano", servicio: "Quirófanos Centrales", email: "crestrepo@clinicasantillana.com" },
-      { id: "PRF-02", doc: "CC 43901822", nombre: "Lic. Laura Mejía", cargo: "Enfermera Jefe (Líder de Turno)", servicio: "UCI Adultos", email: "lmejia@clinicasantillana.com" },
-      { id: "PRF-03", doc: "CC 79811234", nombre: "Q.F. Mauricio Suaza", cargo: "Químico Farmacéutico", servicio: "Farmacia Satélite", email: "quimicofarmaceutico@clinicasantillana.com" },
-      { id: "PRF-04", doc: "CC 52899014", nombre: "Enf. Marcela Gómez", cargo: "Auxiliar de Enfermería", servicio: "Hospitalización Piso 4", email: "mgomez@clinicasantillana.com" }
-    ];
+    const DEFAULT_PROFESIONALES = [];
 
     function getParamData(key, defaults) {
       const stored = localStorage.getItem('quimera_' + key);
