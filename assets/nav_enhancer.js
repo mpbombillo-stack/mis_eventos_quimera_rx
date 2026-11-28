@@ -2,6 +2,7 @@
  * Barra de Navegación Rápida Unificada (Header & Dropdown de Módulos)
  * Garantiza que en cualquier pantalla de la aplicación el usuario pueda acceder
  * con un solo click a cualquiera de los 9 módulos clínicos y al catálogo general.
+ * Incorpora la codificación oficial del formulario institucional: GIC-SGP-FR-050.
  */
 
 window.MODULOS_SOGCS = [
@@ -21,12 +22,18 @@ function initUnifiedHeaderNav() {
   if (!header || document.getElementById('quimera-nav-shortcuts')) return;
 
   // Insertar en la primera división del header
-  const titleBox = header.querySelector('.flex.items-center.gap-4, .flex.items-center.gap-2') || header.firstElementChild;
+  const titleBox = header.querySelector('.flex.items-center.gap-4, .flex.items-center.gap-2, .flex.items-center.space-x-3') || header.firstElementChild;
   if (titleBox) {
     const navShortcuts = document.createElement('div');
     navShortcuts.id = 'quimera-nav-shortcuts';
-    navShortcuts.className = 'flex items-center gap-1.5 ml-3 pl-3 border-l border-white/20';
+    navShortcuts.className = 'flex items-center gap-2 ml-3 pl-3 border-l border-white/20 flex-wrap';
     navShortcuts.innerHTML = `
+      <!-- Badge Oficial del Formulario Institucional -->
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[11px] font-mono font-bold shadow-xs" title="Formato Oficial de Análisis de Eventos a la Atención en Salud">
+        <span class="material-symbols-outlined text-[14px] text-amber-400">description</span>
+        <span>GIC-SGP-FR-050</span>
+      </div>
+
       <a href="/index.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors" title="Portada / Inicio">
         <span class="material-symbols-outlined text-[16px]">home</span>
         <span class="hidden xl:inline">Inicio</span>
@@ -83,7 +90,6 @@ function enrichSecondaryNav() {
 
   const linksContainer = secNav.querySelector('.flex.items-center.gap-6');
   if (linksContainer) {
-    // Si faltan módulos en esta barra secundaria, asegurarse de que al menos tenga un botón 'Ver todos los 9 módulos'
     if (!linksContainer.querySelector('.btn-ver-todos-modulos')) {
       const verTodos = document.createElement('a');
       verTodos.href = '/modulos.html';
