@@ -27,28 +27,28 @@ function initUnifiedHeaderNav() {
   if (titleBox) {
     const navShortcuts = document.createElement('div');
     navShortcuts.id = 'quimera-nav-shortcuts';
-    navShortcuts.className = 'flex items-center gap-2 ml-3 pl-3 border-l border-white/20 flex-wrap';
+    navShortcuts.className = 'flex items-center gap-1.5 ml-2 pl-2 border-l border-white/20 shrink-0';
     navShortcuts.innerHTML = `
       <!-- Badge Oficial del Formulario Institucional -->
-      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[11px] font-mono font-bold shadow-xs" title="Formato Oficial de Análisis de Eventos a la Atención en Salud">
-        <span class="material-symbols-outlined text-[14px] text-amber-400">description</span>
+      <div class="inline-flex items-center gap-1 px-2 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[10px] sm:text-[11px] font-mono font-bold shadow-xs whitespace-nowrap" title="Formato Oficial de Análisis de Eventos a la Atención en Salud">
+        <span class="material-symbols-outlined text-[13px] text-amber-400">description</span>
         <span>GIC-SGP-FR-050</span>
       </div>
 
-      <a href="/index.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors" title="Portada / Inicio">
-        <span class="material-symbols-outlined text-[16px]">home</span>
+      <a href="/index.html" class="inline-flex items-center gap-1 px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors" title="Portada / Inicio">
+        <span class="material-symbols-outlined text-[15px]">home</span>
         <span class="hidden xl:inline">Inicio</span>
       </a>
 
-      <a href="/modulos.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors" title="Catálogo de Pantallas y Módulos">
-        <span class="material-symbols-outlined text-[16px]">apps</span>
+      <a href="/modulos.html" class="inline-flex items-center gap-1 px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors" title="Catálogo de Pantallas y Módulos">
+        <span class="material-symbols-outlined text-[15px]">apps</span>
         <span class="hidden md:inline">Módulos</span>
       </a>
 
       <!-- Desplegable Rápido de Salto a Módulos -->
       <div class="relative inline-block text-left" id="dropdown-modulos-container">
-        <button type="button" onclick="toggleModulosDropdown(event)" id="btnModulosDropdown" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors" title="Cambiar a otro módulo">
-          <span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+        <button type="button" onclick="toggleModulosDropdown(event)" id="btnModulosDropdown" class="inline-flex items-center gap-1 px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors" title="Cambiar a otro módulo">
+          <span class="material-symbols-outlined text-[15px]">swap_horiz</span>
           <span class="hidden lg:inline">Ir a Módulo...</span>
           <span class="material-symbols-outlined text-[14px]">arrow_drop_down</span>
         </button>
@@ -72,6 +72,9 @@ function initUnifiedHeaderNav() {
     titleBox.appendChild(navShortcuts);
   }
 
+  // Sincronizar y optimizar la distribución visual del usuario logueado en la esquina derecha
+  renderOptimizedUserProfile(header);
+
   // Cerrar menú al hacer clic fuera
   document.addEventListener('click', (e) => {
     const dropdown = document.getElementById('dropdown-modulos-menu');
@@ -83,6 +86,63 @@ function initUnifiedHeaderNav() {
 
   // Enriquecer la barra horizontal secundaria si existe (módulos 3 y 7)
   enrichSecondaryNav();
+}
+
+/**
+ * Renderiza de forma homogénea, compacta y hospitalaria el chip de usuario logueado en el header
+ */
+function renderOptimizedUserProfile(header) {
+  let session = {};
+  try {
+    session = JSON.parse(localStorage.getItem('quimera_session') || '{}');
+  } catch(e) {}
+
+  const displayName = session.name || 'Químico Farmacéutico';
+  const roleTitle = session.roleName || (session.role === 'super_admin' ? 'Super Usuario' : 'Gestor de Calidad • SOGCS');
+  const initials = displayName.split(' ').map(n => n[0]).filter(Boolean).join('').substring(0, 2).toUpperCase() || 'QF';
+
+  // Buscar bloque de la derecha en header
+  let rightContainer = header.querySelector('.flex.items-center.gap-3:last-child, .flex.items-center.gap-4:last-child');
+  if (!rightContainer) {
+    rightContainer = header.lastElementChild;
+  }
+  if (!rightContainer) return;
+
+  // Remover chip previo o desactualizado para evitar duplicidad o texto apilado
+  const existingChip = header.querySelector('#quimera-user-profile-badge') || 
+                       header.querySelector('.pl-2.border-l') || 
+                       header.querySelector('.pl-3.border-l') ||
+                       header.querySelector('[id="userAvatar"]')?.closest('.flex.items-center.gap-2') ||
+                       header.querySelector('[id="userNameDisplay"]')?.closest('.flex.items-center');
+
+  const userBadgeHTML = `
+    <div id="quimera-user-profile-badge" class="flex items-center gap-2.5 pl-3 border-l border-white/20 shrink-0 select-none">
+      <div class="relative group cursor-pointer" onclick="window.location.href='/login.html'" title="Ver perfil / Cerrar sesión">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-cyan-600 to-blue-500 text-white flex items-center justify-center font-bold text-xs ring-2 ring-white/30 shadow-xs">
+          ${initials}
+        </div>
+        <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 border-2 border-[#1E3A5F] rounded-full" title="Sesión activa"></span>
+      </div>
+      <div class="text-left hidden sm:flex flex-col justify-center leading-tight">
+        <div class="text-xs font-bold text-white tracking-tight flex items-center gap-1.5">
+          <span>${displayName}</span>
+        </div>
+        <div class="text-[10px] text-cyan-300 font-medium flex items-center gap-1">
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+          <span>${roleTitle}</span>
+        </div>
+      </div>
+      <a href="/login.html" onclick="localStorage.removeItem('quimera_session')" class="hidden md:inline-flex p-1.5 rounded hover:bg-white/10 text-white/70 hover:text-white transition-colors" title="Cerrar Sesión Segura">
+        <span class="material-symbols-outlined text-[16px]">logout</span>
+      </a>
+    </div>
+  `;
+
+  if (existingChip) {
+    existingChip.outerHTML = userBadgeHTML;
+  } else {
+    rightContainer.insertAdjacentHTML('beforeend', userBadgeHTML);
+  }
 }
 
 function enrichSecondaryNav() {
