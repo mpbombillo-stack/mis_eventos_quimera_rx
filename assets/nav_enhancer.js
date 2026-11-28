@@ -14,7 +14,8 @@ window.MODULOS_SOGCS = [
   { id: 6, nombre: "6. Parametrización & RBAC", icon: "tune", url: "/stitch_plataforma_hospitalaria_de_seguridad_cl_nica/parametrizacion-rbac/ParametrizacionRBAC.html" },
   { id: 7, nombre: "7. Comité SISPRO / Power BI", icon: "insights", url: "/stitch_plataforma_hospitalaria_de_seguridad_cl_nica/comite-powerbi/ComitePowerBI.html" },
   { id: 8, nombre: "8. Ciberseguridad & AuditLog", icon: "shield_lock", url: "/stitch_plataforma_hospitalaria_de_seguridad_cl_nica/ciberseguridad-audit/CiberseguridadAudit.html" },
-  { id: 9, nombre: "9. Config. Asistencial", icon: "build_circle", url: "/stitch_plataforma_hospitalaria_de_seguridad_cl_nica/configuracion-asistencial/ConfiguracionAsistencial.html" }
+  { id: 9, nombre: "9. Config. Asistencial", icon: "build_circle", url: "/stitch_plataforma_hospitalaria_de_seguridad_cl_nica/configuracion-asistencial/ConfiguracionAsistencial.html" },
+  { id: 10, nombre: "10. Normatividad Legal", icon: "gavel", url: "/stitch_plataforma_hospitalaria_de_seguridad_cl_nica/normatividad-legal/NormatividadLegal.html" }
 ];
 
 function initUnifiedHeaderNav() {
@@ -55,7 +56,7 @@ function initUnifiedHeaderNav() {
         <div id="dropdown-modulos-menu" class="hidden absolute left-0 mt-1 w-64 rounded-lg bg-slate-900 border border-slate-700 shadow-2xl py-1.5 z-50 text-xs">
           <div class="px-3 py-1.5 font-bold uppercase tracking-wider text-[10px] text-cyan-400 border-b border-slate-800 flex items-center justify-between">
             <span>Navegación SOGCS</span>
-            <span class="text-slate-400">9 Módulos</span>
+            <span class="text-slate-400">10 Módulos</span>
           </div>
           <div class="max-h-80 overflow-y-auto py-1">
             ${window.MODULOS_SOGCS.map(m => `

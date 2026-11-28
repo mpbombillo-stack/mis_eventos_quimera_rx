@@ -3,6 +3,11 @@
  * Basado en: SOGCS, Res. 3100/2019, Res. 256/2016, Protocolo de Londres, OMS ICPS, Formato GIC-SGP-FR-050
  */
 window.GLOSARIO_SIGLAS = [
+  { sigla: "Res. 2080/2026", desc: "Revocatoria íntegra de la Res. 1732/2026; ratificación plena de la Resolución 3100 de 2019 de Habilitación en IPS." },
+  { sigla: "Res. 001058/2026", desc: "Política Nacional de Calidad en Salud (PNCS) 2026–2035; seguridad del paciente como atributo esencial articulado." },
+  { sigla: "Res. 465/2025", desc: "Ajustes a Habilitación: autoevaluación en 4 momentos y autorización para videovigilancia asistencial en historia clínica." },
+  { sigla: "Res. INVIMA 2024015321/2024", desc: "Nuevo marco regulatorio de farmacovigilancia obligatorio desde el 1 de marzo de 2025 (reporte en VigiFlow para IPS)." },
+  { sigla: "Res. 000184/2024", desc: "Política Nacional de Dispositivos Médicos en Colombia con enfoque de ciclo de vida de la OMS y tecnovigilancia." },
   { sigla: "SOGCS", desc: "Sistema Obligatorio de Garantía de Calidad en Salud (Decreto 780/2016 - Colombia)." },
   { sigla: "GIC-SGP-FR-050", desc: "Formato Institucional de Análisis e Investigación de Eventos Adversos y Sucesos de Seguridad." },
   { sigla: "IAAS", desc: "Infecciones Asociadas a la Atención en Salud (Bacteriemias, Neumonías, Infección de Sitio Operatorio)." },
