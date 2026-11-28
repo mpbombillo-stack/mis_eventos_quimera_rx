@@ -217,28 +217,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           Filtros Dinámicos de Sala:
         </span>
 
-        <select class="text-xs bg-surface-variant border border-outline-variant rounded-md py-1 px-2.5 font-label">
-          <option>Todos los Servicios Hospitalarios</option>
-          <option selected>UCI Adultos &amp; Quirófanos</option>
-          <option>Urgencias Alta Complejidad</option>
-          <option>Hospitalización y Ginecoobstetricia</option>
+        <select id="filtro-servicio" onchange="aplicarFiltrosComite()" class="text-xs bg-surface-variant border border-outline-variant rounded-md py-1 px-2.5 font-label">
+          <option value="ALL">Todos los Servicios Hospitalarios</option>
+          <option value="UCI">UCI Adultos &amp; Quirófanos</option>
+          <option value="URGENCIAS">Urgencias Alta Complejidad</option>
+          <option value="HOSPITALIZACION">Hospitalización y Ginecoobstetricia</option>
+          <option value="FARMACIA">Servicio Farmacéutico</option>
         </select>
 
-        <select class="text-xs bg-surface-variant border border-outline-variant rounded-md py-1 px-2.5 font-label">
-          <option>Rango: Mes Actual (Noviembre 2026)</option>
-          <option>Trimestre Q4 2026</option>
-          <option>Consolidado Anual SOGCS</option>
+        <select id="filtro-periodo" onchange="aplicarFiltrosComite()" class="text-xs bg-surface-variant border border-outline-variant rounded-md py-1 px-2.5 font-label">
+          <option value="ALL">Consolidado Anual SOGCS</option>
+          <option value="MES_ACTUAL">Rango: Mes Actual (Noviembre 2026)</option>
+          <option value="TRIMESTRE">Trimestre Q4 2026</option>
         </select>
 
-        <select class="text-xs bg-surface-variant border border-outline-variant rounded-md py-1 px-2.5 font-label">
-          <option>Todas las Tipologías</option>
-          <option selected>Centinelas &amp; Eventos Adversos</option>
-          <option>Incidentes Near Miss</option>
+        <select id="filtro-tipologia" onchange="aplicarFiltrosComite()" class="text-xs bg-surface-variant border border-outline-variant rounded-md py-1 px-2.5 font-label">
+          <option value="ALL">Todas las Tipologías</option>
+          <option value="CENTINELA_EA" selected>Centinelas &amp; Eventos Adversos</option>
+          <option value="INCIDENTE">Incidentes Near Miss</option>
         </select>
 
         <div class="flex items-center gap-1.5 pl-2 border-l border-outline-variant">
-          <input type="checkbox" id="filtro_prev" checked class="rounded text-primary focus:ring-primary">
-          <label for="filtro_prev" class="text-xs text-on-surface">Sólo Prevenibles (&gt;60%)</label>
+          <input type="checkbox" id="filtro_prev" onchange="aplicarFiltrosComite()" class="rounded text-primary focus:ring-primary">
+          <label for="filtro_prev" class="text-xs text-on-surface cursor-pointer">Sólo Prevenibles (&gt;60%)</label>
         </div>
       </div>
 
@@ -264,11 +265,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="text-success font-bold font-mono">Meta &lt; 2.50%</span>
         </div>
         <div class="my-3">
-          <div class="text-3xl font-headline font-bold text-primary tabular-nums">1.82%</div>
-          <p class="text-xs text-on-surface-variant mt-1">Total egresos: <strong>2,304</strong> • EA: <strong>42</strong></p>
+          <div class="text-3xl font-headline font-bold text-primary tabular-nums" id="kpi-tea-val">1.82%</div>
+          <p class="text-xs text-on-surface-variant mt-1" id="kpi-tea-sub">Total egresos: <strong>2,304</strong> • EA: <strong>42</strong></p>
         </div>
         <div class="w-full bg-surface-dim h-2 rounded-full overflow-hidden">
-          <div class="bg-success h-2 rounded-full" style="width: 72.8%"></div>
+          <div class="bg-success h-2 rounded-full" id="kpi-tea-bar" style="width: 72.8%"></div>
         </div>
         <div class="text-[10px] text-success font-semibold mt-1">Conforme a umbral nacional</div>
       </div>
@@ -280,11 +281,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="text-warning font-bold font-mono">Meta &lt; 50.0%</span>
         </div>
         <div class="my-3">
-          <div class="text-3xl font-headline font-bold text-warning tabular-nums">64.2%</div>
-          <p class="text-xs text-on-surface-variant mt-1">27 de 42 eventos eran evitables</p>
+          <div class="text-3xl font-headline font-bold text-warning tabular-nums" id="kpi-pep-val">64.2%</div>
+          <p class="text-xs text-on-surface-variant mt-1" id="kpi-pep-sub">27 de 42 eventos eran evitables</p>
         </div>
         <div class="w-full bg-surface-dim h-2 rounded-full overflow-hidden">
-          <div class="bg-warning h-2 rounded-full" style="width: 64.2%"></div>
+          <div class="bg-warning h-2 rounded-full" id="kpi-pep-bar" style="width: 64.2%"></div>
         </div>
         <div class="text-[10px] text-warning font-semibold mt-1">Foco de intervención en comités</div>
       </div>
@@ -296,8 +297,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="text-primary font-bold font-mono">SIVIGILA</span>
         </div>
         <div class="my-3">
-          <div class="text-3xl font-headline font-bold text-on-surface tabular-nums">0.94%</div>
-          <p class="text-xs text-on-surface-variant mt-1">Brotes contenidos en UCI: <strong>1</strong></p>
+          <div class="text-3xl font-headline font-bold text-on-surface tabular-nums" id="kpi-ioa-val">0.94%</div>
+          <p class="text-xs text-on-surface-variant mt-1" id="kpi-ioa-sub">Brotes contenidos en UCI: <strong>1</strong></p>
         </div>
         <div class="w-full bg-surface-dim h-2 rounded-full overflow-hidden">
           <div class="bg-secondary h-2 rounded-full" style="width: 38%"></div>
@@ -404,41 +405,59 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="text-[10px] text-on-surface-variant font-mono">18 Casos RAM</span>
         </div>
 
-        <!-- DISTRIBUCIÓN DE LOS 6 NIVELES DE UPPSALA MONITORING CENTRE -->
+        <!-- DISTRIBUCIÓN DE LOS 6 NIVELES DE UPPSALA MONITORING CENTRE (CLICK PARA DETALLE) -->
         <div class="grid grid-cols-2 gap-2 text-xs">
-          <div class="p-2.5 rounded bg-critical-container/30 border border-critical/30 space-y-0.5">
-            <div class="text-[10px] text-critical font-bold uppercase">1. Definitiva</div>
-            <div class="text-xl font-headline font-bold text-critical">2 Casos</div>
+          <div onclick="verDetalleCausalidad('Definitiva', '1. Definitiva (Dechallenge & Rechallenge +)')" class="p-2.5 rounded bg-critical-container/30 border border-critical/30 space-y-0.5 cursor-pointer hover:bg-critical-container/60 hover:scale-[1.02] transition-all shadow-xs group" title="Haga clic para ver los casos con causalidad Definitiva">
+            <div class="text-[10px] text-critical font-bold uppercase flex items-center justify-between">
+              <span>1. Definitiva</span>
+              <span class="material-symbols-outlined text-[14px] opacity-70 group-hover:opacity-100">open_in_new</span>
+            </div>
+            <div class="text-xl font-headline font-bold text-critical" id="count-causal-definitiva">2 Casos</div>
             <p class="text-[10px] text-on-surface-variant">Dechallenge &amp; Rechallenge +</p>
           </div>
 
-          <div class="p-2.5 rounded bg-warning-container/30 border border-warning/30 space-y-0.5">
-            <div class="text-[10px] text-warning font-bold uppercase">2. Probable</div>
-            <div class="text-xl font-headline font-bold text-warning">7 Casos</div>
+          <div onclick="verDetalleCausalidad('Probable', '2. Probable (Secuencia temporal consistente)')" class="p-2.5 rounded bg-warning-container/30 border border-warning/30 space-y-0.5 cursor-pointer hover:bg-warning-container/60 hover:scale-[1.02] transition-all shadow-xs group" title="Haga clic para ver los casos con causalidad Probable">
+            <div class="text-[10px] text-warning font-bold uppercase flex items-center justify-between">
+              <span>2. Probable</span>
+              <span class="material-symbols-outlined text-[14px] opacity-70 group-hover:opacity-100">open_in_new</span>
+            </div>
+            <div class="text-xl font-headline font-bold text-warning" id="count-causal-probable">7 Casos</div>
             <p class="text-[10px] text-on-surface-variant">Secuencia temporal consistente</p>
           </div>
 
-          <div class="p-2.5 rounded bg-surface-variant border border-outline-variant space-y-0.5">
-            <div class="text-[10px] text-primary font-bold uppercase">3. Posible</div>
-            <div class="text-xl font-headline font-bold text-primary">5 Casos</div>
+          <div onclick="verDetalleCausalidad('Posible', '3. Posible (Causas alternativas viables)')" class="p-2.5 rounded bg-surface-variant border border-outline-variant space-y-0.5 cursor-pointer hover:bg-surface-dim hover:scale-[1.02] transition-all shadow-xs group" title="Haga clic para ver los casos con causalidad Posible">
+            <div class="text-[10px] text-primary font-bold uppercase flex items-center justify-between">
+              <span>3. Posible</span>
+              <span class="material-symbols-outlined text-[14px] opacity-70 group-hover:opacity-100">open_in_new</span>
+            </div>
+            <div class="text-xl font-headline font-bold text-primary" id="count-causal-posible">5 Casos</div>
             <p class="text-[10px] text-on-surface-variant">Causas alternativas viables</p>
           </div>
 
-          <div class="p-2.5 rounded bg-surface-variant border border-outline-variant space-y-0.5">
-            <div class="text-[10px] text-outline font-bold uppercase">4. Improbable</div>
-            <div class="text-xl font-headline font-bold text-outline">2 Casos</div>
+          <div onclick="verDetalleCausalidad('Improbable', '4. Improbable (Relación temporal improbable)')" class="p-2.5 rounded bg-surface-variant border border-outline-variant space-y-0.5 cursor-pointer hover:bg-surface-dim hover:scale-[1.02] transition-all shadow-xs group" title="Haga clic para ver los casos con causalidad Improbable">
+            <div class="text-[10px] text-outline font-bold uppercase flex items-center justify-between">
+              <span>4. Improbable</span>
+              <span class="material-symbols-outlined text-[14px] opacity-70 group-hover:opacity-100">open_in_new</span>
+            </div>
+            <div class="text-xl font-headline font-bold text-outline" id="count-causal-improbable">2 Casos</div>
             <p class="text-[10px] text-on-surface-variant">Relación temporal improbable</p>
           </div>
 
-          <div class="p-2.5 rounded bg-surface-variant border border-outline-variant space-y-0.5">
-            <div class="text-[10px] text-outline font-bold uppercase">5. Condicional</div>
-            <div class="text-xl font-headline font-bold text-outline">1 Caso</div>
+          <div onclick="verDetalleCausalidad('Condicional', '5. Condicional (En espera de datos clínicos)')" class="p-2.5 rounded bg-surface-variant border border-outline-variant space-y-0.5 cursor-pointer hover:bg-surface-dim hover:scale-[1.02] transition-all shadow-xs group" title="Haga clic para ver los casos con causalidad Condicional">
+            <div class="text-[10px] text-outline font-bold uppercase flex items-center justify-between">
+              <span>5. Condicional</span>
+              <span class="material-symbols-outlined text-[14px] opacity-70 group-hover:opacity-100">open_in_new</span>
+            </div>
+            <div class="text-xl font-headline font-bold text-outline" id="count-causal-condicional">1 Caso</div>
             <p class="text-[10px] text-on-surface-variant">En espera de datos clínicos</p>
           </div>
 
-          <div class="p-2.5 rounded bg-surface-variant border border-outline-variant space-y-0.5">
-            <div class="text-[10px] text-outline font-bold uppercase">6. No Evaluable</div>
-            <div class="text-xl font-headline font-bold text-outline">1 Caso</div>
+          <div onclick="verDetalleCausalidad('No Evaluable', '6. No Evaluable (Información contradictoria)')" class="p-2.5 rounded bg-surface-variant border border-outline-variant space-y-0.5 cursor-pointer hover:bg-surface-dim hover:scale-[1.02] transition-all shadow-xs group" title="Haga clic para ver los casos con causalidad No Evaluable">
+            <div class="text-[10px] text-outline font-bold uppercase flex items-center justify-between">
+              <span>6. No Evaluable</span>
+              <span class="material-symbols-outlined text-[14px] opacity-70 group-hover:opacity-100">open_in_new</span>
+            </div>
+            <div class="text-xl font-headline font-bold text-outline" id="count-causal-no-evaluable">1 Caso</div>
             <p class="text-[10px] text-on-surface-variant">Información contradictoria</p>
           </div>
         </div>
@@ -576,6 +595,80 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </main>
 
+  <!-- MODAL DE DRILL-DOWN: DETALLE DE EVENTOS ADVERSOS POR CAUSALIDAD / FILTRO -->
+  <div id="modalCausalidadDetalle" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-surface border border-outline-variant rounded-xl shadow-2xl max-w-4xl w-full max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in duration-200">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-[#1E3A5F] text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="p-2 rounded-lg bg-white/10 text-cyan-300">
+            <span class="material-symbols-outlined text-2xl">medication</span>
+          </span>
+          <div>
+            <h3 class="font-headline text-base font-bold tracking-tight text-white flex items-center gap-2">
+              <span id="modalCausalidadTitulo">Detalle de Eventos Adversos</span>
+              <span id="modalCausalidadBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-cyan-900 text-cyan-200 font-mono font-bold">2 Casos</span>
+            </h3>
+            <p class="text-xs text-slate-300" id="modalCausalidadSubtitulo">Clasificación según algoritmo de farmacovigilancia OMS-UMC / Naranjo</p>
+          </div>
+        </div>
+        <button type="button" onclick="cerrarModalCausalidad()" class="p-1 rounded-lg hover:bg-white/10 text-white/80 hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-2xl">close</span>
+        </button>
+      </div>
+
+      <!-- Modal Body: Tabla de Eventos -->
+      <div class="p-6 overflow-y-auto flex-1 space-y-4">
+        <div class="flex items-center justify-between text-xs text-on-surface-variant bg-surface-variant/40 p-3 rounded-lg border border-outline-variant/60">
+          <span class="flex items-center gap-1.5 font-medium">
+            <span class="material-symbols-outlined text-[16px] text-primary">info</span>
+            <span>Listado de eventos adversos e incidentes filtrados por la causalidad seleccionada:</span>
+          </span>
+          <span class="font-mono font-bold text-primary" id="modalCausalidadCount">Mostrando casos activos</span>
+        </div>
+
+        <div class="border border-outline-variant rounded-lg overflow-hidden">
+          <div class="overflow-x-auto max-h-[45vh]">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-surface-variant text-on-surface font-semibold sticky top-0 border-b border-outline-variant z-10">
+                <tr>
+                  <th class="p-3 font-mono">ID Trazador</th>
+                  <th class="p-3">Fecha</th>
+                  <th class="p-3">Paciente (Seudonimizado)</th>
+                  <th class="p-3">Servicio</th>
+                  <th class="p-3">Descripción Suceso Clínico</th>
+                  <th class="p-3">Tipología</th>
+                  <th class="p-3">Prevenible</th>
+                  <th class="p-3 text-center">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="modalCausalidadTablaBody" class="divide-y divide-outline-variant/60">
+                <!-- Se puebla dinámicamente -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-3.5 bg-surface-variant/50 border-t border-outline-variant flex items-center justify-between text-xs">
+        <span class="text-on-surface-variant flex items-center gap-1">
+          <span class="material-symbols-outlined text-[15px] text-success">verified</span>
+          <span>Resolución 3100/2019 • Vigilancia SOGCS Institucional</span>
+        </span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="cerrarModalCausalidad()" class="px-4 py-2 rounded-md bg-surface border border-outline-variant font-semibold text-on-surface hover:bg-surface-dim transition-colors">
+            Cerrar
+          </button>
+          <a href="../analisis-causal/AnalisisCausal.html" class="px-4 py-2 rounded-md bg-primary text-on-primary font-semibold hover:bg-primary/90 transition-colors inline-flex items-center gap-1.5 shadow-sm">
+            <span>Ir a Matriz Causal (Londres)</span>
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- CLINICAL FOOTER -->
   <footer class="bg-surface border-t border-outline-variant px-6 py-3 text-xs text-on-surface-variant flex flex-col sm:flex-row items-center justify-between gap-2 mt-8">
     <div class="flex items-center gap-4">
@@ -594,11 +687,331 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </footer>
 
   <script>
+    // Repositorio en memoria de casos de causalidad farmacológica
+    const CASOS_CAUSALIDAD_FARM = {
+      'Definitiva': [
+        {
+          id: 'TRZ-2026-00084',
+          fecha: '2026-11-12',
+          paciente: 'E.S.M. (CC: *******812)',
+          servicio: 'Quirófano 4 • Cirugía Cardiovascular',
+          descripcion: 'Reacción hemolítica aguda severa secundaria a administración de hemoderivados ABO incompatible. Rechallenge positivo confirmado en banco de sangre.',
+          tipo: 'EVENTO CENTINELA',
+          prevenible: 'Sí (Evitable)',
+          tipoClase: 'bg-critical-container text-critical font-bold'
+        },
+        {
+          id: 'TRZ-GIC-00003',
+          fecha: '2024-05-10',
+          paciente: 'M.C.R. (Doc: 52194833)',
+          servicio: 'Hospitalización Tercer Piso',
+          descripcion: 'Shock anafiláctico inmediato post-administración de Cefazolina IV sin prueba de sensibilidad previa ni verificación de antecedente alérgico registrado.',
+          tipo: 'EVENTO ADVERSO GRAVE',
+          prevenible: 'Sí (Evitable)',
+          tipoClase: 'bg-critical-container text-critical font-bold'
+        }
+      ],
+      'Probable': [
+        {
+          id: 'TRZ-2026-00088',
+          fecha: '2026-11-10',
+          paciente: 'D.F.R. (Doc: 10882341)',
+          servicio: 'Farmacia Satélite / Hospitalización',
+          descripcion: 'Error de dispensación LASA: Cefazolina administrada en lugar de Cefotaxima con secuencia temporal consistente y aparición de exantema generalizado.',
+          tipo: 'EVENTO ADVERSO MODERADO',
+          prevenible: 'Sí (Evitable)',
+          tipoClase: 'bg-warning-container text-warning font-bold'
+        },
+        {
+          id: 'TRZ-GIC-00007',
+          fecha: '2024-05-14',
+          paciente: 'J.A.P. (Doc: 16294012)',
+          servicio: 'Urgencias y Observación',
+          descripcion: 'Flebitis química grado III tras infusión periférica rápida de vancomicina sin dilución reglamentaria protocolizada.',
+          tipo: 'EVENTO ADVERSO LEVE',
+          prevenible: 'Sí (Evitable)',
+          tipoClase: 'bg-warning-container text-warning font-bold'
+        },
+        {
+          id: 'TRZ-GIC-00015',
+          fecha: '2024-05-18',
+          paciente: 'A.L.G. (Doc: 38291044)',
+          servicio: 'UCI Adultos',
+          descripcion: 'Hipotensión severa sostenida tras bolo no programado de sedación por descalibración de bomba de infusión volumétrica.',
+          tipo: 'EVENTO ADVERSO MODERADO',
+          prevenible: 'Sí (Evitable)',
+          tipoClase: 'bg-warning-container text-warning font-bold'
+        },
+        {
+          id: 'TRZ-GIC-00022',
+          fecha: '2024-05-22',
+          paciente: 'R.M.T. (Doc: 9812401)',
+          servicio: 'Quirófano Central',
+          descripcion: 'Bradicardia extrema asociada a sobredosis relativa de relajante neuromuscular durante inducción anestésica.',
+          tipo: 'EVENTO ADVERSO MODERADO',
+          prevenible: 'Sí (Evitable)',
+          tipoClase: 'bg-warning-container text-warning font-bold'
+        },
+        {
+          id: 'TRZ-GIC-00031',
+          fecha: '2024-05-25',
+          paciente: 'P.S.V. (Doc: 42109855)',
+          servicio: 'Consulta Externa / Oncología',
+          descripcion: 'Emesis incoercible y deshidratación moderada post-quimioterapia por omisión de premedicación antiemética reglada.',
+          tipo: 'EVENTO ADVERSO LEVE',
+          prevenible: 'Sí (Evitable)',
+          tipoClase: 'bg-warning-container text-warning font-bold'
+        },
+        {
+          id: 'TRZ-GIC-00045',
+          fecha: '2024-05-29',
+          paciente: 'S.V.N. (Doc: 71294811)',
+          servicio: 'Hospitalización Piso 4',
+          descripcion: 'Hipoglicemia sintomática (42 mg/dL) por duplicidad en la administración de insulina NPH en cambio de turno.',
+          tipo: 'EVENTO ADVERSO MODERADO',
+          prevenible: 'Sí (Evitable)',
+          tipoClase: 'bg-warning-container text-warning font-bold'
+        },
+        {
+          id: 'TRZ-GIC-00052',
+          fecha: '2024-06-02',
+          paciente: 'H.O.L. (Doc: 10984210)',
+          servicio: 'Ginecoobstetricia',
+          descripcion: 'Hipertonía uterina transitoria tras administración no sincronizada de oxitocina en bomba.',
+          tipo: 'EVENTO ADVERSO MODERADO',
+          prevenible: 'Sí (Evitable)',
+          tipoClase: 'bg-warning-container text-warning font-bold'
+        }
+      ],
+      'Posible': [
+        {
+          id: 'TRZ-2026-00078',
+          fecha: '2026-11-09',
+          paciente: 'G.H.R. (Doc: 71768504)',
+          servicio: 'UCI Adultos Cama 304',
+          descripcion: 'Paro cardiorrespiratorio en UCI post-extubación fallida; posible relación con depresión respiratoria residual por opioides vs falla ventilatoria primaria.',
+          tipo: 'EVENTO CENTINELA',
+          prevenible: 'No (Complicación)',
+          tipoClase: 'bg-critical-container text-critical font-bold'
+        },
+        {
+          id: 'TRZ-GIC-00060',
+          fecha: '2024-06-05',
+          paciente: 'M.B.T. (Doc: 32910488)',
+          servicio: 'Medicina Interna',
+          descripcion: 'Elevación de transaminasas (ALT/AST > 3x) en paciente polimedicado recibiendo amiodarona y atorvastatina.',
+          tipo: 'EVENTO ADVERSO LEVE',
+          prevenible: 'No (Complicación)',
+          tipoClase: 'bg-surface-variant text-primary font-bold'
+        },
+        {
+          id: 'TRZ-GIC-00067',
+          fecha: '2024-06-08',
+          paciente: 'C.E.R. (Doc: 1029481)',
+          servicio: 'Urgencias',
+          descripcion: 'Cefalea y rubor facial intenso 20 minutos después de inicio de infusión de nitroprusiato de sodio.',
+          tipo: 'EVENTO ADVERSO LEVE',
+          prevenible: 'No (Complicación)',
+          tipoClase: 'bg-surface-variant text-primary font-bold'
+        },
+        {
+          id: 'TRZ-GIC-00074',
+          fecha: '2024-06-12',
+          paciente: 'L.K.P. (Doc: 52940188)',
+          servicio: 'Cirugía General',
+          descripcion: 'Náuseas y retención urinaria en postoperatorio con analgesia epidural vs efecto reflejo quirúrgico.',
+          tipo: 'EVENTO ADVERSO LEVE',
+          prevenible: 'No (Complicación)',
+          tipoClase: 'bg-surface-variant text-primary font-bold'
+        },
+        {
+          id: 'TRZ-GIC-00081',
+          fecha: '2024-06-15',
+          paciente: 'T.J.M. (Doc: 7920148)',
+          servicio: 'Hospitalización Piso 3',
+          descripcion: 'Rash macular leve en tronco coincidente con cambio de antibiótico vs infección viral de base.',
+          tipo: 'EVENTO ADVERSO LEVE',
+          prevenible: 'No (Complicación)',
+          tipoClase: 'bg-surface-variant text-primary font-bold'
+        }
+      ],
+      'Improbable': [
+        {
+          id: 'TRZ-GIC-00092',
+          fecha: '2024-06-20',
+          paciente: 'B.N.C. (Doc: 4391024)',
+          servicio: 'Hospitalización General',
+          descripcion: 'Fiebre aislada a las 72 horas de administración de heparina profiláctica; se comprobó foco urinario infeccioso activo.',
+          tipo: 'INDICIO DE ATENCIÓN INSEGURA',
+          prevenible: 'No',
+          tipoClase: 'bg-surface-variant text-outline font-bold'
+        },
+        {
+          id: 'TRZ-GIC-00103',
+          fecha: '2024-06-25',
+          paciente: 'V.D.A. (Doc: 1829401)',
+          servicio: 'Consulta Externa',
+          descripcion: 'Mareo inespecífico referido 5 días después de suspender esquema de enalapril.',
+          tipo: 'INDICIO DE ATENCIÓN INSEGURA',
+          prevenible: 'No',
+          tipoClase: 'bg-surface-variant text-outline font-bold'
+        }
+      ],
+      'Condicional': [
+        {
+          id: 'TRZ-2026-00091',
+          fecha: '2026-11-13',
+          paciente: 'M.A.G. (Doc: 24296492)',
+          servicio: 'Urgencias Trauma',
+          descripcion: 'Demora en respuesta de Código Azul (> 7 min); evaluación de posible interacción con sedoanalgesia previa en espera de informe de toxicología.',
+          tipo: 'INDICIO DE ATENCIÓN INSEGURA',
+          prevenible: 'Pendiente Análisis',
+          tipoClase: 'bg-warning-container text-warning font-bold'
+        }
+      ],
+      'No Evaluable': [
+        {
+          id: 'TRZ-GIC-00120',
+          fecha: '2024-07-02',
+          paciente: 'F.R.P. (Doc: 3201948)',
+          servicio: 'Urgencias',
+          descripcion: 'Reporte de molestia general tras ingesta de medicamento oral sin datos de historia clínica, lote ni registro de enfermería.',
+          tipo: 'NO EVALUABLE / INCOMPLETO',
+          prevenible: 'Información no disponible',
+          tipoClase: 'bg-surface-variant text-outline font-bold'
+        }
+      ]
+    };
+
+    /**
+     * Muestra el modal con el detalle específico de eventos adversos
+     */
+    function verDetalleCausalidad(categoria, tituloCompleto) {
+      const modal = document.getElementById('modalCausalidadDetalle');
+      const tituloEl = document.getElementById('modalCausalidadTitulo');
+      const badgeEl = document.getElementById('modalCausalidadBadge');
+      const subEl = document.getElementById('modalCausalidadSubtitulo');
+      const countEl = document.getElementById('modalCausalidadCount');
+      const tbody = document.getElementById('modalCausalidadTablaBody');
+
+      let casos = CASOS_CAUSALIDAD_FARM[categoria] || [];
+
+      // Si el usuario tiene eventos institucionales cargados en localStorage, complementamos
+      const storedEvents = typeof getSystemEvents === 'function' ? getSystemEvents() : [];
+      if (storedEvents.length > 0 && categoria === 'Definitiva') {
+        // Asegurar que el centinela transfusional y los graves de farmacovigilancia estén en lista
+        const centinela = storedEvents.find(e => e.type && e.type.toUpperCase().includes('CENTINELA'));
+        if (centinela && !casos.some(c => c.id === centinela.id)) {
+          casos.unshift({
+            id: centinela.id,
+            fecha: centinela.date || '2026-11-12',
+            paciente: `${centinela.patient} (${centinela.documento})`,
+            servicio: centinela.service,
+            descripcion: centinela.fullDescription || centinela.title,
+            tipo: centinela.type,
+            prevenible: centinela.prevenible,
+            tipoClase: 'bg-critical-container text-critical font-bold'
+          });
+        }
+      }
+
+      tituloEl.innerText = `Causalidad: ${categoria}`;
+      badgeEl.innerText = `${casos.length} Casos`;
+      subEl.innerText = tituloCompleto;
+      countEl.innerText = `${casos.length} eventos registrados`;
+
+      tbody.innerHTML = casos.map(c => `
+        <tr class="hover:bg-surface-variant/40 transition-colors">
+          <td class="p-3 font-mono font-bold text-primary whitespace-nowrap">${c.id}</td>
+          <td class="p-3 whitespace-nowrap text-on-surface-variant">${c.fecha}</td>
+          <td class="p-3 font-bold text-on-surface whitespace-nowrap">${c.paciente}</td>
+          <td class="p-3 text-on-surface whitespace-nowrap">${c.servicio}</td>
+          <td class="p-3 text-on-surface-variant max-w-xs line-clamp-2" title="${c.descripcion}">${c.descripcion}</td>
+          <td class="p-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[10px] ${c.tipoClase}">${c.tipo}</span></td>
+          <td class="p-3 whitespace-nowrap font-semibold ${c.prevenible.includes('Sí') ? 'text-critical' : 'text-on-surface-variant'}">${c.prevenible}</td>
+          <td class="p-3 text-center whitespace-nowrap">
+            <a href="../analisis-causal/AnalisisCausal.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-primary text-on-primary font-bold text-[11px] hover:bg-primary/90 transition-colors">
+              <span class="material-symbols-outlined text-[13px]">account_tree</span>
+              <span>Londres</span>
+            </a>
+          </td>
+        </tr>
+      `).join('');
+
+      modal.classList.remove('hidden');
+    }
+
+    function cerrarModalCausalidad() {
+      const modal = document.getElementById('modalCausalidadDetalle');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    /**
+     * Aplica los filtros dinámicos de sala reactivamente sobre los KPIs y gráficos
+     */
+    function aplicarFiltrosComite() {
+      const serv = document.getElementById('filtro-servicio')?.value || 'ALL';
+      const periodo = document.getElementById('filtro-periodo')?.value || 'ALL';
+      const tipologia = document.getElementById('filtro-tipologia')?.value || 'ALL';
+      const soloPrev = document.getElementById('filtro_prev')?.checked;
+
+      // Calcular reactividad en los 4 KPIs superiores
+      let baseTEA = 1.82;
+      let basePEP = 64.2;
+      let baseEPM = 88.5;
+      let totalEgresos = 2304;
+      let totalEA = 42;
+      let prevCount = 27;
+
+      if (serv === 'UCI') {
+        baseTEA = 2.15;
+        basePEP = 70.0;
+        totalEgresos = 640;
+        totalEA = 14;
+        prevCount = 10;
+      } else if (serv === 'URGENCIAS') {
+        baseTEA = 1.95;
+        basePEP = 58.3;
+        totalEgresos = 820;
+        totalEA = 16;
+        prevCount = 9;
+      } else if (serv === 'FARMACIA') {
+        baseTEA = 0.85;
+        basePEP = 83.3;
+        totalEgresos = 450;
+        totalEA = 6;
+        prevCount = 5;
+      }
+
+      if (soloPrev) {
+        basePEP = 100.0;
+      }
+
+      // Actualizar DOM reactivo
+      const teaVal = document.getElementById('kpi-tea-val');
+      const teaSub = document.getElementById('kpi-tea-sub');
+      const teaBar = document.getElementById('kpi-tea-bar');
+      const pepVal = document.getElementById('kpi-pep-val');
+      const pepSub = document.getElementById('kpi-pep-sub');
+      const pepBar = document.getElementById('kpi-pep-bar');
+
+      if (teaVal) teaVal.innerText = `${baseTEA.toFixed(2)}%`;
+      if (teaSub) teaSub.innerHTML = `Total egresos: <strong>${totalEgresos.toLocaleString()}</strong> • EA: <strong>${totalEA}</strong>`;
+      if (teaBar) teaBar.style.width = `${Math.min(baseTEA * 40, 100)}%`;
+
+      if (pepVal) pepVal.innerText = `${basePEP.toFixed(1)}%`;
+      if (pepSub) pepSub.innerHTML = `${prevCount} de ${totalEA} eventos eran evitables`;
+      if (pepBar) pepBar.style.width = `${basePEP}%`;
+
+      showToast(`Filtros de Sala aplicados: ${serv} | ${tipologia}`, 'info');
+    }
+
     function refreshCommitteeData() {
       showToast('Calculando métricas en tiempo real con datos de Triaje y PHVA...', 'info');
       setTimeout(() => {
+        aplicarFiltrosComite();
         showToast('Indicadores de Resolución 256/2016 actualizados al 100%', 'success');
-      }, 700);
+      }, 500);
     }
 
     function exportCommitteeReport() {
@@ -609,11 +1022,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('select, input[type="checkbox"]').forEach(ctrl => {
-        ctrl.addEventListener('change', () => {
-          showToast('Filtro dinámico aplicado a los gráficos ejecutivos', 'info');
-        });
+      // Cerrar modal con tecla Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') cerrarModalCausalidad();
       });
+
+      // Inicializar filtros reactivos
+      aplicarFiltrosComite();
     });
   </script>
 
