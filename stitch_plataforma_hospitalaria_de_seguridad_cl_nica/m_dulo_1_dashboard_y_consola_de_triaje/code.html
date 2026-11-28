@@ -355,6 +355,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <button type="button" onclick="resetFilters()" title="Restablecer Filtros" class="p-1.5 rounded border border-outline-variant hover:bg-surface-variant text-on-surface-variant">
             <span class="material-symbols-outlined text-[18px]">filter_list_off</span>
           </button>
+
+          <!-- BOTÓN IMPORTAR CASOS GIC-SGP-FR-050 -->
+          <button type="button" onclick="importarCasosInstitucionales('auto')" title="Importar los 802 casos clínicos institucionales (GIC-SGP-FR-050)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-colors">
+            <span class="material-symbols-outlined text-[16px]">file_upload</span>
+            <span>Importar Casos</span>
+          </button>
         </div>
       </div>
 

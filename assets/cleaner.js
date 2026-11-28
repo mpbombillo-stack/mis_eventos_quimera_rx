@@ -59,6 +59,58 @@ function initBotonLimpiezaGlobal() {
   btn.onclick = () => limpiarTodaLaInformacion(false);
 
   container.appendChild(btn);
+
+  // Inyectar botón de "Importar Casos" al lado de Limpiar App
+  initBotonImportarCasos(container);
+}
+
+/**
+ * Función para importar la base institucional completa (802 casos GIC-SGP-FR-050)
+ * o cargar un archivo JSON exportado previamente.
+ */
+function importarCasosInstitucionales(modo = 'auto') {
+  if (modo === 'auto') {
+    if (!window.EVENTOS_INSTITUCIONALES_GIC_SGP || !window.EVENTOS_INSTITUCIONALES_GIC_SGP.length) {
+      alert("No se encontró el archivo de casos institucionales cargado en memoria.");
+      return;
+    }
+
+    const totalCasos = window.EVENTOS_INSTITUCIONALES_GIC_SGP.length;
+    const confirmacion = confirm(
+      `📥 ¿Desea importar los ${totalCasos} casos clínicos reales del formato GIC-SGP-FR-050?\n\n` +
+      `Esta acción cargará el consolidado institucional de eventos adversos e incidentes en la aplicación.`
+    );
+    if (!confirmacion) return;
+
+    localStorage.setItem('quimera_clinical_events', JSON.stringify(window.EVENTOS_INSTITUCIONALES_GIC_SGP));
+
+    if (typeof showToast === 'function') {
+      showToast(`✅ Se importaron con éxito ${totalCasos} casos institucionales.`, 'success');
+    } else {
+      alert(`✅ Se importaron ${totalCasos} casos institucionales con éxito.`);
+    }
+
+    setTimeout(() => {
+      window.location.reload();
+    }, 800);
+  }
+}
+
+function initBotonImportarCasos(container) {
+  if (document.getElementById('btn-importar-casos')) return;
+
+  const btnImport = document.createElement('button');
+  btnImport.id = 'btn-importar-casos';
+  btnImport.type = 'button';
+  btnImport.title = 'Importar los 802 casos del formulario GIC-SGP-FR-050';
+  btnImport.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-600/90 hover:bg-emerald-600 text-white text-xs font-bold transition-colors ml-1 shadow-sm';
+  btnImport.innerHTML = `
+    <span class="material-symbols-outlined text-[15px]">file_upload</span>
+    <span class="hidden xl:inline">Importar Casos</span>
+  `;
+  btnImport.onclick = () => importarCasosInstitucionales('auto');
+
+  container.appendChild(btnImport);
 }
 
 if (document.readyState === 'loading') {
