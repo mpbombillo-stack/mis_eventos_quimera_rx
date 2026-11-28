@@ -12,12 +12,17 @@ function getActiveEvents() {
   const local = localStorage.getItem('quimera_clinical_events');
   if (local !== null) {
     try {
-      return JSON.parse(local);
+      const parsed = JSON.parse(local);
+      return Array.isArray(parsed) ? parsed : [];
     } catch(e) {
       return [];
     }
   }
-  // Si no hay clave definida, inicializar en vacío (limpio)
+  // Si es la primera carga y existe el listado institucional, cargarlo por defecto
+  if (window.EVENTOS_INSTITUCIONALES_GIC_SGP && window.EVENTOS_INSTITUCIONALES_GIC_SGP.length) {
+    localStorage.setItem('quimera_clinical_events', JSON.stringify(window.EVENTOS_INSTITUCIONALES_GIC_SGP));
+    return window.EVENTOS_INSTITUCIONALES_GIC_SGP;
+  }
   return [];
 }
 

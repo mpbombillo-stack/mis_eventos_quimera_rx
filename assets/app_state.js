@@ -7,10 +7,15 @@ const QUIMERA_DEFAULT_EVENTS = [];
 function getStoredEvents() {
   const data = localStorage.getItem('quimera_clinical_events');
   if (!data) {
-    localStorage.setItem('quimera_clinical_events', JSON.stringify(QUIMERA_DEFAULT_EVENTS));
-    return QUIMERA_DEFAULT_EVENTS;
+    const initial = (window.EVENTOS_INSTITUCIONALES_GIC_SGP && window.EVENTOS_INSTITUCIONALES_GIC_SGP.length) ? window.EVENTOS_INSTITUCIONALES_GIC_SGP : QUIMERA_DEFAULT_EVENTS;
+    localStorage.setItem('quimera_clinical_events', JSON.stringify(initial));
+    return initial;
   }
-  return JSON.parse(data);
+  try {
+    return JSON.parse(data);
+  } catch(e) {
+    return [];
+  }
 }
 
 function saveStoredEvents(events) {
