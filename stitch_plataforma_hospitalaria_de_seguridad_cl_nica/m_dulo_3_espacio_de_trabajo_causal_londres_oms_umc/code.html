@@ -618,22 +618,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function initNaranjo() {
       if (!window.DICCIONARIO_CLINICO || !window.DICCIONARIO_CLINICO.algoritmo_naranjo) return;
       const tbody = document.getElementById('naranjo-table-body');
-      tbody.innerHTML = window.DICCIONARIO_CLINICO.algoritmo_naranjo.map(item => {
-        currentNaranjoAnswers[item.id] = 0;
+      
+      // Filtrar solo las 10 preguntas evaluativas (excluyendo filas de escala diagnóstica)
+      const preguntas = window.DICCIONARIO_CLINICO.algoritmo_naranjo.filter(item => {
+        const id = item.num !== undefined ? item.num : item.id;
+        return id <= 10 && !item.pregunta.startsWith('RAM');
+      });
+
+      tbody.innerHTML = preguntas.map((item, idx) => {
+        const qId = item.num !== undefined ? item.num : (item.id !== undefined ? item.id : (idx + 1));
+        const ptsSi = item.si !== undefined ? item.si : 0;
+        const ptsNo = item.no !== undefined ? item.no : 0;
+        const ptsNs = (item.na !== undefined) ? item.na : ((item.no_sabe !== undefined) ? item.no_sabe : 0);
+
+        currentNaranjoAnswers[qId] = 0;
         return `
           <tr class="hover:bg-surface-variant/40 transition-colors">
-            <td class="p-3 text-center font-mono font-bold text-on-surface-variant">${item.id}</td>
+            <td class="p-3 text-center font-mono font-bold text-on-surface-variant">${qId}</td>
             <td class="p-3 font-medium text-on-surface">${item.pregunta}</td>
             <td class="p-3 text-center">
               <div class="inline-flex rounded-md shadow-xs" role="group">
-                <button type="button" onclick="setNaranjoAnswer(${item.id}, 'si', ${item.si})" id="btn-naranjo-${item.id}-si" class="px-2.5 py-1 text-xs font-semibold rounded-l-md border border-outline-variant hover:bg-surface-variant text-on-surface">
-                  Sí (${item.si > 0 ? '+' : ''}${item.si})
+                <button type="button" onclick="setNaranjoAnswer(${qId}, 'si', ${ptsSi})" id="btn-naranjo-${qId}-si" class="px-2.5 py-1 text-xs font-semibold rounded-l-md border border-outline-variant hover:bg-surface-variant text-on-surface">
+                  Sí (${ptsSi > 0 ? '+' : ''}${ptsSi})
                 </button>
-                <button type="button" onclick="setNaranjoAnswer(${item.id}, 'no', ${item.no})" id="btn-naranjo-${item.id}-no" class="px-2.5 py-1 text-xs font-semibold border-t border-b border-outline-variant hover:bg-surface-variant text-on-surface">
-                  No (${item.no > 0 ? '+' : ''}${item.no})
+                <button type="button" onclick="setNaranjoAnswer(${qId}, 'no', ${ptsNo})" id="btn-naranjo-${qId}-no" class="px-2.5 py-1 text-xs font-semibold border-t border-b border-outline-variant hover:bg-surface-variant text-on-surface">
+                  No (${ptsNo > 0 ? '+' : ''}${ptsNo})
                 </button>
-                <button type="button" onclick="setNaranjoAnswer(${item.id}, 'ns', ${item.no_sabe})" id="btn-naranjo-${item.id}-ns" class="px-2.5 py-1 text-xs font-semibold rounded-r-md border border-outline-variant bg-surface-variant text-primary font-bold">
-                  N/S (${item.no_sabe})
+                <button type="button" onclick="setNaranjoAnswer(${qId}, 'ns', ${ptsNs})" id="btn-naranjo-${qId}-ns" class="px-2.5 py-1 text-xs font-semibold rounded-r-md border border-outline-variant bg-surface-variant text-primary font-bold">
+                  N/S (${ptsNs})
                 </button>
               </div>
             </td>
