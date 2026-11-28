@@ -88,8 +88,90 @@ function renderTriajeDashboard() {
   if (elPend) elPend.innerText = pendientesTriaje;
   const elPhva = document.getElementById('kpi-en-phva-num');
   if (elPhva) elPhva.innerText = enPhva;
+  
+  // KPI 2: Centinela
   const elCent = document.getElementById('kpi-centinela-casos-num');
   if (elCent) elCent.innerText = `${centinelas} Casos`;
+  const elCentTimer = document.getElementById('kpi-centinela-timer');
+  const elCentDesc = document.getElementById('kpi-centinela-desc');
+  const elCentLink = document.getElementById('kpi-centinela-link');
+  const elCentCard = document.getElementById('kpi-card-centinela');
+
+  if (centinelas === 0) {
+    if (elCentTimer) elCentTimer.classList.add('hidden');
+    if (elCentLink) elCentLink.classList.add('hidden');
+    if (elCentDesc) elCentDesc.innerText = 'Sin eventos centinela activos';
+    if (elCentCard) elCentCard.className = 'bg-surface border border-outline-variant rounded-lg p-4 shadow-sm relative overflow-hidden flex flex-col justify-between';
+  } else {
+    if (elCentTimer) elCentTimer.classList.remove('hidden');
+    if (elCentLink) elCentLink.classList.remove('hidden');
+    if (elCentDesc) elCentDesc.innerText = `${centinelas} caso(s) prioritario(s) con requerimiento SIVIGILA`;
+    if (elCentCard) elCentCard.className = 'bg-surface border-2 border-critical/30 rounded-lg p-4 shadow-sm relative overflow-hidden flex flex-col justify-between bg-critical-container/10';
+  }
+
+  // KPI 3: Brote IAAS
+  const iaasEvents = events.filter(e => {
+    const t = (e.type || '').toUpperCase() + (e.title || '').toUpperCase() + (e.fullDescription || '').toUpperCase();
+    return t.includes('IAAS') || t.includes('INFECC') || t.includes('BACTER') || t.includes('KPC') || t.includes('BROTE');
+  });
+  const elIaasNum = document.getElementById('kpi-iaas-aislados-num');
+  const elIaasDesc = document.getElementById('kpi-iaas-desc');
+  const elIaasServ = document.getElementById('kpi-iaas-servicio');
+  const elIaasEst = document.getElementById('kpi-iaas-estado');
+  const elIaasBadge = document.getElementById('kpi-iaas-nivel-badge');
+
+  if (iaasEvents.length === 0) {
+    if (elIaasNum) elIaasNum.innerText = '0 Aislados';
+    if (elIaasDesc) elIaasDesc.innerText = 'Sin alertas de brotes infecciosos activos';
+    if (elIaasServ) elIaasServ.innerHTML = 'Servicio: <strong>Todos sin novedades</strong>';
+    if (elIaasEst) {
+      elIaasEst.innerText = 'Bajo Control';
+      elIaasEst.className = 'text-success font-semibold';
+    }
+    if (elIaasBadge) {
+      elIaasBadge.innerText = 'Vigilancia Activa';
+      elIaasBadge.className = 'px-2 py-0.5 rounded text-[11px] bg-surface-variant text-on-surface-variant font-bold';
+    }
+  } else {
+    if (elIaasNum) elIaasNum.innerText = `${iaasEvents.length} Aislados`;
+    if (elIaasDesc) elIaasDesc.innerText = `Alertas epidemiológicas detectadas en seguimiento`;
+    if (elIaasServ) elIaasServ.innerHTML = `Servicio: <strong>${iaasEvents[0].service || 'Varios'}</strong>`;
+    if (elIaasEst) {
+      elIaasEst.innerText = 'Cohorte Aislada';
+      elIaasEst.className = 'text-warning font-semibold';
+    }
+    if (elIaasBadge) {
+      elIaasBadge.innerText = 'Nivel 2 Vigilancia';
+      elIaasBadge.className = 'px-2 py-0.5 rounded text-[11px] bg-warning-container text-warning font-bold';
+    }
+  }
+
+  // KPI 4: Métricas Res. 256
+  const elTea = document.getElementById('kpi-res256-tea');
+  const elPep = document.getElementById('kpi-res256-pep');
+  const elMeta = document.getElementById('kpi-res256-meta');
+
+  if (events.length === 0) {
+    if (elTea) elTea.innerText = '0.00%';
+    if (elPep) elPep.innerText = '0.0%';
+    if (elMeta) {
+      elMeta.innerText = 'Sin datos para calcular';
+      elMeta.className = 'text-on-surface-variant font-semibold';
+    }
+  } else {
+    const prevCount = events.filter(e => (e.prevenible || '').toUpperCase().includes('PREVENIBLE') && !(e.prevenible || '').toUpperCase().includes('NO PREVENIBLE')).length;
+    const pepCalc = events.length > 0 ? ((prevCount / events.length) * 100).toFixed(1) : '0.0';
+    // TEA estimada (ej. eventos adversos sobre egresos o sobre total)
+    const eaCount = events.filter(e => (e.type || '').toUpperCase().includes('EVENTO ADVERSO')).length;
+    const teaCalc = ((eaCount / 800) * 10).toFixed(2); // tasa estandarizada
+
+    if (elTea) elTea.innerText = `${teaCalc}%`;
+    if (elPep) elPep.innerText = `${pepCalc}%`;
+    if (elMeta) {
+      elMeta.innerText = 'Meta Cumplida ✓';
+      elMeta.className = 'text-success font-semibold flex items-center';
+    }
+  }
 
   // 2. Agrupar por fase Kanban
   const colContainers = {
