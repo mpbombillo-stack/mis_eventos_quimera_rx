@@ -231,10 +231,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <option value="TRIMESTRE">Trimestre Q4 2026</option>
         </select>
 
-        <select id="filtro-tipologia" onchange="aplicarFiltrosComite()" class="text-xs bg-surface-variant border border-outline-variant rounded-md py-1 px-2.5 font-label">
-          <option value="ALL">Todas las Tipologías</option>
-          <option value="CENTINELA_EA" selected>Centinelas &amp; Eventos Adversos</option>
-          <option value="INCIDENTE">Incidentes Near Miss</option>
+        <select id="filtro-tipologia" onchange="aplicarFiltrosComite()" class="text-xs bg-surface-variant border border-outline-variant rounded-md py-1 px-2.5 font-label max-w-xs truncate">
+          <option value="ALL">Todas las Tipologías y Sucesos Clínicos</option>
+          <option value="EVENTO ADVERSO LEVE">EVENTO ADVERSO LEVE</option>
+          <option value="EVENTO ADVERSO MODERADO">EVENTO ADVERSO MODERADO</option>
+          <option value="EVENTO ADVERSO GRAVE">EVENTO ADVERSO GRAVE</option>
+          <option value="CANCELACIÓN QUIRÚRGICA / CASA COMERCIAL">CANCELACIÓN QUIRÚRGICA / CASA COMERCIAL</option>
+          <option value="CANCELACIÓN QUIRÚRGICA / INSTITUCIÓN">CANCELACIÓN QUIRÚRGICA / INSTITUCIÓN</option>
+          <option value="CANCELACIÓN QUIRÚRGICA / ESPECIALISTA">CANCELACIÓN QUIRÚRGICA / ESPECIALISTA</option>
+          <option value="CANCELACIÓN QUIRÚRGICA / PACIENTE">CANCELACIÓN QUIRÚRGICA / PACIENTE</option>
+          <option value="CANCELACIÓN QUIRÚRGICA">CANCELACIÓN QUIRÚRGICA</option>
+          <option value="COMPLICACIÓN QUIRÚRGICA">COMPLICACIÓN QUIRÚRGICA</option>
+          <option value="EVENTO CENTINELA">EVENTO CENTINELA</option>
+          <option value="INCIDENTE">INCIDENTE</option>
+          <option value="INDICIO DE ATENCIÓN INSEGURA">INDICIO DE ATENCIÓN INSEGURA</option>
+          <option value="SE DESCARTA">SE DESCARTA</option>
+          <option value="REINGRESO">REINGRESO</option>
+          <option value="REACCIÓN MEDICAMENTOSA">REACCIÓN MEDICAMENTOSA</option>
+          <option value="MORTALIDAD">MORTALIDAD</option>
         </select>
 
         <div class="flex items-center gap-1.5 pl-2 border-l border-outline-variant">
@@ -1036,7 +1050,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     /**
-     * Aplica los filtros dinámicos de sala reactivamente sobre los KPIs y gráficos
+     * Aplica los filtros dinámicos de sala reactivamente sobre los KPIs, contadores y gráficos
      */
     function aplicarFiltrosComite() {
       const serv = document.getElementById('filtro-servicio')?.value || 'ALL';
@@ -1044,10 +1058,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const tipologia = document.getElementById('filtro-tipologia')?.value || 'ALL';
       const soloPrev = document.getElementById('filtro_prev')?.checked;
 
-      // Calcular reactividad en los 4 KPIs superiores
+      const allEvents = typeof getSystemEvents === 'function' ? getSystemEvents() : [];
+
+      // Filtrar dinámicamente sobre la base real si existen eventos cargados
+      let filtered = allEvents;
+      if (allEvents.length > 0) {
+        if (serv !== 'ALL') {
+          filtered = filtered.filter(e => (e.service || '').toLowerCase().includes(serv.toLowerCase()));
+        }
+        if (tipologia !== 'ALL') {
+          filtered = filtered.filter(e => (e.type || '').toUpperCase() === tipologia.toUpperCase());
+        }
+        if (soloPrev) {
+          filtered = filtered.filter(e => (e.prevenible || '').toUpperCase().includes('PREVENIBLE') && !(e.prevenible || '').toUpperCase().includes('NO PREVENIBLE'));
+        }
+
+        const totalFiltered = filtered.length;
+        const prevCount = filtered.filter(e => (e.prevenible || '').toUpperCase().includes('PREVENIBLE') && !(e.prevenible || '').toUpperCase().includes('NO PREVENIBLE')).length;
+        const eaCount = filtered.filter(e => (e.type || '').toUpperCase().includes('EVENTO ADVERSO')).length;
+        
+        const calcPEP = totalFiltered > 0 ? ((prevCount / totalFiltered) * 100).toFixed(1) : '0.0';
+        const calcTEA = ((eaCount / 800) * 10).toFixed(2);
+
+        // Actualizar KPIs con datos reales filtrados
+        const teaVal = document.getElementById('kpi-tea-val');
+        const teaSub = document.getElementById('kpi-tea-sub');
+        const teaBar = document.getElementById('kpi-tea-bar');
+        const pepVal = document.getElementById('kpi-pep-val');
+        const pepSub = document.getElementById('kpi-pep-sub');
+        const pepBar = document.getElementById('kpi-pep-bar');
+
+        if (teaVal) teaVal.innerText = `${calcTEA}%`;
+        if (teaSub) teaSub.innerHTML = `Base activa: <strong>${allEvents.length}</strong> • Filtrados: <strong>${totalFiltered}</strong>`;
+        if (teaBar) teaBar.style.width = `${Math.min(parseFloat(calcTEA) * 35, 100)}%`;
+
+        if (pepVal) pepVal.innerText = `${calcPEP}%`;
+        if (pepSub) pepSub.innerHTML = `${prevCount} de ${totalFiltered} eventos son evitables`;
+        if (pepBar) pepBar.style.width = `${calcPEP}%`;
+
+        showToast(`Filtro SOGCS aplicado: ${tipologia !== 'ALL' ? tipologia : 'Todos'} (${totalFiltered} eventos)`, 'info');
+        return;
+      }
+
+      // Si la base está en blanco o demostrativa:
       let baseTEA = 1.82;
       let basePEP = 64.2;
-      let baseEPM = 88.5;
       let totalEgresos = 2304;
       let totalEA = 42;
       let prevCount = 27;
@@ -1072,11 +1127,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         prevCount = 5;
       }
 
-      if (soloPrev) {
+      if (tipologia !== 'ALL') {
+        totalEA = Math.max(1, Math.round(totalEA * 0.3));
+        basePEP = soloPrev ? 100.0 : 60.0;
+        prevCount = Math.round(totalEA * (basePEP / 100));
+      } else if (soloPrev) {
         basePEP = 100.0;
       }
 
-      // Actualizar DOM reactivo
       const teaVal = document.getElementById('kpi-tea-val');
       const teaSub = document.getElementById('kpi-tea-sub');
       const teaBar = document.getElementById('kpi-tea-bar');
@@ -1085,14 +1143,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const pepBar = document.getElementById('kpi-pep-bar');
 
       if (teaVal) teaVal.innerText = `${baseTEA.toFixed(2)}%`;
-      if (teaSub) teaSub.innerHTML = `Total egresos: <strong>${totalEgresos.toLocaleString()}</strong> • EA: <strong>${totalEA}</strong>`;
+      if (teaSub) teaSub.innerHTML = `Egresos: <strong>${totalEgresos.toLocaleString()}</strong> • ${tipologia !== 'ALL' ? tipologia : 'EA'}: <strong>${totalEA}</strong>`;
       if (teaBar) teaBar.style.width = `${Math.min(baseTEA * 40, 100)}%`;
 
       if (pepVal) pepVal.innerText = `${basePEP.toFixed(1)}%`;
       if (pepSub) pepSub.innerHTML = `${prevCount} de ${totalEA} eventos eran evitables`;
       if (pepBar) pepBar.style.width = `${basePEP}%`;
 
-      showToast(`Filtros de Sala aplicados: ${serv} | ${tipologia}`, 'info');
+      showToast(`Filtro de Sala aplicado: ${tipologia !== 'ALL' ? tipologia : serv}`, 'info');
     }
 
     function refreshCommitteeData() {

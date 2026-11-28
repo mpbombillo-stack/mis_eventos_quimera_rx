@@ -66,13 +66,15 @@ function renderTriajeDashboard() {
   const events = getActiveEvents();
   const q = (document.getElementById('quimera-search-input')?.value || '').toLowerCase();
   const s = document.getElementById('quimera-service-select')?.value || 'ALL';
+  const tSel = document.getElementById('quimera-type-select')?.value || 'ALL';
 
-  // Filtrar eventos
+  // Filtrar eventos por búsqueda, servicio y tipología
   const filtered = events.filter(ev => {
     const text = `${ev.id} ${ev.title} ${ev.patient} ${ev.service} ${ev.type} ${ev.reporter || ''}`.toLowerCase();
     const matchQ = !q || text.includes(q);
     const matchS = (s === 'ALL') || (ev.service && ev.service.toLowerCase().includes(s.toLowerCase()));
-    return matchQ && matchS;
+    const matchT = (tSel === 'ALL') || ((ev.type || '').toUpperCase() === tSel.toUpperCase());
+    return matchQ && matchS && matchT;
   });
 
   // 1. Recalcular KPIs superiores

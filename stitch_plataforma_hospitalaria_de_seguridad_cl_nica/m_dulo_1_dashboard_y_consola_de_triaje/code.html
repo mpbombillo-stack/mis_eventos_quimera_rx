@@ -360,6 +360,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <select id="quimera-service-select" onchange="filterDashboardCards()" class="text-xs bg-surface-variant border border-outline-variant rounded-md py-1.5 px-2.5 text-on-surface font-label">
             <option value="ALL">Todos los Servicios</option>
           </select>
+          <select id="quimera-type-select" onchange="filterDashboardCards()" class="text-xs bg-surface-variant border border-outline-variant rounded-md py-1.5 px-2.5 text-on-surface font-label max-w-[200px] truncate" title="Filtrar por tipología del evento">
+            <option value="ALL">Todos los Tipos de Eventos</option>
+            <option value="EVENTO ADVERSO LEVE">EVENTO ADVERSO LEVE</option>
+            <option value="EVENTO ADVERSO MODERADO">EVENTO ADVERSO MODERADO</option>
+            <option value="EVENTO ADVERSO GRAVE">EVENTO ADVERSO GRAVE</option>
+            <option value="CANCELACIÓN QUIRÚRGICA / CASA COMERCIAL">CANCELACIÓN QUIRÚRGICA / CASA COMERCIAL</option>
+            <option value="CANCELACIÓN QUIRÚRGICA / INSTITUCIÓN">CANCELACIÓN QUIRÚRGICA / INSTITUCIÓN</option>
+            <option value="CANCELACIÓN QUIRÚRGICA / ESPECIALISTA">CANCELACIÓN QUIRÚRGICA / ESPECIALISTA</option>
+            <option value="CANCELACIÓN QUIRÚRGICA / PACIENTE">CANCELACIÓN QUIRÚRGICA / PACIENTE</option>
+            <option value="CANCELACIÓN QUIRÚRGICA">CANCELACIÓN QUIRÚRGICA</option>
+            <option value="COMPLICACIÓN QUIRÚRGICA">COMPLICACIÓN QUIRÚRGICA</option>
+            <option value="EVENTO CENTINELA">EVENTO CENTINELA</option>
+            <option value="INCIDENTE">INCIDENTE</option>
+            <option value="INDICIO DE ATENCIÓN INSEGURA">INDICIO DE ATENCIÓN INSEGURA</option>
+            <option value="SE DESCARTA">SE DESCARTA</option>
+            <option value="REINGRESO">REINGRESO</option>
+            <option value="REACCIÓN MEDICAMENTOSA">REACCIÓN MEDICAMENTOSA</option>
+            <option value="MORTALIDAD">MORTALIDAD</option>
+          </select>
           <button type="button" onclick="resetFilters()" title="Restablecer Filtros" class="p-1.5 rounded border border-outline-variant hover:bg-surface-variant text-on-surface-variant">
             <span class="material-symbols-outlined text-[18px]">filter_list_off</span>
           </button>
@@ -834,6 +853,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function resetFilters() {
       if (document.getElementById('quimera-search-input')) document.getElementById('quimera-search-input').value = '';
       if (document.getElementById('quimera-service-select')) document.getElementById('quimera-service-select').value = 'ALL';
+      if (document.getElementById('quimera-type-select')) document.getElementById('quimera-type-select').value = 'ALL';
       filterDashboardCards();
       showToast('Filtros restablecidos', 'info');
     }
