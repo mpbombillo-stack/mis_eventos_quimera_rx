@@ -233,6 +233,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- CONTENEDOR PRINCIPAL: PROTOCOLO DE LONDRES (MATRIZ INTERACTIVA) -->
     <div id="view-londres" class="grid grid-cols-1 xl:grid-cols-4 gap-6">
+      <!-- ESTADO LIMPIO (CUANDO NO HAY CASO SELECCIONADO) -->
+      <div id="londres-empty-state" class="hidden xl:col-span-4 bg-surface border border-outline-variant rounded-xl p-12 text-center space-y-4 shadow-sm">
+        <div class="inline-flex p-4 rounded-full bg-surface-variant text-on-surface-variant mb-2">
+          <span class="material-symbols-outlined text-4xl">folder_off</span>
+        </div>
+        <h2 class="font-headline text-xl font-bold text-on-surface">No hay ningún caso seleccionado para investigación causal</h2>
+        <p class="text-xs text-on-surface-variant max-w-lg mx-auto leading-relaxed">
+          La aplicación se encuentra en estado limpio sin sucesos activos. Para investigar un evento, seleccione uno desde la <strong>Consola de Triaje</strong> o cree un <strong>Nuevo Reporte</strong>.
+        </p>
+        <div class="flex items-center justify-center gap-3 pt-3">
+          <a href="../wizard-reporte/WizardReporte.html" class="px-4 py-2 bg-primary hover:bg-primary/90 text-on-primary rounded text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors">
+            <span class="material-symbols-outlined text-[16px]">add_circle</span>
+            <span>Crear Nuevo Reporte</span>
+          </a>
+          <a href="../dashboard-triaje/DashboardTriaje.html" class="px-4 py-2 bg-surface-variant hover:bg-surface text-on-surface border border-outline-variant rounded text-xs font-bold flex items-center gap-1.5 transition-colors">
+            <span class="material-symbols-outlined text-[16px]">dashboard</span>
+            <span>Ir a Consola de Triaje</span>
+          </a>
+        </div>
+      </div>
 
       <!-- COLUMNA LATERAL: METADATOS DEL CASO & ACCIONES DE TRANSPARENCIA -->
       <div class="space-y-4">
@@ -744,6 +764,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     document.addEventListener('DOMContentLoaded', () => {
       initNaranjo();
       initClavien();
+      if (typeof checkAndSyncEmptyState === "function") checkAndSyncEmptyState();
 
       // Hacer clickeables los items del árbol causal
       document.querySelectorAll('.divide-y.divide-outline-variant\\/50 > div').forEach(item => {
