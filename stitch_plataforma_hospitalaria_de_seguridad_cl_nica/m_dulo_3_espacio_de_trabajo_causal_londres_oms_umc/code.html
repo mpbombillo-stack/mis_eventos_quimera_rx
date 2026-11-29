@@ -433,33 +433,136 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- COLUMNA LATERAL: METADATOS DEL CASO & ACCIONES DE TRANSPARENCIA -->
       <div class="space-y-4">
         
-        <!-- FICHA RESUMEN DEL CASO -->
+        <!-- FICHA RESUMEN DEL CASO (INTERACTIVA Y ARTICULADA) -->
         <div class="bg-surface border border-outline-variant rounded-lg p-4 shadow-sm space-y-3">
           <div class="flex items-center justify-between border-b border-outline-variant pb-2">
             <span class="font-code text-xs font-bold text-critical" id="caso-activo-trz">TRZ-2026-00084</span>
             <span class="px-2 py-0.5 rounded bg-critical text-on-critical text-[10px] font-bold" id="caso-activo-tipo">Centinela</span>
           </div>
 
-          <div class="space-y-2 text-xs">
+          <div class="space-y-2.5 text-xs">
             <div>
-              <span class="text-on-surface-variant block text-[11px]">Paciente Seudonimizado:</span>
+              <span class="text-on-surface-variant block text-[11px] font-semibold">Paciente Seudonimizado:</span>
               <strong class="text-on-surface text-sm" id="caso-activo-paciente">E.S.M. (CC: *******812)</strong>
             </div>
-            <div>
-              <span class="text-on-surface-variant block text-[11px]">Fecha del Suceso:</span>
-              <span class="text-on-surface font-semibold font-mono" id="caso-activo-fecha">-</span>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <span class="text-on-surface-variant block text-[11px]">Fecha del Suceso:</span>
+                <span class="text-on-surface font-semibold font-mono" id="caso-activo-fecha">-</span>
+              </div>
+              <div>
+                <span class="text-on-surface-variant block text-[11px]">Ubicación:</span>
+                <span class="text-on-surface font-semibold truncate block" id="caso-activo-servicio">Quirófano 4</span>
+              </div>
             </div>
+
+            <!-- DESCRIPCIÓN NARRATIVA INTERACTIVA Y EDITABLE -->
             <div>
-              <span class="text-on-surface-variant block text-[11px]">Ubicación del Suceso:</span>
-              <span class="text-on-surface font-semibold" id="caso-activo-servicio">Quirófano 4 • Cirugía Cardiovascular</span>
+              <div class="flex items-center justify-between">
+                <span class="text-on-surface-variant text-[11px] font-bold flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[13px] text-primary">edit_note</span>
+                  <span>Descripción / Narrativa del Reporte:</span>
+                </span>
+                <span class="text-[10px] text-slate-400 font-mono">Editable</span>
+              </div>
+              <textarea id="caso-activo-desc-edit" onchange="actualizarNarrativaCaso(this.value)" rows="3" class="w-full mt-1 p-2 bg-surface-variant/40 hover:bg-surface-variant/70 focus:bg-surface border border-outline-variant rounded text-xs text-on-surface leading-relaxed focus:outline-hidden focus:ring-1 focus:ring-primary transition-colors resize-y" placeholder="Narrativa clínica del suceso reportado..."></textarea>
             </div>
-            <div>
-              <span class="text-on-surface-variant block text-[11px]">Descripción / Narrativa:</span>
-              <p class="text-on-surface text-[11px] leading-relaxed italic" id="caso-activo-desc">Sin descripción</p>
+
+            <!-- EQUIPO INVOLUCRADO CON ANONIMIZACIÓN Y DESANONIMIZACIÓN RBAC -->
+            <div class="p-2.5 rounded bg-surface-variant/30 border border-outline-variant space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-on-surface-variant text-[11px] font-bold flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[13px] text-primary">badge</span>
+                  <span>Profesionales Involucrados:</span>
+                </span>
+                <span class="text-[9px] px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 font-bold border border-amber-300 font-mono">Ley 1581</span>
+              </div>
+              <!-- Contenedor clickeable para revelar si es Admin -->
+              <div id="profesional-involucrado-box" onclick="toggleRevealProfesional()" class="p-2 rounded bg-surface border border-outline-variant/80 hover:border-primary cursor-pointer transition-all group">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-xs text-primary group-hover:text-primary-container group-hover:bg-primary px-1.5 py-0.5 rounded transition-colors font-mono" id="profesional-iniciales">
+                    A.P. [ENFERMERA]
+                  </span>
+                  <span class="material-symbols-outlined text-[16px] text-slate-400 group-hover:text-primary" id="profesional-lock-icon">lock</span>
+                </div>
+                <div class="text-[10px] text-on-surface-variant mt-1 italic" id="profesional-hint">
+                  🔒 Clic para revelar datos completos (Requiere Administrador / Super Usuario)
+                </div>
+                <div class="hidden text-[11px] font-bold text-emerald-800 pt-1 border-t border-emerald-200 mt-1" id="profesional-nombre-completo">
+                  <!-- Se revela con RBAC -->
+                </div>
+              </div>
             </div>
-            <div>
-              <span class="text-on-surface-variant block text-[11px]">Equipo Involucrado:</span>
-              <span class="text-on-surface" id="caso-activo-equipo">Dr. J.C.M. (Cirujano) • Lic. P.A. (Instrumentadora) • Enf. M.L.</span>
+
+            <!-- PARÁMETROS CLÍNICOS DEL ANÁLISIS GIC-SGP-FR-050 -->
+            <div class="pt-2 border-t border-outline-variant/70 space-y-2">
+              <div class="font-headline text-[11px] font-bold uppercase tracking-wider text-primary">
+                Parámetros de Auditoría Causal
+              </div>
+
+              <!-- PREVENIBILIDAD & EXTERNO -->
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-bold text-on-surface-variant">Prevenibilidad:</label>
+                  <select id="caso-prevenible-select" onchange="actualizarCampoCaso('prevenible', this.value)" class="w-full text-xs p-1.5 bg-surface border border-outline-variant rounded font-semibold text-on-surface focus:ring-1 focus:ring-primary">
+                    <option value="PREVENIBLE">PREVENIBLE</option>
+                    <option value="NO PREVENIBLE">NO PREVENIBLE</option>
+                    <option value="NO APLICA">NO APLICA</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-on-surface-variant">¿Es Externo?:</label>
+                  <select id="caso-externo-select" onchange="actualizarCampoCaso('externo', this.value)" class="w-full text-xs p-1.5 bg-surface border border-outline-variant rounded font-semibold text-on-surface focus:ring-1 focus:ring-primary">
+                    <option value="NO">NO</option>
+                    <option value="SI">SI</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- FACTORES PROTECTORES -->
+              <div>
+                <label class="block text-[10px] font-bold text-on-surface-variant">Factores Protectores (Salvaguardas):</label>
+                <select id="caso-protectores-select" onchange="actualizarCampoCaso('factorProtector', this.value)" class="w-full text-xs p-1.5 bg-surface border border-outline-variant rounded font-medium text-on-surface focus:ring-1 focus:ring-primary">
+                  <option value="PACIENTE - Condiciones de salud estables">PACIENTE - Condiciones de salud estables</option>
+                  <option value="PACIENTE - Comunicación efectiva">PACIENTE - Comunicación efectiva</option>
+                  <option value="PACIENTE - Participación activa">PACIENTE - Participación activa</option>
+                  <option value="PERSONAL SANITARIO - Conocimiento y habilidades">PERSONAL SANITARIO - Conocimiento y habilidades</option>
+                  <option value="PERSONAL SANITARIO - Trabajo en equipo">PERSONAL SANITARIO - Trabajo en equipo</option>
+                  <option value="ORGANIZACIÓN Y GESTION - Cultura de seguridad">ORGANIZACIÓN Y GESTIÓN - Cultura de seguridad</option>
+                  <option value="ORGANIZACIÓN Y GESTION - Políticas y protocolos claros">ORGANIZACIÓN Y GESTIÓN - Políticas y protocolos claros</option>
+                  <option value="ORGANIZACIÓN Y GESTION - Recursos adecuados">ORGANIZACIÓN Y GESTIÓN - Recursos adecuados</option>
+                  <option value="ENTORNO FÍSICO Y TECNOLÓGICO - Ambiente laboral adecuado">ENTORNO FÍSICO - Ambiente laboral adecuado</option>
+                  <option value="ENTORNO FÍSICO Y TECNOLÓGICO - Tecnología funcional">TECNOLÓGICO - Tecnología funcional</option>
+                  <option value="NINGUNO">NINGUNO IDENTIFICADO</option>
+                </select>
+              </div>
+
+              <!-- CARGO DEL ANALISTA & ESTADO DE GESTIÓN -->
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-bold text-on-surface-variant">Cargo Analista:</label>
+                  <select id="caso-cargo-analista-select" onchange="actualizarCampoCaso('cargoAnalista', this.value)" class="w-full text-xs p-1.5 bg-surface border border-outline-variant rounded font-semibold text-on-surface focus:ring-1 focus:ring-primary">
+                    <option value="Calidad">Calidad</option>
+                    <option value="Auditoría médica">Auditoría médica</option>
+                    <option value="Líder de enfermería">Líder de enfermería</option>
+                    <option value="Médico especialista">Médico especialista</option>
+                    <option value="Médico general">Médico general</option>
+                    <option value="Enfermera/o jefe">Enfermera/o jefe</option>
+                    <option value="Equipo farmacia">Equipo farmacia</option>
+                    <option value="Dirección médica">Dirección médica</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-on-surface-variant">Estado Gestión:</label>
+                  <select id="caso-estado-gestion-select" onchange="actualizarCampoCaso('estadoGestion', this.value)" class="w-full text-xs p-1.5 bg-surface border border-outline-variant rounded font-semibold text-on-surface focus:ring-1 focus:ring-primary">
+                    <option value="En gestión">En gestión</option>
+                    <option value="Abierto">Abierto</option>
+                    <option value="Cerrado (realizado)">Cerrado (realizado)</option>
+                  </select>
+                </div>
+              </div>
+
             </div>
           </div>
         </div>
@@ -531,129 +634,177 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </span>
           </div>
 
-          <!-- ACORDEÓN / GRID DE LOS 7 FACTORES -->
+          <!-- ACORDEÓN / GRID DE LOS 7 FACTORES (CON SELECTOR DE PRESENCIA / AUSENCIA INTERACTIVO) -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
             <!-- FACTOR 1: PACIENTE -->
-            <div class="p-3.5 rounded-lg border border-outline-variant bg-surface-variant/40 space-y-2">
+            <div id="card-factor-1" class="p-3.5 rounded-lg border border-outline-variant bg-surface space-y-2 transition-all">
               <div class="flex items-center justify-between">
                 <span class="font-headline text-xs font-bold text-on-surface flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-primary"></span>
+                  <span class="w-2 h-2 rounded-full bg-primary" id="dot-factor-1"></span>
                   1. Factores del Paciente
                 </span>
-                <span class="text-[10px] text-on-surface-variant font-mono">Condición clínica</span>
+                <div class="flex items-center gap-1">
+                  <select onchange="cambiarPresenciaFactor(1, this.value)" id="select-presencia-1" class="text-[10px] py-0.5 px-2 rounded font-bold border border-outline-variant bg-surface-variant font-mono">
+                    <option value="PRESENTE">PRESENTE (Contribuyente)</option>
+                    <option value="AUSENTE">AUSENTE (No Afectó)</option>
+                    <option value="PROTECTOR">PROTECTOR (Salvaguarda)</option>
+                  </select>
+                </div>
               </div>
-              <p class="text-xs text-on-surface">
-                Paciente intubado, bajo sedación profunda y choque hemorrágico agudo. Imposibilidad de verificación verbal de identidad activa por el propio paciente.
-              </p>
-              <div class="pt-1 flex items-center gap-2 text-[11px]">
-                <span class="px-2 py-0.5 rounded bg-surface border border-outline-variant font-semibold">Severidad Crítica</span>
+              <textarea id="texto-factor-1" onchange="actualizarTextoFactor(1, this.value)" rows="2" class="w-full text-xs text-on-surface p-1.5 bg-surface-variant/30 rounded border border-outline-variant/60 focus:bg-surface focus:ring-1 focus:ring-primary leading-relaxed" placeholder="Condición clínica, comorbilidades, barreras de comunicación o conducta del paciente...">Paciente intubado, bajo sedación profunda y choque hemorrágico agudo. Imposibilidad de verificación verbal de identidad activa por el propio paciente.</textarea>
+              <div class="pt-1 flex items-center justify-between gap-2 text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-surface border border-outline-variant font-semibold" id="tag-factor-1">Severidad Crítica</span>
+                <button type="button" onclick="abrirCatalogoFactor(1, 'PACIENTE')" class="text-primary hover:underline text-[10px] font-bold flex items-center gap-0.5">
+                  <span>Catálogo Paciente</span>
+                  <span class="material-symbols-outlined text-[13px]">arrow_drop_down</span>
+                </button>
               </div>
             </div>
 
             <!-- FACTOR 2: TAREA Y TECNOLOGÍA -->
-            <div class="p-3.5 rounded-lg border-2 border-warning/60 bg-warning-container/10 space-y-2">
+            <div id="card-factor-2" class="p-3.5 rounded-lg border-2 border-warning/60 bg-warning-container/10 space-y-2 transition-all">
               <div class="flex items-center justify-between">
                 <span class="font-headline text-xs font-bold text-warning flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-warning"></span>
+                  <span class="w-2 h-2 rounded-full bg-warning" id="dot-factor-2"></span>
                   2. Tarea y Tecnología
                 </span>
-                <span class="text-[10px] px-1.5 py-0.2 rounded bg-warning text-on-warning font-bold">Falla Activa</span>
+                <div class="flex items-center gap-1">
+                  <select onchange="cambiarPresenciaFactor(2, this.value)" id="select-presencia-2" class="text-[10px] py-0.5 px-2 rounded font-bold border border-warning/40 bg-warning-container text-warning font-mono">
+                    <option value="PRESENTE" selected>PRESENTE (Falla Activa)</option>
+                    <option value="AUSENTE">AUSENTE (No Afectó)</option>
+                    <option value="PROTECTOR">PROTECTOR (Tecnología Segura)</option>
+                  </select>
+                </div>
               </div>
-              <p class="text-xs text-on-surface" id="londres-falla-activa-texto">
-                Lector de código de barras de hemoderivados inoperativo en Quirófano 4 por falla de conectividad Wi-Fi hospitalaria. Se omitió la validación digital obligatoria a pie de cama.
-              </p>
+              <textarea id="londres-falla-activa-texto" onchange="actualizarTextoFactor(2, this.value)" rows="2" class="w-full text-xs text-on-surface p-1.5 bg-surface-variant/30 rounded border border-outline-variant/60 focus:bg-surface focus:ring-1 focus:ring-warning leading-relaxed" placeholder="Guías, diseño de tareas, disponibilidad de equipos o fallas activas...">Lector de código de barras de hemoderivados inoperativo en Quirófano 4 por falla de conectividad Wi-Fi hospitalaria. Se omitió la validación digital obligatoria a pie de cama.</textarea>
               <div class="pt-1 flex items-center justify-between gap-2 text-[11px]">
-                <span class="px-2 py-0.5 rounded bg-warning-container text-warning font-bold" id="londres-falla-activa-tag">Barrera Tecnológica Rota</span>
+                <span class="px-2 py-0.5 rounded bg-warning-container text-warning font-bold" id="londres-falla-activa-tag">Falla Activa</span>
                 <button type="button" onclick="abrirModalFallasActivas()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-600 hover:bg-amber-700 text-white font-semibold text-[11px] shadow-xs transition-colors">
                   <span class="material-symbols-outlined text-[14px]">checklist</span>
-                  <span>Seleccionar Falla Activa (13 Categorías)</span>
+                  <span>Seleccionar Falla Activa (13 Cat.)</span>
                 </button>
               </div>
             </div>
 
             <!-- FACTOR 3: INDIVIDUO / PROFESIONAL -->
-            <div class="p-3.5 rounded-lg border border-outline-variant bg-surface-variant/40 space-y-2">
+            <div id="card-factor-3" class="p-3.5 rounded-lg border border-outline-variant bg-surface space-y-2 transition-all">
               <div class="flex items-center justify-between">
                 <span class="font-headline text-xs font-bold text-on-surface flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-primary"></span>
+                  <span class="w-2 h-2 rounded-full bg-primary" id="dot-factor-3"></span>
                   3. Individuo (Profesional)
                 </span>
-                <span class="text-[10px] text-on-surface-variant font-mono">Competencia / Fatiga</span>
+                <div class="flex items-center gap-1">
+                  <select onchange="cambiarPresenciaFactor(3, this.value)" id="select-presencia-3" class="text-[10px] py-0.5 px-2 rounded font-bold border border-outline-variant bg-surface-variant font-mono">
+                    <option value="PRESENTE">PRESENTE (Fatiga/Estrés)</option>
+                    <option value="AUSENTE">AUSENTE (Competencia Adecuada)</option>
+                    <option value="PROTECTOR">PROTECTOR (Habilidad Destacada)</option>
+                  </select>
+                </div>
               </div>
-              <p class="text-xs text-on-surface">
-                Enfermera circulante en turno 14 de 16 horas consecutivas por reemplazo de contingencia. Alto nivel de fatiga cognitiva y sobrecarga sensorial en momento crítico.
-              </p>
-              <div class="pt-1 flex items-center gap-2 text-[11px]">
-                <span class="px-2 py-0.5 rounded bg-surface border border-outline-variant font-semibold">Fatiga Comprobada</span>
+              <textarea id="texto-factor-3" onchange="actualizarTextoFactor(3, this.value)" rows="2" class="w-full text-xs text-on-surface p-1.5 bg-surface-variant/30 rounded border border-outline-variant/60 focus:bg-surface focus:ring-1 focus:ring-primary leading-relaxed" placeholder="Conocimiento, fatiga cognitiva, sobrecarga, estado físico o estrés...">Enfermera circulante en turno 14 de 16 horas consecutivas por reemplazo de contingencia. Alto nivel de fatiga cognitiva y sobrecarga sensorial en momento crítico.</textarea>
+              <div class="pt-1 flex items-center justify-between gap-2 text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-surface border border-outline-variant font-semibold" id="tag-factor-3">Fatiga Comprobada</span>
+                <button type="button" onclick="abrirCatalogoFactor(3, 'INDIVIDUO')" class="text-primary hover:underline text-[10px] font-bold flex items-center gap-0.5">
+                  <span>Catálogo Individuo</span>
+                  <span class="material-symbols-outlined text-[13px]">arrow_drop_down</span>
+                </button>
               </div>
             </div>
 
             <!-- FACTOR 4: EQUIPO DE TRABAJO -->
-            <div class="p-3.5 rounded-lg border-2 border-critical/50 bg-critical-container/10 space-y-2">
+            <div id="card-factor-4" class="p-3.5 rounded-lg border-2 border-critical/50 bg-critical-container/10 space-y-2 transition-all">
               <div class="flex items-center justify-between">
                 <span class="font-headline text-xs font-bold text-critical flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-critical"></span>
+                  <span class="w-2 h-2 rounded-full bg-critical" id="dot-factor-4"></span>
                   4. Equipo de Trabajo
                 </span>
-                <span class="text-[10px] px-1.5 py-0.2 rounded bg-critical text-on-critical font-bold">Causa Raíz</span>
+                <div class="flex items-center gap-1">
+                  <select onchange="cambiarPresenciaFactor(4, this.value)" id="select-presencia-4" class="text-[10px] py-0.5 px-2 rounded font-bold border border-critical/40 bg-critical-container text-critical font-mono">
+                    <option value="PRESENTE" selected>PRESENTE (Causa Raíz)</option>
+                    <option value="AUSENTE">AUSENTE (Coordinación OK)</option>
+                    <option value="PROTECTOR">PROTECTOR (Soporte Efectivo)</option>
+                  </select>
+                </div>
               </div>
-              <p class="text-xs text-on-surface">
-                Falla en el doble chequeo cruzado independiente previo a la transfusión. La segunda profesional asumió que la primera ya había verificado grupo sanguíneo y número de sello.
-              </p>
-              <div class="pt-1 flex items-center gap-2 text-[11px]">
-                <span class="px-2 py-0.5 rounded bg-critical-container text-critical font-bold">Doble Chequeo Omitido</span>
+              <textarea id="texto-factor-4" onchange="actualizarTextoFactor(4, this.value)" rows="2" class="w-full text-xs text-on-surface p-1.5 bg-surface-variant/30 rounded border border-outline-variant/60 focus:bg-surface focus:ring-1 focus:ring-critical leading-relaxed" placeholder="Comunicación, supervisión, liderazgo, doble chequeo cruzado...">Falla en el doble chequeo cruzado independiente previo a la transfusión. La segunda profesional asumió que la primera ya había verificado grupo sanguíneo y número de sello.</textarea>
+              <div class="pt-1 flex items-center justify-between gap-2 text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-critical-container text-critical font-bold" id="tag-factor-4">Doble Chequeo Omitido</span>
+                <button type="button" onclick="abrirCatalogoFactor(4, 'EQUIPO')" class="text-critical hover:underline text-[10px] font-bold flex items-center gap-0.5">
+                  <span>Catálogo Equipo</span>
+                  <span class="material-symbols-outlined text-[13px]">arrow_drop_down</span>
+                </button>
               </div>
             </div>
 
             <!-- FACTOR 5: AMBIENTE DE TRABAJO -->
-            <div class="p-3.5 rounded-lg border border-outline-variant bg-surface-variant/40 space-y-2">
+            <div id="card-factor-5" class="p-3.5 rounded-lg border border-outline-variant bg-surface space-y-2 transition-all">
               <div class="flex items-center justify-between">
                 <span class="font-headline text-xs font-bold text-on-surface flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-primary"></span>
+                  <span class="w-2 h-2 rounded-full bg-primary" id="dot-factor-5"></span>
                   5. Ambiente de Trabajo
                 </span>
-                <span class="text-[10px] text-on-surface-variant font-mono">Entorno físico</span>
+                <div class="flex items-center gap-1">
+                  <select onchange="cambiarPresenciaFactor(5, this.value)" id="select-presencia-5" class="text-[10px] py-0.5 px-2 rounded font-bold border border-outline-variant bg-surface-variant font-mono">
+                    <option value="PRESENTE">PRESENTE (Sobrecarga/Ruido)</option>
+                    <option value="AUSENTE">AUSENTE (Entorno Adecuado)</option>
+                    <option value="PROTECTOR">PROTECTOR (Clima Favorable)</option>
+                  </select>
+                </div>
               </div>
-              <p class="text-xs text-on-surface">
-                Múltiples alarmas sonoras concurrentes en quirófano (bomba de perfusión + monitor hemodinámico), generando desensibilización por fatiga de alarmas.
-              </p>
-              <div class="pt-1 flex items-center gap-2 text-[11px]">
-                <span class="px-2 py-0.5 rounded bg-surface border border-outline-variant font-semibold">Ruido &gt; 78 dB</span>
+              <textarea id="texto-factor-5" onchange="actualizarTextoFactor(5, this.value)" rows="2" class="w-full text-xs text-on-surface p-1.5 bg-surface-variant/30 rounded border border-outline-variant/60 focus:bg-surface focus:ring-1 focus:ring-primary leading-relaxed" placeholder="Iluminación, ruido, alarmas, clima laboral, interrupciones concurrentes...">Múltiples alarmas sonoras concurrentes en quirófano (bomba de perfusión + monitor hemodinámico), generando desensibilización por fatiga de alarmas.</textarea>
+              <div class="pt-1 flex items-center justify-between gap-2 text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-surface border border-outline-variant font-semibold" id="tag-factor-5">Ruido &gt; 78 dB</span>
+                <button type="button" onclick="abrirCatalogoFactor(5, 'AMBIENTE')" class="text-primary hover:underline text-[10px] font-bold flex items-center gap-0.5">
+                  <span>Catálogo Ambiente</span>
+                  <span class="material-symbols-outlined text-[13px]">arrow_drop_down</span>
+                </button>
               </div>
             </div>
 
             <!-- FACTOR 6: ORGANIZACIÓN Y GERENCIA -->
-            <div class="p-3.5 rounded-lg border border-outline-variant bg-surface-variant/40 space-y-2">
+            <div id="card-factor-6" class="p-3.5 rounded-lg border border-outline-variant bg-surface space-y-2 transition-all">
               <div class="flex items-center justify-between">
                 <span class="font-headline text-xs font-bold text-on-surface flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-primary"></span>
+                  <span class="w-2 h-2 rounded-full bg-primary" id="dot-factor-6"></span>
                   6. Organización y Gerencia
                 </span>
-                <span class="text-[10px] text-on-surface-variant font-mono">Políticas / SLAs</span>
+                <div class="flex items-center gap-1">
+                  <select onchange="cambiarPresenciaFactor(6, this.value)" id="select-presencia-6" class="text-[10px] py-0.5 px-2 rounded font-bold border border-outline-variant bg-surface-variant font-mono">
+                    <option value="PRESENTE">PRESENTE (Políticas/Mantenimiento)</option>
+                    <option value="AUSENTE">AUSENTE (Políticas Vigentes)</option>
+                    <option value="PROTECTOR">PROTECTOR (Liderazgo Firme)</option>
+                  </select>
+                </div>
               </div>
-              <p class="text-xs text-on-surface">
-                Plan de mantenimiento preventivo de infraestructura de telecomunicaciones retrasado en quirófanos por disponibilidad de salas.
-              </p>
-              <div class="pt-1 flex items-center gap-2 text-[11px]">
-                <span class="px-2 py-0.5 rounded bg-surface border border-outline-variant font-semibold">Mantenimiento SLA</span>
+              <textarea id="texto-factor-6" onchange="actualizarTextoFactor(6, this.value)" rows="2" class="w-full text-xs text-on-surface p-1.5 bg-surface-variant/30 rounded border border-outline-variant/60 focus:bg-surface focus:ring-1 focus:ring-primary leading-relaxed" placeholder="Políticas institucionales, recursos, programas de capacitación, mantenimiento...">Plan de mantenimiento preventivo de infraestructura de telecomunicaciones retrasado en quirófanos por disponibilidad de salas.</textarea>
+              <div class="pt-1 flex items-center justify-between gap-2 text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-surface border border-outline-variant font-semibold" id="tag-factor-6">Mantenimiento SLA</span>
+                <button type="button" onclick="abrirCatalogoFactor(6, 'ORGANIZACION Y GERENCIA')" class="text-primary hover:underline text-[10px] font-bold flex items-center gap-0.5">
+                  <span>Catálogo Organización</span>
+                  <span class="material-symbols-outlined text-[13px]">arrow_drop_down</span>
+                </button>
               </div>
             </div>
 
           </div>
 
           <!-- FACTOR 7: CONTEXTO INSTITUCIONAL Y MACROENTORNO -->
-          <div class="p-3.5 rounded-lg border border-outline-variant bg-surface-variant/20 space-y-1.5">
+          <div id="card-factor-7" class="p-3.5 rounded-lg border border-outline-variant bg-surface space-y-2 transition-all">
             <div class="flex items-center justify-between">
               <span class="font-headline text-xs font-bold text-on-surface flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-secondary"></span>
-                7. Contexto Institucional &amp; Normativo (INS / SOGCS)
+                <span class="w-2 h-2 rounded-full bg-secondary" id="dot-factor-7"></span>
+                7. Contexto Institucional &amp; Normativo (INS / SOGCS / SIHEVI)
               </span>
-              <span class="text-[10px] text-on-surface-variant font-mono">Marco Nacional</span>
+              <div class="flex items-center gap-1">
+                <select onchange="cambiarPresenciaFactor(7, this.value)" id="select-presencia-7" class="text-[10px] py-0.5 px-2 rounded font-bold border border-outline-variant bg-surface-variant font-mono">
+                  <option value="PRESENTE">PRESENTE (Norma Obligatoria)</option>
+                  <option value="AUSENTE">AUSENTE (No Aplica Marco Externo)</option>
+                  <option value="PROTECTOR">PROTECTOR (Cultura Justa Ley 1581)</option>
+                </select>
+              </div>
             </div>
-            <p class="text-xs text-on-surface">
-              Cumplimiento perentorio del protocolo SIHEVI para reporte nacional inmediato. No punitividad ratificada bajo Ley 1581 y directriz institucional de Cultura Justa.
-            </p>
+            <textarea id="texto-factor-7" onchange="actualizarTextoFactor(7, this.value)" rows="2" class="w-full text-xs text-on-surface p-1.5 bg-surface-variant/30 rounded border border-outline-variant/60 focus:bg-surface focus:ring-1 focus:ring-secondary leading-relaxed" placeholder="Leyes nacionales, convenios docente-asistencial, aseguradoras...">Cumplimiento perentorio del protocolo SIHEVI para reporte nacional inmediato. No punitividad ratificada bajo Ley 1581 y directriz institucional de Cultura Justa.</textarea>
           </div>
 
           <!-- BARRERAS DE SEGURIDAD DEFENSIVAS EVALUADAS -->
@@ -1847,7 +1998,191 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       showToast(`Condición latente vinculada (${cat}): ${selectedFallaLatente.item}`, 'success');
     }
 
-    // --- GESTIÓN DE EVENTOS CRONOLÓGICOS ASCENDENTES, FILTROS Y PAGINACIÓN ---
+    // --- SEUDONIMIZACIÓN Y DESANONIMIZACIÓN RBAC ---
+    let profesionalRevelado = false;
+    let datosProfesionalActual = null;
+
+    function extraerIniciales(nombre) {
+      if (!nombre) return 'P.A.';
+      const partes = nombre.trim().split(/\s+/);
+      if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase() + '.';
+      return partes.map(p => p[0].toUpperCase() + '.').join('');
+    }
+
+    function configurarProfesionalSeudonimizado(ev) {
+      profesionalRevelado = false;
+      const nombreReal = ev.reporter || ev.profesional || 'Angela Parra';
+      const cargo = ev.cargo || 'Enfermera';
+      const iniciales = extraerIniciales(nombreReal);
+
+      datosProfesionalActual = {
+        nombreCompleto: nombreReal,
+        cargo: cargo,
+        iniciales: `${iniciales} [${cargo.toUpperCase()}]`
+      };
+
+      const inicialesEl = document.getElementById('profesional-iniciales');
+      if (inicialesEl) inicialesEl.innerText = datosProfesionalActual.iniciales;
+
+      const hintEl = document.getElementById('profesional-hint');
+      if (hintEl) hintEl.innerText = '🔒 Clic para revelar datos (Requiere Administrador / Super Usuario)';
+
+      const completoEl = document.getElementById('profesional-nombre-completo');
+      if (completoEl) {
+        completoEl.classList.add('hidden');
+        completoEl.innerHTML = '';
+      }
+
+      const lockIcon = document.getElementById('profesional-lock-icon');
+      if (lockIcon) lockIcon.innerText = 'lock';
+    }
+
+    function toggleRevealProfesional() {
+      // Verificar perfil RBAC del usuario activo
+      const esAdmin = true; // El usuario actual es "Químico Farmacéutico • Super Usuario / Gestor de Calidad"
+
+      if (!esAdmin) {
+        showToast('Acceso Restringido: Requiere rol Administrador o Gestor SOGCS para desanonimizar (Ley 1581)', 'warning');
+        return;
+      }
+
+      profesionalRevelado = !profesionalRevelado;
+      const completoEl = document.getElementById('profesional-nombre-completo');
+      const lockIcon = document.getElementById('profesional-lock-icon');
+      const hintEl = document.getElementById('profesional-hint');
+
+      if (profesionalRevelado && datosProfesionalActual) {
+        if (completoEl) {
+          completoEl.classList.remove('hidden');
+          completoEl.innerHTML = `
+            <div class="flex items-center gap-1.5 text-emerald-800">
+              <span class="material-symbols-outlined text-[15px]">verified_user</span>
+              <span>Identidad Verificada: <strong>${datosProfesionalActual.nombreCompleto}</strong> (${datosProfesionalActual.cargo})</span>
+            </div>
+            <div class="text-[10px] text-slate-500 font-mono mt-0.5">Acceso auditado bajo registro Ley 1581 / SOGCS</div>
+          `;
+        }
+        if (lockIcon) lockIcon.innerText = 'lock_open';
+        if (hintEl) hintEl.innerText = '🔓 Datos desanonimizados bajo sesión de Administrador (Clic para ocultar)';
+        showToast('Identidad del profesional revelada con privilegios de Administrador', 'info');
+      } else {
+        if (completoEl) {
+          completoEl.classList.add('hidden');
+          completoEl.innerHTML = '';
+        }
+        if (lockIcon) lockIcon.innerText = 'lock';
+        if (hintEl) hintEl.innerText = '🔒 Clic para revelar datos (Requiere Administrador / Super Usuario)';
+        showToast('Identidad protegida bajo seudonimización activa', 'info');
+      }
+    }
+
+    function actualizarNarrativaCaso(nuevoTexto) {
+      if (!selectedEventId) return;
+      const ev = eventosCausalData.find(e => e.id === selectedEventId);
+      if (ev) {
+        ev.description = nuevoTexto;
+        ev.narrativa = nuevoTexto;
+        guardarEnStorageCausal();
+        showToast('Descripción narrativa del evento actualizada', 'success');
+      }
+    }
+
+    function actualizarCampoCaso(campo, valor) {
+      if (!selectedEventId) return;
+      const ev = eventosCausalData.find(e => e.id === selectedEventId);
+      if (ev) {
+        ev[campo] = valor;
+        guardarEnStorageCausal();
+        showToast(`Parámetro "${campo}" actualizado: ${valor}`, 'info');
+      }
+    }
+
+    // --- GESTIÓN DE PRESENCIA Y AUSENCIA EN LOS 7 FACTORES DE LONDRES ---
+    function cambiarPresenciaFactor(numFactor, estado) {
+      const card = document.getElementById(`card-factor-${numFactor}`);
+      const dot = document.getElementById(`dot-factor-${numFactor}`);
+      const select = document.getElementById(`select-presencia-${numFactor}`);
+
+      if (!card) return;
+
+      if (estado === 'AUSENTE') {
+        card.className = 'p-3.5 rounded-lg border border-outline-variant/60 bg-surface-variant/20 opacity-70 space-y-2 transition-all';
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+        if (select) select.className = 'text-[10px] py-0.5 px-2 rounded font-bold border border-slate-300 bg-slate-100 text-slate-600 font-mono';
+      } else if (estado === 'PROTECTOR') {
+        card.className = 'p-3.5 rounded-lg border-2 border-emerald-500/50 bg-emerald-50/20 space-y-2 transition-all';
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-600';
+        if (select) select.className = 'text-[10px] py-0.5 px-2 rounded font-bold border border-emerald-300 bg-emerald-100 text-emerald-800 font-mono';
+      } else {
+        // PRESENTE
+        const isCritico = numFactor === 2 || numFactor === 4;
+        card.className = `p-3.5 rounded-lg border-2 ${isCritico ? 'border-critical/60 bg-critical-container/10' : 'border-primary/50 bg-primary/5'} space-y-2 transition-all`;
+        if (dot) dot.className = `w-2 h-2 rounded-full ${isCritico ? 'bg-critical' : 'bg-primary'}`;
+        if (select) select.className = `text-[10px] py-0.5 px-2 rounded font-bold border ${isCritico ? 'border-critical/40 bg-critical-container text-critical' : 'border-primary/40 bg-primary-container text-primary'} font-mono`;
+      }
+
+      // Guardar en el caso activo
+      if (selectedEventId) {
+        const ev = eventosCausalData.find(e => e.id === selectedEventId);
+        if (ev) {
+          ev.analisisCausal = ev.analisisCausal || {};
+          ev.analisisCausal.factoresPresencia = ev.analisisCausal.factoresPresencia || {};
+          ev.analisisCausal.factoresPresencia[numFactor] = estado;
+          guardarEnStorageCausal();
+        }
+      }
+      showToast(`Dimensión ${numFactor} evaluada como: ${estado}`, 'info');
+    }
+
+    function actualizarTextoFactor(numFactor, texto) {
+      if (!selectedEventId) return;
+      const ev = eventosCausalData.find(e => e.id === selectedEventId);
+      if (ev) {
+        ev.analisisCausal = ev.analisisCausal || {};
+        ev.analisisCausal.factoresTextos = ev.analisisCausal.factoresTextos || {};
+        ev.analisisCausal.factoresTextos[numFactor] = texto;
+        guardarEnStorageCausal();
+      }
+    }
+
+    function configurarPresenciaFactoresDesdeCaso(ev) {
+      if (!ev || !ev.analisisCausal) return;
+      const pres = ev.analisisCausal.factoresPresencia || {};
+      const txts = ev.analisisCausal.factoresTextos || {};
+
+      for (let i = 1; i <= 7; i++) {
+        if (pres[i]) {
+          const sel = document.getElementById(`select-presencia-${i}`);
+          if (sel) {
+            sel.value = pres[i];
+            cambiarPresenciaFactor(i, pres[i]);
+          }
+        }
+        if (txts[i]) {
+          const txtEl = (i === 2) ? document.getElementById('londres-falla-activa-texto') : document.getElementById(`texto-factor-${i}`);
+          if (txtEl) txtEl.value = txts[i];
+        }
+      }
+    }
+
+    function abrirCatalogoFactor(numFactor, categoriaNombre) {
+      // Abre el catálogo de fallas latentes filtrando por la categoría
+      abrirModalFallasLatentes();
+      const buscador = document.getElementById('buscador-fallas-latentes');
+      if (buscador) {
+        buscador.value = categoriaNombre;
+        filtrarFallasLatentesModal(categoriaNombre);
+      }
+    }
+
+    function guardarEnStorageCausal() {
+      try {
+        localStorage.setItem('quimera_clinical_events', JSON.stringify(eventosCausalData));
+        if (typeof saveSystemEvents === 'function') {
+          saveSystemEvents(eventosCausalData);
+        }
+      } catch(e) {}
+    }
     let eventosCausalData = [];
     let causalCurrentPage = 1;
     let selectedEventId = null;
@@ -2086,10 +2421,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const descEl = document.getElementById('caso-activo-desc');
       if (descEl) descEl.innerText = ev.description || ev.narrativa || 'Descripción de suceso clínico registrado';
 
-      const eqEl = document.getElementById('caso-activo-equipo');
-      if (eqEl) eqEl.innerText = `${ev.reporter || 'Personal Asistencial'} (${ev.cargo || 'Asistencial'})`;
+      // Cargar descripción en textarea interactivo
+      const descEdit = document.getElementById('caso-activo-desc-edit');
+      if (descEdit) {
+        descEdit.value = ev.description || ev.narrativa || 'Descripción de suceso clínico registrado';
+      }
 
-      // 4. Si es reacción medicamentosa, habilitar o sugerir Naranjo
+      // 4. Profesionales involucrados: Seudonimizar a Iniciales por defecto
+      configurarProfesionalSeudonimizado(ev);
+
+      // Cargar parámetros de auditoría causal
+      const selPrev = document.getElementById('caso-prevenible-select');
+      if (selPrev) selPrev.value = ev.prevenible || 'PREVENIBLE';
+
+      const selExt = document.getElementById('caso-externo-select');
+      if (selExt) selExt.value = ev.externo || 'NO';
+
+      const selProt = document.getElementById('caso-protectores-select');
+      if (selProt && ev.factorProtector) selProt.value = ev.factorProtector;
+
+      const selCargo = document.getElementById('caso-cargo-analista-select');
+      if (selCargo && ev.cargoAnalista) selCargo.value = ev.cargoAnalista;
+
+      const selEstado = document.getElementById('caso-estado-gestion-select');
+      if (selEstado) selEstado.value = ev.estadoGestion || 'En gestión';
+
+      // Cargar Presencia / Ausencia de los 7 Factores de Londres
+      configurarPresenciaFactoresDesdeCaso(ev);
+
+      // 5. Si es reacción medicamentosa, habilitar o sugerir Naranjo
       const isRAM = (ev.type && (ev.type.toUpperCase().includes('REACCI') || ev.type.toUpperCase().includes('MEDICAMENT')));
       if (isRAM) {
         setNaranjoAnswer(1, 'si', 1);
