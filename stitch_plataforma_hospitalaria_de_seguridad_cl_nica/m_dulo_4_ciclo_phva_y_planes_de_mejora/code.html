@@ -174,8 +174,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <a href="../normatividad-legal/NormatividadLegal.html" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-medium text-xs"><span class="material-symbols-outlined text-[18px]">gavel</span><span>10. Normatividad Legal</span></a>
       </div>
       <div class="p-3 border-t border-outline-variant bg-surface-variant/40 text-[11px] text-on-surface-variant space-y-1 font-mono">
-        <div>Planes Activos: <strong class="text-on-surface">18 acciones</strong></div>
-        <div>Eficacia Global: <strong class="text-success">91.4%</strong></div>
+        <div>Planes Activos: <strong class="text-on-surface" id="sidebar-planes-activos">0 acciones</strong></div>
+        <div>Eficacia Global: <strong class="text-success" id="sidebar-eficacia-global">100%</strong></div>
       </div>
     </aside>
 
@@ -183,100 +183,71 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 class="font-headline text-headline-lg text-on-surface">Módulo 4: Ciclo PHVA y Planes de Mejoramiento</h1>
-          <p class="text-xs text-on-surface-variant mt-0.5">Seguimiento de acciones correctivas, carga de evidencias y evaluación de eficacia posintervención</p>
+          <p class="text-xs text-on-surface-variant mt-0.5">Seguimiento de acciones correctivas generadas exclusivamente desde la investigación y análisis causal de eventos adversos</p>
         </div>
-        <button type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary hover:bg-primary/90 text-on-primary text-xs font-semibold shadow-sm">
-          <span class="material-symbols-outlined text-[18px]">add_task</span>
-          <span>Nueva Acción Correctiva</span>
-        </button>
+        <div class="flex items-center gap-2">
+          <a href="../analisis-causal/AnalisisCausal.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-outline-variant hover:bg-surface-variant text-on-surface text-xs font-semibold transition-colors">
+            <span class="material-symbols-outlined text-[16px]">account_tree</span>
+            <span>Ir a Análisis Causal</span>
+          </a>
+          <button type="button" onclick="createNewActionPlan()" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary hover:bg-primary/90 text-on-primary text-xs font-semibold shadow-sm transition-colors">
+            <span class="material-symbols-outlined text-[18px]">add_task</span>
+            <span>Nueva Acción Correctiva</span>
+          </button>
+        </div>
       </div>
 
-      <!-- KANBAN PHVA 4 COLUMNAS -->
+      <!-- KANBAN PHVA 4 COLUMNAS DINÁMICAS -->
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
         <!-- PLANEAR -->
-        <div class="bg-surface border border-outline-variant rounded-lg p-3 space-y-3">
+        <div class="bg-surface border border-outline-variant rounded-lg p-3 space-y-3 flex flex-col">
           <div class="flex items-center justify-between pb-2 border-b border-outline-variant">
             <span class="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-primary"></span> 1. PLANEAR
             </span>
-            <span class="text-[11px] font-mono bg-primary-container text-on-primary-container px-2 py-0.5 rounded-full font-bold">3</span>
+            <span class="text-[11px] font-mono bg-primary-container text-on-primary-container px-2 py-0.5 rounded-full font-bold" id="planearCount">0</span>
           </div>
-          <div class="p-3 rounded-md border border-outline-variant bg-surface-variant/40 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="font-code text-[11px] font-bold text-primary">TRZ-2026-00084</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-critical-container text-on-critical-container font-bold">Centinela</span>
-            </div>
-            <p class="text-xs font-semibold text-on-surface">Protocolo doble verificación electrónica en banco de sangre</p>
-            <div class="text-[11px] text-on-surface-variant flex items-center justify-between">
-              <span>Resp: Dr. H.M.</span>
-              <span class="font-mono">Vence: 22-Nov</span>
-            </div>
+          <div class="space-y-2 flex-1 min-h-[160px]" id="col-planear-container">
+            <!-- Dinámico -->
           </div>
         </div>
 
         <!-- HACER -->
-        <div class="bg-surface border border-outline-variant rounded-lg p-3 space-y-3">
+        <div class="bg-surface border border-outline-variant rounded-lg p-3 space-y-3 flex flex-col">
           <div class="flex items-center justify-between pb-2 border-b border-outline-variant">
             <span class="text-xs font-bold uppercase tracking-wider text-secondary flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-secondary"></span> 2. HACER
             </span>
-            <span class="text-[11px] font-mono bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full font-bold">4</span>
+            <span class="text-[11px] font-mono bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full font-bold" id="hacerCount">0</span>
           </div>
-          <div class="p-3 rounded-md border border-outline-variant bg-surface-variant/40 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="font-code text-[11px] font-bold text-primary">TRZ-2026-00079</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-warning-container text-on-warning-container font-bold">En Curso 75%</span>
-            </div>
-            <p class="text-xs font-semibold text-on-surface">Doble chequeo electrónico en mezclas NPT (Nutrición)</p>
-            <div class="w-full bg-surface-dim rounded-full h-1.5">
-              <div class="bg-secondary h-1.5 rounded-full" style="width: 75%"></div>
-            </div>
-            <div class="flex items-center justify-between pt-1">
-              <span class="text-[11px] text-on-surface-variant">Resp: Lic. F.V.</span>
-              <span class="text-[10px] text-primary font-semibold flex items-center gap-1">
-                <span class="material-symbols-outlined text-[13px]">attach_file</span> 2 Evidencias
-              </span>
-            </div>
+          <div class="space-y-2 flex-1 min-h-[160px]" id="col-hacer-container">
+            <!-- Dinámico -->
           </div>
         </div>
 
         <!-- VERIFICAR -->
-        <div class="bg-surface border border-outline-variant rounded-lg p-3 space-y-3">
+        <div class="bg-surface border border-outline-variant rounded-lg p-3 space-y-3 flex flex-col">
           <div class="flex items-center justify-between pb-2 border-b border-outline-variant">
             <span class="text-xs font-bold uppercase tracking-wider text-warning flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-warning"></span> 3. VERIFICAR
             </span>
-            <span class="text-[11px] font-mono bg-warning-container text-on-warning-container px-2 py-0.5 rounded-full font-bold">2</span>
+            <span class="text-[11px] font-mono bg-warning-container text-on-warning-container px-2 py-0.5 rounded-full font-bold" id="verificarCount">0</span>
           </div>
-          <div class="p-3 rounded-md border border-outline-variant bg-surface-variant/40 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="font-code text-[11px] font-bold text-primary">TRZ-2026-00072</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-success-container text-on-success-container font-bold">Eficacia: 100%</span>
-            </div>
-            <p class="text-xs font-semibold text-on-surface">Auditoría técnica de bombas de infusión (Tecnovigilancia)</p>
-            <p class="text-[11px] text-on-surface-variant">Sin recidivas en 30 días posintervención.</p>
-            <button type="button" onclick="approveActionClose('TRZ-2026-00072')" class="w-full py-1.5 rounded bg-success hover:bg-success/90 text-on-success text-[11px] font-bold transition-colors">Aprobar Cierre Definitivo</button>
+          <div class="space-y-2 flex-1 min-h-[160px]" id="col-verificar-container">
+            <!-- Dinámico -->
           </div>
         </div>
 
         <!-- ACTUAR -->
-        <div class="bg-surface border border-outline-variant rounded-lg p-3 space-y-3">
+        <div class="bg-surface border border-outline-variant rounded-lg p-3 space-y-3 flex flex-col">
           <div class="flex items-center justify-between pb-2 border-b border-outline-variant">
             <span class="text-xs font-bold uppercase tracking-wider text-success flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-success"></span> 4. ACTUAR (ESTANDARIZADO)
             </span>
-            <span class="text-[11px] font-mono bg-success-container text-on-success-container px-2 py-0.5 rounded-full font-bold" id="actuarCount">9</span>
+            <span class="text-[11px] font-mono bg-success-container text-on-success-container px-2 py-0.5 rounded-full font-bold" id="actuarCount">0</span>
           </div>
-          <div class="p-3 rounded-md border border-outline-variant bg-surface-variant/40 space-y-2" id="closedCardSample">
-            <div class="flex items-center justify-between">
-              <span class="font-code text-[11px] font-bold text-primary">TRZ-2026-00068</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-success-container text-on-success-container font-bold">Cerrado</span>
-            </div>
-            <p class="text-xs font-semibold text-on-surface">Estandarización de etiquetado de biopsia quirúrgica</p>
-            <div class="text-[11px] text-on-surface-variant flex items-center justify-between">
-              <span>Resp: Dra. C.R.</span>
-              <span class="font-mono text-success font-bold">Verificado ✓</span>
-            </div>
+          <div class="space-y-2 flex-1 min-h-[160px]" id="col-actuar-container">
+            <!-- Dinámico -->
           </div>
         </div>
       </div>
@@ -284,60 +255,215 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
-    function inspectActionCard(trzId, title, resp, status) {
-      alert(
-        `📋 PLAN DE MEJORAMIENTO CLINICO (PHVA)\n\n` +
-        `• Trazador: ${trzId}\n` +
-        `• Acción Correctiva: ${title}\n` +
-        `• Responsable: ${resp}\n` +
-        `• Fase: ${status}\n` +
-        `• Estado: En seguimiento y trazabilidad SOGCS.`
-      );
+    // --- GESTIÓN DINÁMICA DE PLANES PHVA DERIVADOS DE ANÁLISIS CAUSAL ---
+    function getStoredPHVActions() {
+      try {
+        const stored = localStorage.getItem('quimera_phva_actions');
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch(e) {}
+      return [];
     }
 
-    function approveActionClose(trzId) {
-      let events = getStoredEvents();
-      let evt = events.find(e => e.id === trzId);
-      if (evt) {
-        evt.status = 'cerrado';
-        saveStoredEvents(events);
+    function saveStoredPHVActions(actions) {
+      try {
+        localStorage.setItem('quimera_phva_actions', JSON.stringify(actions));
+      } catch(e) {}
+    }
+
+    function syncPendingActionFromCausal() {
+      // Verificar si venimos con un caso derivado desde Análisis Causal
+      const pendingRaw = localStorage.getItem('quimera_active_phva_event');
+      if (pendingRaw) {
+        try {
+          const pending = JSON.parse(pendingRaw);
+          const actions = getStoredPHVActions();
+          const exists = actions.some(a => a.trzId === pending.id);
+
+          if (!exists && pending.id) {
+            const nuevaAccion = {
+              id: 'ACT-' + Date.now().toString().slice(-4),
+              trzId: pending.id,
+              fase: 'planear', // Inicia en PLANEAR
+              tipoEvento: pending.type || 'Evento Adverso',
+              titulo: pending.fallaActiva ? `Mitigación y control de: ${pending.fallaActiva.item}` : `Plan correctivo derivado de Protocolo de Londres para ${pending.id}`,
+              responsable: 'Comité de Seguridad Clínica',
+              servicio: pending.service || 'Clínica',
+              fechaCreacion: new Date().toISOString().slice(0, 10),
+              fechaVencimiento: 'En 30 días',
+              evidencias: 0,
+              progreso: 0,
+              eficacia: 0,
+              detallesCausal: {
+                fallaActiva: pending.fallaActiva,
+                fallaLatente: pending.fallaLatente,
+                clasificacionNivel: pending.clasificacionNivel,
+                clavienDindo: pending.clavienDindo
+              }
+            };
+            actions.unshift(nuevaAccion);
+            saveStoredPHVActions(actions);
+            showToast(`Acción correctiva generada automáticamente para ${pending.id}`, 'success');
+          }
+        } catch(e) {
+          console.error('Error al sincronizar evento de causal:', e);
+        }
+        localStorage.removeItem('quimera_active_phva_event');
       }
-      showToast(`Plan de Mejora para ${trzId} validado y pasado a Fase Actuar (Estandarizado)`, 'success');
-      const countEl = document.getElementById('actuarCount');
-      if (countEl) countEl.innerText = parseInt(countEl.innerText) + 1;
+    }
+
+    function renderPHVAKanban() {
+      syncPendingActionFromCausal();
+      const actions = getStoredPHVActions();
+
+      const colPlanear = document.getElementById('col-planear-container');
+      const colHacer = document.getElementById('col-hacer-container');
+      const colVerificar = document.getElementById('col-verificar-container');
+      const colActuar = document.getElementById('col-actuar-container');
+
+      const planearItems = actions.filter(a => a.fase === 'planear');
+      const hacerItems = actions.filter(a => a.fase === 'hacer');
+      const verificarItems = actions.filter(a => a.fase === 'verificar');
+      const actuarItems = actions.filter(a => a.fase === 'actuar');
+
+      // Actualizar contadores
+      document.getElementById('planearCount').innerText = planearItems.length;
+      document.getElementById('hacerCount').innerText = hacerItems.length;
+      document.getElementById('verificarCount').innerText = verificarItems.length;
+      document.getElementById('actuarCount').innerText = actuarItems.length;
+
+      const sidebarTotal = document.getElementById('sidebar-planes-activos');
+      if (sidebarTotal) sidebarTotal.innerText = `${actions.length} acciones`;
+
+      const emptyHtml = (faseNombre) => `
+        <div class="h-full flex flex-col items-center justify-center p-6 text-center text-on-surface-variant border-2 border-dashed border-outline-variant/60 rounded-md">
+          <span class="material-symbols-outlined text-2xl text-slate-300 mb-1">hourglass_empty</span>
+          <span class="text-xs font-semibold">Sin planes en ${faseNombre}</span>
+          <p class="text-[10px] text-slate-400 mt-0.5">Se derivan automáticamente tras concluir el análisis causal.</p>
+        </div>
+      `;
+
+      // Render PLANEAR
+      if (colPlanear) {
+        colPlanear.innerHTML = planearItems.length === 0 ? emptyHtml('Planear') : planearItems.map(a => `
+          <div class="p-3 rounded-md border border-outline-variant bg-surface-variant/40 space-y-2 hover:border-primary transition-all">
+            <div class="flex items-center justify-between">
+              <span class="font-code text-[11px] font-bold text-primary">${a.trzId}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded ${a.tipoEvento.includes('CENTINELA') ? 'bg-critical-container text-on-critical-container' : 'bg-primary-container text-on-primary-container'} font-bold">${a.tipoEvento}</span>
+            </div>
+            <p class="text-xs font-semibold text-on-surface leading-snug">${a.titulo}</p>
+            <div class="text-[11px] text-on-surface-variant flex items-center justify-between">
+              <span>Resp: ${a.responsable}</span>
+              <span class="font-mono">${a.fechaVencimiento}</span>
+            </div>
+            <button type="button" onclick="avanzarFasePHVA('${a.id}', 'hacer')" class="w-full mt-1 py-1 rounded bg-secondary hover:bg-secondary/90 text-on-secondary text-[11px] font-bold flex items-center justify-center gap-1 transition-colors">
+              <span>Pasar a Hacer</span>
+              <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+            </button>
+          </div>
+        `).join('');
+      }
+
+      // Render HACER
+      if (colHacer) {
+        colHacer.innerHTML = hacerItems.length === 0 ? emptyHtml('Hacer') : hacerItems.map(a => `
+          <div class="p-3 rounded-md border border-outline-variant bg-surface-variant/40 space-y-2 hover:border-secondary transition-all">
+            <div class="flex items-center justify-between">
+              <span class="font-code text-[11px] font-bold text-primary">${a.trzId}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-warning-container text-on-warning-container font-bold">En Ejecución</span>
+            </div>
+            <p class="text-xs font-semibold text-on-surface leading-snug">${a.titulo}</p>
+            <div class="w-full bg-surface-dim rounded-full h-1.5">
+              <div class="bg-secondary h-1.5 rounded-full" style="width: 50%"></div>
+            </div>
+            <div class="flex items-center justify-between pt-1 text-[11px]">
+              <span class="text-on-surface-variant">Resp: ${a.responsable}</span>
+              <button type="button" onclick="avanzarFasePHVA('${a.id}', 'verificar')" class="text-secondary font-bold hover:underline flex items-center gap-0.5">
+                <span>Verificar</span>
+                <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Render VERIFICAR
+      if (colVerificar) {
+        colVerificar.innerHTML = verificarItems.length === 0 ? emptyHtml('Verificar') : verificarItems.map(a => `
+          <div class="p-3 rounded-md border border-outline-variant bg-surface-variant/40 space-y-2 hover:border-warning transition-all">
+            <div class="flex items-center justify-between">
+              <span class="font-code text-[11px] font-bold text-primary">${a.trzId}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-warning-container text-on-warning-container font-bold">Auditoría Eficacia</span>
+            </div>
+            <p class="text-xs font-semibold text-on-surface leading-snug">${a.titulo}</p>
+            <p class="text-[11px] text-on-surface-variant">Evaluación de no reincidencia posintervención.</p>
+            <button type="button" onclick="avanzarFasePHVA('${a.id}', 'actuar')" class="w-full py-1.5 rounded bg-success hover:bg-success/90 text-on-success text-[11px] font-bold transition-colors">
+              Aprobar Cierre &amp; Estandarizar
+            </button>
+          </div>
+        `).join('');
+      }
+
+      // Render ACTUAR
+      if (colActuar) {
+        colActuar.innerHTML = actuarItems.length === 0 ? emptyHtml('Actuar') : actuarItems.map(a => `
+          <div class="p-3 rounded-md border border-outline-variant bg-surface-variant/40 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-code text-[11px] font-bold text-primary">${a.trzId}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-success-container text-on-success-container font-bold">Estandarizado ✓</span>
+            </div>
+            <p class="text-xs font-semibold text-on-surface leading-snug">${a.titulo}</p>
+            <div class="text-[11px] text-on-surface-variant flex items-center justify-between">
+              <span>Resp: ${a.responsable}</span>
+              <span class="font-mono text-success font-bold">Cerrado</span>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function avanzarFasePHVA(actionId, nuevaFase) {
+      let actions = getStoredPHVActions();
+      let act = actions.find(a => a.id === actionId);
+      if (act) {
+        act.fase = nuevaFase;
+        saveStoredPHVActions(actions);
+        renderPHVAKanban();
+        showToast(`Acción ${act.trzId} avanzada a fase ${nuevaFase.toUpperCase()}`, 'success');
+      }
     }
 
     function createNewActionPlan() {
-      const title = prompt('Título de la nueva Acción de Mejora / Barrera de Seguridad:');
-      if (title && title.trim()) {
-        showToast(`Nueva Acción Correctiva "${title.trim()}" formulada en Fase PLANEAR`, 'success');
-      }
+      const trz = prompt('Ingrese el ID del trazador a intervenir (ej. TRZ-GIC-00035):');
+      if (!trz || !trz.trim()) return;
+
+      const title = prompt('Descripción del Plan de Mejoramiento / Acción Correctiva:');
+      if (!title || !title.trim()) return;
+
+      const actions = getStoredPHVActions();
+      const nueva = {
+        id: 'ACT-' + Date.now().toString().slice(-4),
+        trzId: trz.trim().toUpperCase(),
+        fase: 'planear',
+        tipoEvento: 'Acción Correctiva Manual',
+        titulo: title.trim(),
+        responsable: 'Gestor de Calidad • SOGCS',
+        servicio: 'Institucional',
+        fechaCreacion: new Date().toISOString().slice(0, 10),
+        fechaVencimiento: 'En 30 días',
+        progreso: 0,
+        eficacia: 0
+      };
+      actions.unshift(nueva);
+      saveStoredPHVActions(actions);
+      renderPHVAKanban();
+      showToast(`Nueva Acción Correctiva "${nueva.trzId}" formulada en PLANEAR`, 'success');
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      // Agregar boton rápido para nueva acción
-      const mainHeader = document.querySelector('main h1');
-      if (mainHeader && !document.getElementById('btn-add-action')) {
-        const btn = document.createElement('button');
-        btn.id = 'btn-add-action';
-        btn.onclick = createNewActionPlan;
-        btn.className = 'mt-2 px-3 py-1.5 bg-primary text-on-primary text-xs font-semibold rounded hover:bg-primary/90 inline-flex items-center gap-1 shadow-sm';
-        btn.innerHTML = '<span class="material-symbols-outlined text-[15px]">add_task</span> Formular Nueva Acción';
-        mainHeader.parentNode.appendChild(btn);
-      }
-
-      // Hacer clickeables e interactivas todas las tarjetas Kanban de PHVA
-      document.querySelectorAll('.grid.grid-cols-1.md\\:grid-cols-2.xl\\:grid-cols-4 > div .space-y-2').forEach(card => {
-        card.classList.add('cursor-pointer', 'hover:border-primary', 'hover:shadow-md', 'transition-all', 'group');
-        card.addEventListener('click', (e) => {
-          if (e.target.tagName === 'BUTTON') return;
-          const trzId = card.querySelector('.font-code')?.innerText.trim() || 'TRZ-ACCION';
-          const title = card.querySelector('p')?.innerText.trim() || 'Acción de Mejora';
-          const resp = card.querySelector('.text-on-surface-variant')?.innerText.trim() || 'Líder Asignado';
-          const colHeader = card.closest('.bg-surface')?.querySelector('span.text-xs')?.innerText.trim() || 'PHVA';
-          inspectActionCard(trzId, title, resp, colHeader);
-        });
-      });
+      renderPHVAKanban();
     });
   </script>
 
