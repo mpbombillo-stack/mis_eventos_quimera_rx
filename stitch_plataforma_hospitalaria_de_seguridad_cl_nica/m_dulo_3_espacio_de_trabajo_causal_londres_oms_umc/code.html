@@ -525,25 +525,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <select id="caso-protectores-select" onchange="actualizarCampoCaso('factorProtector', this.value)" class="w-full text-xs p-1.5 bg-surface border border-outline-variant rounded font-medium text-on-surface focus:ring-1 focus:ring-primary">
                   <option value="">-- Seleccionar Factor Protector --</option>
                   <optgroup label="PACIENTE">
-                    <option value="PACIENTE - Condiciones de salud estables">Condiciones de salud estables</option>
-                    <option value="PACIENTE - Comunicación efectiva">Comunicación efectiva</option>
-                    <option value="PACIENTE - Participación activa">Participación activa</option>
+                    <option value="Condiciones de salud estables">Condiciones de salud estables</option>
+                    <option value="Comunicación efectiva (Paciente)">Comunicación efectiva</option>
+                    <option value="Participación activa">Participación activa</option>
                   </optgroup>
                   <optgroup label="PERSONAL SANITARIO">
-                    <option value="PERSONAL SANITARIO - Conocimiento y habilidades">Conocimiento y habilidades</option>
-                    <option value="PERSONAL SANITARIO - Comunicación efectiva">Comunicación efectiva</option>
-                    <option value="PERSONAL SANITARIO - Trabajo en equipo">Trabajo en equipo</option>
+                    <option value="Conocimiento y habilidades">Conocimiento y habilidades</option>
+                    <option value="Comunicación efectiva (Personal)">Comunicación efectiva</option>
+                    <option value="Trabajo en equipo">Trabajo en equipo</option>
                   </optgroup>
                   <optgroup label="ORGANIZACIÓN Y GESTION">
-                    <option value="ORGANIZACIÓN Y GESTION - Cultura de seguridad">Cultura de seguridad</option>
-                    <option value="ORGANIZACIÓN Y GESTION - Políticas y protocolos claros">Políticas y protocolos claros</option>
-                    <option value="ORGANIZACIÓN Y GESTION - Recursos adecuados">Recursos adecuados</option>
+                    <option value="Cultura de seguridad">Cultura de seguridad</option>
+                    <option value="Políticas y protocolos claros">Políticas y protocolos claros</option>
+                    <option value="Recursos adecuados">Recursos adecuados</option>
                   </optgroup>
                   <optgroup label="ENTORNO FÍSICO Y TECNOLÓGICO">
-                    <option value="ENTORNO FÍSICO Y TECNOLÓGICO - Ambiente laboral adecuado">Ambiente laboral adecuado</option>
-                    <option value="ENTORNO FÍSICO Y TECNOLÓGICO - Tecnología funcional">Tecnología funcional</option>
+                    <option value="Ambiente laboral adecuado">Ambiente laboral adecuado</option>
+                    <option value="Tecnología funcional">Tecnología funcional</option>
                   </optgroup>
-                  <option value="NINGUNO">NINGUNO IDENTIFICADO</option>
+                  <option value="NINGUNO">NINGUNO</option>
                 </select>
               </div>
 
@@ -2544,12 +2544,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       const selProt = document.getElementById('caso-protectores-select');
       if (selProt) {
-        const valProt = ev.factorProtector || '';
-        // Si el valor guardado existe en las opciones, asignarlo; de lo contrario dejar el default o buscar coincidencia parcial
+        const valProt = (ev.factorProtector || '').toString().trim();
         selProt.value = valProt;
         if (!selProt.value && valProt) {
+          const valNorm = valProt.toLowerCase();
           for (let opt of selProt.options) {
-            if (opt.value && (opt.value.includes(valProt) || valProt.includes(opt.value))) {
+            if (opt.value && (opt.value.toLowerCase().includes(valNorm) || valNorm.includes(opt.value.toLowerCase()) || opt.text.toLowerCase().includes(valNorm))) {
               selProt.value = opt.value;
               break;
             }
