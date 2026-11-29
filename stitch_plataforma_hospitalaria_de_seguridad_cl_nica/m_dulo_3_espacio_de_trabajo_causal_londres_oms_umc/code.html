@@ -520,22 +520,107 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
               </div>
 
-              <!-- FACTORES PROTECTORES -->
+              <!-- FACTORES PROTECTORES (SALVAGUARDAS) -->
               <div>
                 <label class="block text-[10px] font-bold text-on-surface-variant">Factores Protectores (Salvaguardas):</label>
                 <select id="caso-protectores-select" onchange="actualizarCampoCaso('factorProtector', this.value)" class="w-full text-xs p-1.5 bg-surface border border-outline-variant rounded font-medium text-on-surface focus:ring-1 focus:ring-primary">
-                  <option value="PACIENTE - Condiciones de salud estables">PACIENTE - Condiciones de salud estables</option>
-                  <option value="PACIENTE - Comunicación efectiva">PACIENTE - Comunicación efectiva</option>
-                  <option value="PACIENTE - Participación activa">PACIENTE - Participación activa</option>
-                  <option value="PERSONAL SANITARIO - Conocimiento y habilidades">PERSONAL SANITARIO - Conocimiento y habilidades</option>
-                  <option value="PERSONAL SANITARIO - Trabajo en equipo">PERSONAL SANITARIO - Trabajo en equipo</option>
-                  <option value="ORGANIZACIÓN Y GESTION - Cultura de seguridad">ORGANIZACIÓN Y GESTIÓN - Cultura de seguridad</option>
-                  <option value="ORGANIZACIÓN Y GESTION - Políticas y protocolos claros">ORGANIZACIÓN Y GESTIÓN - Políticas y protocolos claros</option>
-                  <option value="ORGANIZACIÓN Y GESTION - Recursos adecuados">ORGANIZACIÓN Y GESTIÓN - Recursos adecuados</option>
-                  <option value="ENTORNO FÍSICO Y TECNOLÓGICO - Ambiente laboral adecuado">ENTORNO FÍSICO - Ambiente laboral adecuado</option>
-                  <option value="ENTORNO FÍSICO Y TECNOLÓGICO - Tecnología funcional">TECNOLÓGICO - Tecnología funcional</option>
+                  <option value="">-- Seleccionar Factor Protector --</option>
+                  <optgroup label="PACIENTE">
+                    <option value="PACIENTE - Condiciones de salud estables">Condiciones de salud estables</option>
+                    <option value="PACIENTE - Comunicación efectiva">Comunicación efectiva</option>
+                    <option value="PACIENTE - Participación activa">Participación activa</option>
+                  </optgroup>
+                  <optgroup label="PERSONAL SANITARIO">
+                    <option value="PERSONAL SANITARIO - Conocimiento y habilidades">Conocimiento y habilidades</option>
+                    <option value="PERSONAL SANITARIO - Comunicación efectiva">Comunicación efectiva</option>
+                    <option value="PERSONAL SANITARIO - Trabajo en equipo">Trabajo en equipo</option>
+                  </optgroup>
+                  <optgroup label="ORGANIZACIÓN Y GESTION">
+                    <option value="ORGANIZACIÓN Y GESTION - Cultura de seguridad">Cultura de seguridad</option>
+                    <option value="ORGANIZACIÓN Y GESTION - Políticas y protocolos claros">Políticas y protocolos claros</option>
+                    <option value="ORGANIZACIÓN Y GESTION - Recursos adecuados">Recursos adecuados</option>
+                  </optgroup>
+                  <optgroup label="ENTORNO FÍSICO Y TECNOLÓGICO">
+                    <option value="ENTORNO FÍSICO Y TECNOLÓGICO - Ambiente laboral adecuado">Ambiente laboral adecuado</option>
+                    <option value="ENTORNO FÍSICO Y TECNOLÓGICO - Tecnología funcional">Tecnología funcional</option>
+                  </optgroup>
                   <option value="NINGUNO">NINGUNO IDENTIFICADO</option>
                 </select>
+              </div>
+
+              <!-- FACTORES CONTRIBUTIVOS (CATEGORIZADOS) -->
+              <div>
+                <label class="block text-[10px] font-bold text-on-surface-variant">Factor Contributivo Principal:</label>
+                <select id="caso-contributivo-select" onchange="actualizarCampoCaso('factorContributivo', this.value)" class="w-full text-xs p-1.5 bg-surface border border-outline-variant rounded font-medium text-on-surface focus:ring-1 focus:ring-primary">
+                  <option value="">-- Seleccionar Factor Contributivo --</option>
+                  <optgroup label="PACIENTE">
+                    <option value="PACIENTE - Estado físico o mental del paciente.">Estado físico o mental del paciente.</option>
+                    <option value="PACIENTE - Condiciones médicas subyacentes.">Condiciones médicas subyacentes.</option>
+                    <option value="PACIENTE - Conducta o decisiones del paciente (por ejemplo, rechazar tratamiento).">Conducta o decisiones del paciente</option>
+                    <option value="PACIENTE - Falta de comprensión de las indicaciones médicas.">Falta de comprensión de las indicaciones médicas.</option>
+                    <option value="PACIENTE - Umbral del dolor del paciente">Umbral del dolor del paciente</option>
+                    <option value="PACIENTE - Polifarmacia ambulatoria">Polifarmacia ambulatoria</option>
+                    <option value="PACIENTE - Antecedentes personales">Antecedentes personales</option>
+                  </optgroup>
+                  <optgroup label="TAREAS">
+                    <option value="TAREAS - Procedimientos no estandarizados.">Procedimientos no estandarizados.</option>
+                    <option value="TAREAS - Tareas mal diseñadas o con instrucciones poco claras.">Tareas mal diseñadas o con instrucciones poco claras.</option>
+                    <option value="TAREAS - Sobrecarga de trabajo o múltiples tareas simultáneas.">Sobrecarga de trabajo o múltiples tareas simultáneas.</option>
+                  </optgroup>
+                  <optgroup label="INDIVIDUO (PROFESIONAL DE SALUD)">
+                    <option value="INDIVIDUO - Falta de conocimientos o experiencia.">Falta de conocimientos o experiencia.</option>
+                    <option value="INDIVIDUO - Fatiga, estrés o distracción.">Fatiga, estrés o distracción.</option>
+                    <option value="INDIVIDUO - Conductas inseguras (por ejemplo, saltarse pasos críticos).">Conductas inseguras (saltarse pasos críticos)</option>
+                    <option value="INDIVIDUO - Errores de juicio o toma de decisiones.">Errores de juicio o toma de decisiones.</option>
+                  </optgroup>
+                  <optgroup label="EQUIPO">
+                    <option value="EQUIPO - Fallas en la comunicación dentro del equipo.">Fallas en la comunicación dentro del equipo.</option>
+                    <option value="EQUIPO - Liderazgo deficiente.">Liderazgo deficiente.</option>
+                    <option value="EQUIPO - Roles y responsabilidades mal definidos.">Roles y responsabilidades mal definidos.</option>
+                    <option value="EQUIPO - Conflictos o falta de cohesión en el equipo.">Conflictos o falta de cohesión en el equipo.</option>
+                  </optgroup>
+                  <optgroup label="ENTORNO DE TRABAJO">
+                    <option value="ENTORNO - Ruido, iluminación deficiente, espacio físico inadecuado.">Ruido, iluminación deficiente, espacio físico inadecuado.</option>
+                    <option value="ENTORNO - Equipos en mal estado o no disponibles.">Equipos en mal estado o no disponibles.</option>
+                    <option value="ENTORNO - Condiciones laborales estresantes o inseguras.">Condiciones laborales estresantes o inseguras.</option>
+                  </optgroup>
+                  <optgroup label="ORGANIZACIÓN Y GESTIÓN">
+                    <option value="ORGANIZACIÓN - Carga de trabajo mal distribuida.">Carga de trabajo mal distribuida.</option>
+                    <option value="ORGANIZACIÓN - Horarios laborales extensos o turnos inadecuados.">Horarios laborales extensos o turnos inadecuados.</option>
+                    <option value="ORGANIZACIÓN - Falta de personal.">Falta de personal.</option>
+                    <option value="ORGANIZACIÓN - Política institucional poco clara o inadecuada.">Política institucional poco clara o inadecuada.</option>
+                  </optgroup>
+                  <optgroup label="FACTORES INSTITUCIONALES">
+                    <option value="INSTITUCIONAL - Cultura organizacional que no promueve la seguridad del paciente.">Cultura organizacional sin enfoque de seguridad.</option>
+                    <option value="INSTITUCIONAL - Falta de supervisión o monitoreo de procesos.">Falta de supervisión o monitoreo de procesos.</option>
+                    <option value="INSTITUCIONAL - Errores en la planificación estratégica o financiera que afectan la calidad del servicio.">Errores en planificación estratégica o financiera.</option>
+                  </optgroup>
+                  <optgroup label="CONTEXTO EXTERNO">
+                    <option value="EXTERNO - Normativas o políticas gubernamentales que afectan la práctica clínica.">Normativas gubernamentales que afectan la práctica clínica.</option>
+                    <option value="EXTERNO - Cambios regulatorios o legales repentinos.">Cambios regulatorios o legales repentinos.</option>
+                    <option value="EXTERNO - Disponibilidad limitada de recursos en el sistema de salud (por ejemplo, escasez de medicamentos).">Disponibilidad limitada de recursos en el sistema de salud.</option>
+                  </optgroup>
+                  <optgroup label="MEDICAMENTOSO">
+                    <option value="MEDICAMENTOSO - Riesgo flebítico del medicamento">Riesgo flebítico del medicamento</option>
+                    <option value="MEDICAMENTOSO - Medicamento LASA">Medicamento LASA</option>
+                    <option value="MEDICAMENTOSO - Limitación en la disponibilidad de vías venosas periféricas o centrales.">Limitación en disponibilidad de vías venosas.</option>
+                    <option value="MEDICAMENTOSO - Falta de bombas múltiples o de sistemas para evitar mezclas incompatibles.">Falta de bombas múltiples o sistemas de prevención de mezclas.</option>
+                    <option value="MEDICAMENTOSO - Administración simultánea de múltiples medicamentos intravenosos">Administración simultánea de múltiples medicamentos IV</option>
+                    <option value="MEDICAMENTOSO - Fragilidad o condición de las venas periféricas.">Fragilidad o condición de las venas periféricas.</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <!-- ACCESO DIRECTO CATÁLOGOS FALLAS LATENTES Y ACTIVAS -->
+              <div class="flex items-center gap-2 pt-1">
+                <button type="button" onclick="abrirModalFallasLatentes()" class="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-200 rounded text-[11px] font-bold transition-all shadow-xs">
+                  <span class="material-symbols-outlined text-[15px] text-purple-700">inventory_2</span>
+                  <span>Fallas Latentes (Catálogo)</span>
+                </button>
+                <button type="button" onclick="abrirModalFallasActivas()" class="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 rounded text-[11px] font-bold transition-all shadow-xs">
+                  <span class="material-symbols-outlined text-[15px] text-amber-700">report_problem</span>
+                  <span>Fallas Activas</span>
+                </button>
               </div>
 
               <!-- CARGO DEL ANALISTA & ESTADO DE GESTIÓN -->
@@ -543,21 +628,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <div>
                   <label class="block text-[10px] font-bold text-on-surface-variant">Cargo Analista:</label>
                   <select id="caso-cargo-analista-select" onchange="actualizarCampoCaso('cargoAnalista', this.value)" class="w-full text-xs p-1.5 bg-surface border border-outline-variant rounded font-semibold text-on-surface focus:ring-1 focus:ring-primary">
-                    <option value="Calidad">Calidad</option>
-                    <option value="Auditoría médica">Auditoría médica</option>
-                    <option value="Líder de enfermería">Líder de enfermería</option>
-                    <option value="Médico especialista">Médico especialista</option>
                     <option value="Médico general">Médico general</option>
+                    <option value="Médico especialista">Médico especialista</option>
                     <option value="Enfermera/o jefe">Enfermera/o jefe</option>
+                    <option value="Auxiliar de enfermería">Auxiliar de enfermería</option>
                     <option value="Equipo farmacia">Equipo farmacia</option>
+                    <option value="Equipo imágenes diagnósticas">Equipo imágenes diagnósticas</option>
+                    <option value="Equipo laboratorio">Equipo laboratorio</option>
+                    <option value="Administrativo">Administrativo</option>
+                    <option value="Aseguradora">Aseguradora</option>
+                    <option value="Auditoría médica">Auditoría médica</option>
+                    <option value="Calidad">Calidad</option>
+                    <option value="Líder de enfermería">Líder de enfermería</option>
                     <option value="Dirección médica">Dirección médica</option>
                   </select>
                 </div>
                 <div>
                   <label class="block text-[10px] font-bold text-on-surface-variant">Estado Gestión:</label>
                   <select id="caso-estado-gestion-select" onchange="actualizarCampoCaso('estadoGestion', this.value)" class="w-full text-xs p-1.5 bg-surface border border-outline-variant rounded font-semibold text-on-surface focus:ring-1 focus:ring-primary">
-                    <option value="En gestión">En gestión</option>
                     <option value="Abierto">Abierto</option>
+                    <option value="En gestión">En gestión</option>
                     <option value="Cerrado (realizado)">Cerrado (realizado)</option>
                   </select>
                 </div>
@@ -2418,13 +2508,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const servEl = document.getElementById('caso-activo-servicio');
       if (servEl) servEl.innerText = ev.service || 'Clínica';
 
+      const descReal = ev.fullDescription || ev.description || ev.narrativa || ev.title || 'Descripción no disponible';
+
       const descEl = document.getElementById('caso-activo-desc');
-      if (descEl) descEl.innerText = ev.description || ev.narrativa || 'Descripción de suceso clínico registrado';
+      if (descEl) descEl.innerText = descReal;
 
       // Cargar descripción en textarea interactivo
       const descEdit = document.getElementById('caso-activo-desc-edit');
       if (descEdit) {
-        descEdit.value = ev.description || ev.narrativa || 'Descripción de suceso clínico registrado';
+        descEdit.value = descReal;
       }
 
       // 4. Profesionales involucrados: Seudonimizar a Iniciales por defecto
@@ -2439,6 +2531,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       const selProt = document.getElementById('caso-protectores-select');
       if (selProt && ev.factorProtector) selProt.value = ev.factorProtector;
+
+      const selContr = document.getElementById('caso-contributivo-select');
+      if (selContr && ev.factorContributivo) selContr.value = ev.factorContributivo;
 
       const selCargo = document.getElementById('caso-cargo-analista-select');
       if (selCargo && ev.cargoAnalista) selCargo.value = ev.cargoAnalista;

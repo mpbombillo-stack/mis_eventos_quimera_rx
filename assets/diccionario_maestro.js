@@ -1,4 +1,114 @@
 window.DICCIONARIO_CLINICO = {
+  "desplegables_auditoria_causal": {
+  "prevenibilidad": [
+    "PREVENIBLE",
+    "NO PREVENIBLE",
+    "NO APLICA"
+  ],
+  "externo": [
+    "SI",
+    "NO"
+  ],
+  "factores_protectores": {
+    "PACIENTE": [
+      "Condiciones de salud estables",
+      "Comunicación efectiva",
+      "Participación activa"
+    ],
+    "PERSONAL SANITARIO": [
+      "Conocimiento y habilidades",
+      "Comunicación efectiva",
+      "Trabajo en equipo"
+    ],
+    "ORGANIZACIÓN Y GESTION": [
+      "Cultura de seguridad",
+      "Políticas y protocolos claros",
+      "Recursos adecuados"
+    ],
+    "ENTORNO FÍSICO Y TECNOLÓGICO": [
+      "Ambiente laboral adecuado",
+      "Tecnología funcional"
+    ]
+  },
+  "factores_contributivos": {
+    "PACIENTE": [
+      "Estado físico o mental del paciente.",
+      "Condiciones médicas subyacentes.",
+      "Conducta o decisiones del paciente (por ejemplo, rechazar tratamiento).",
+      "Falta de comprensión de las indicaciones médicas.",
+      "Umbral del dolor del paciente",
+      "Polifarmacia ambulatoria",
+      "Antecedentes personales"
+    ],
+    "TAREAS": [
+      "Procedimientos no estandarizados.",
+      "Tareas mal diseñadas o con instrucciones poco claras.",
+      "Sobrecarga de trabajo o múltiples tareas simultáneas."
+    ],
+    "INDIVIDUO (PROFESIONAL DE SALUD)": [
+      "Falta de conocimientos o experiencia.",
+      "Fatiga, estrés o distracción.",
+      "Conductas inseguras (por ejemplo, saltarse pasos críticos).",
+      "Errores de juicio o toma de decisiones."
+    ],
+    "EQUIPO": [
+      "Fallas en la comunicación dentro del equipo.",
+      "Liderazgo deficiente.",
+      "Roles y responsabilidades mal definidos.",
+      "Conflictos o falta de cohesión en el equipo."
+    ],
+    "ENTORNO DE TRABAJO": [
+      "Ruido, iluminación deficiente, espacio físico inadecuado.",
+      "Equipos en mal estado o no disponibles.",
+      "Condiciones laborales estresantes o inseguras."
+    ],
+    "ORGANIZACIÓN Y GESTIÓN": [
+      "Carga de trabajo mal distribuida.",
+      "Horarios laborales extensos o turnos inadecuados.",
+      "Falta de personal.",
+      "Política institucional poco clara o inadecuada."
+    ],
+    "FACTORES INSTITUCIONALES": [
+      "Cultura organizacional que no promueve la seguridad del paciente.",
+      "Falta de supervisión o monitoreo de procesos.",
+      "Errores en la planificación estratégica o financiera que afectan la calidad del servicio."
+    ],
+    "CONTEXTO EXTERNO": [
+      "Normativas o políticas gubernamentales que afectan la práctica clínica.",
+      "Cambios regulatorios o legales repentinos.",
+      "Disponibilidad limitada de recursos en el sistema de salud (por ejemplo, escasez de medicamentos)."
+    ],
+    "MEDICAMENTOSO": [
+      "Riesgo flebítico del medicamento",
+      "Medicamento LASA",
+      "Limitación en la disponibilidad de vías venosas periféricas o centrales.",
+      "Falta de bombas múltiples o de sistemas para evitar mezclas incompatibles.",
+      "Administración simultánea de múltiples medicamentos intravenosos",
+      "Fragilidad o condición de las venas periféricas."
+    ]
+  },
+  "cargos": [
+    "Médico general",
+    "Médico especialista",
+    "Enfermera/o jefe",
+    "Auxiliar de enfermería",
+    "Equipo farmacia",
+    "Equipo imágenes diagnósticas",
+    "Equipo laboratorio",
+    "Administrativo",
+    "Aseguradora",
+    "Auditoría médica",
+    "Calidad",
+    "Líder de enfermería",
+    "Dirección médica"
+  ],
+  "estados_gestion": [
+    "Abierto",
+    "En gestión",
+    "Cerrado (realizado)"
+  ]
+},
+
   "aseguradoras": [
     "ALLIANZ",
     "SURAMERICANA",
