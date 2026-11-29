@@ -506,11 +506,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <div>
                   <label class="block text-[10px] font-bold text-on-surface-variant">Prevenibilidad:</label>
                   <select id="caso-prevenible-select" onchange="actualizarCampoCaso('prevenible', this.value)" class="w-full text-xs p-1.5 bg-surface border border-outline-variant rounded font-semibold text-on-surface focus:ring-1 focus:ring-primary">
-                    <option value="">-- Seleccionar --</option>
-                    <option value="PREVENIBLE">PREVENIBLE</option>
-                    <option value="NO PREVENIBLE">NO PREVENIBLE</option>
-                    <option value="NO APLICA">NO APLICA</option>
-                    <option value="NO ESPECIFICADO">NO ESPECIFICADO</option>
+                    <option value="SI">SI</option>
+                    <option value="NO">NO</option>
                   </select>
                 </div>
                 <div>
@@ -2417,7 +2414,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     ${ev.type}
                   </span>
                 </td>
-                <td class="p-2.5 font-mono text-[11px] text-slate-600">${ev.prevenible || 'Evitable'}</td>
+                <td class="p-2.5 font-mono text-[11px] font-bold ${ev.prevenible === 'SI' || ev.prevenible === 'PREVENIBLE' ? 'text-amber-700' : 'text-slate-600'}">
+                  ${(ev.prevenible === 'NO' || ev.prevenible === 'NO PREVENIBLE') ? 'NO' : 'SI'}
+                </td>
                 <td class="p-2.5 text-right">
                   <button type="button" onclick="event.stopPropagation(); seleccionarEventoParaLondres('${ev.id}')" class="px-2.5 py-1 ${isSelected ? 'bg-blue-600 text-white shadow-xs' : 'bg-surface-variant hover:bg-blue-600 hover:text-white border border-outline-variant'} rounded text-[11px] font-bold transition-all">
                     ${isSelected ? 'Analizando ✓' : 'Analizar Evento →'}
@@ -2524,20 +2523,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       // 4. Profesionales involucrados: Seudonimizar a Iniciales por defecto
       configurarProfesionalSeudonimizado(ev);
 
-      // Cargar parámetros de auditoría causal con normalización robusta
+      // Cargar parámetros de auditoría causal con normalización robusta (SI / NO)
       const selPrev = document.getElementById('caso-prevenible-select');
       if (selPrev) {
         const valRaw = (ev.prevenible || ev.prevenibilidad || '').toString().trim().toUpperCase();
-        if (valRaw === 'PREVENIBLE' || valRaw === 'EVITABLE') {
-          selPrev.value = 'PREVENIBLE';
-        } else if (valRaw === 'NO PREVENIBLE' || valRaw === 'NO EVITABLE' || valRaw === 'INEVITABLE') {
-          selPrev.value = 'NO PREVENIBLE';
-        } else if (valRaw === 'NO APLICA' || valRaw === 'N/A') {
-          selPrev.value = 'NO APLICA';
-        } else if (valRaw === 'NO ESPECIFICADO' || valRaw === 'SIN ESPECIFICAR') {
-          selPrev.value = 'NO ESPECIFICADO';
+        if (valRaw === 'SI' || valRaw === 'SÍ' || valRaw === 'PREVENIBLE' || valRaw === 'EVITABLE' || valRaw === 'TRUE') {
+          selPrev.value = 'SI';
+        } else if (valRaw === 'NO' || valRaw === 'NO PREVENIBLE' || valRaw === 'NO EVITABLE' || valRaw === 'INEVITABLE' || valRaw === 'FALSE') {
+          selPrev.value = 'NO';
         } else {
-          selPrev.value = 'PREVENIBLE'; // Valor por defecto asistencial SOGCS
+          selPrev.value = 'SI'; // Valor por defecto
         }
       }
 
@@ -2549,7 +2544,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       const selProt = document.getElementById('caso-protectores-select');
       if (selProt) {
-        selProt.value = ev.factorProtector || '';
+        const valProt = ev.factorProtector || '';
+        // Si el valor guardado existe en las opciones, asignarlo; de lo contrario dejar el default o buscar coincidencia parcial
+        selProt.value = valProt;
+        if (!selProt.value && valProt) {
+          for (let opt of selProt.options) {
+            if (opt.value && (opt.value.includes(valProt) || valProt.includes(opt.value))) {
+              selProt.value = opt.value;
+              break;
+            }
+          }
+        }
       }
 
       const selContr = document.getElementById('caso-contributivo-select');
