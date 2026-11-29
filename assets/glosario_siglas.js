@@ -31,7 +31,8 @@ window.GLOSARIO_SIGLAS = [
   { sigla: "CIE-10", desc: "Clasificación Estadística Internacional de Enfermedades y Problemas Relacionados con la Salud (10ª Rev)." },
   { sigla: "SISPRO", desc: "Sistema Integral de Información de la Protección Social (Ministerio de Salud y Protección Social)." },
   { sigla: "RBAC", desc: "Role-Based Access Control (Control de Acceso Granular Basado en Roles Asistenciales y Administrativos)." },
-  { sigla: "NLP", desc: "Natural Language Processing (Procesamiento de Lenguaje Natural para Detección de Indicios Clínicos)." },
+  { sigla: "NLP", desc: "Natural Language Processing / Procesamiento de Lenguaje Natural (Algoritmos de IA para minería semántica y detección temprana de indicios y sucesos clínicos en texto libre de evolución médica e interconsultas)." },
+  { sigla: "MFA / FIDO2", desc: "Multi-Factor Authentication / Autenticación Multifactorial FIDO2 (Seguridad criptográfica obligatoria para miembros del Comité de Seguridad y Calidad)." },
   { sigla: "SLA", desc: "Service Level Agreement (Acuerdo de Nivel de Servicio / Tiempo Límite de Gestión de Seguridad, ej: 72h Centinela)." },
   { sigla: "CVC", desc: "Catéter Venoso Central (Vía de acceso vascular de alto riesgo para bacteriemias o extravasación)." },
   { sigla: "ISO", desc: "Infección de Sitio Operatorio (Vigilancia Quirúrgica Especializada en SIVIGILA)." },
@@ -73,13 +74,17 @@ function renderGlosarioSiglasBar() {
         <span class="text-slate-600">•</span>
         <span><strong class="text-cyan-300">GIC-SGP-FR-050:</strong> Formato Análisis Eventos</span>
         <span class="text-slate-600">•</span>
+        <span><strong class="text-cyan-300">NLP:</strong> Procesamiento de Lenguaje Natural (IA Indicios)</span>
+        <span class="text-slate-600">•</span>
         <span><strong class="text-cyan-300">IAAS:</strong> Infecciones Asociadas Atención Salud</span>
         <span class="text-slate-600">•</span>
         <span><strong class="text-cyan-300">RAM:</strong> Reacciones Adversas Medicamentos</span>
         <span class="text-slate-600">•</span>
         <span><strong class="text-cyan-300">PHVA:</strong> Planear-Hacer-Verificar-Actuar</span>
         <span class="text-slate-600">•</span>
-        <span><strong class="text-cyan-300">SLA:</strong> Acuerdos Nivel de Servicio (72h)</span>
+        <span><strong class="text-cyan-300">RBAC:</strong> Control de Acceso Basado en Roles</span>
+        <span class="text-slate-600">•</span>
+        <span><strong class="text-cyan-300">SLA:</strong> Acuerdos Nivel de Servicio (72h Centinela)</span>
         <span class="text-slate-600">•</span>
         <span><strong class="text-cyan-300">NCC MERP:</strong> Severidad Cat. A-I (Sin Daño a Muerte)</span>
         <span class="text-slate-600">•</span>
