@@ -506,8 +506,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <div>
                   <label class="block text-[10px] font-bold text-on-surface-variant">Prevenibilidad:</label>
                   <select id="caso-prevenible-select" onchange="actualizarCampoCaso('prevenible', this.value)" class="w-full text-xs p-1.5 bg-surface border border-outline-variant rounded font-semibold text-on-surface focus:ring-1 focus:ring-primary">
-                    <option value="SI">SI</option>
-                    <option value="NO">NO</option>
+                    <option value="NO APLICA">NO APLICA</option>
+                    <option value="NO PREVENIBLE">NO PREVENIBLE</option>
+                    <option value="PREVENIBLE">PREVENIBLE</option>
                   </select>
                 </div>
                 <div>
@@ -519,29 +520,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
               </div>
 
-              <!-- FACTORES PROTECTORES (SALVAGUARDAS) -->
+              <!-- FACTORES PROTECTORES (SALVAGUARDAS - ORDEN ALFABÉTICO) -->
               <div>
                 <label class="block text-[10px] font-bold text-on-surface-variant">Factores Protectores (Salvaguardas):</label>
                 <select id="caso-protectores-select" onchange="actualizarCampoCaso('factorProtector', this.value)" class="w-full text-xs p-1.5 bg-surface border border-outline-variant rounded font-medium text-on-surface focus:ring-1 focus:ring-primary">
                   <option value="">-- Seleccionar Factor Protector --</option>
-                  <optgroup label="PACIENTE">
-                    <option value="Condiciones de salud estables">Condiciones de salud estables</option>
-                    <option value="Comunicación efectiva (Paciente)">Comunicación efectiva</option>
-                    <option value="Participación activa">Participación activa</option>
-                  </optgroup>
-                  <optgroup label="PERSONAL SANITARIO">
-                    <option value="Conocimiento y habilidades">Conocimiento y habilidades</option>
-                    <option value="Comunicación efectiva (Personal)">Comunicación efectiva</option>
-                    <option value="Trabajo en equipo">Trabajo en equipo</option>
+                  <optgroup label="ENTORNO FÍSICO Y TECNOLÓGICO">
+                    <option value="ENTORNO FÍSICO Y TECNOLÓGICO - Ambiente laboral adecuado">Ambiente laboral adecuado</option>
+                    <option value="ENTORNO FÍSICO Y TECNOLÓGICO - Tecnología funcional">Tecnología funcional</option>
                   </optgroup>
                   <optgroup label="ORGANIZACIÓN Y GESTION">
-                    <option value="Cultura de seguridad">Cultura de seguridad</option>
-                    <option value="Políticas y protocolos claros">Políticas y protocolos claros</option>
-                    <option value="Recursos adecuados">Recursos adecuados</option>
+                    <option value="ORGANIZACIÓN Y GESTION - Cultura de seguridad">Cultura de seguridad</option>
+                    <option value="ORGANIZACIÓN Y GESTION - Políticas y protocolos claros">Políticas y protocolos claros</option>
+                    <option value="ORGANIZACIÓN Y GESTION - Recursos adecuados">Recursos adecuados</option>
                   </optgroup>
-                  <optgroup label="ENTORNO FÍSICO Y TECNOLÓGICO">
-                    <option value="Ambiente laboral adecuado">Ambiente laboral adecuado</option>
-                    <option value="Tecnología funcional">Tecnología funcional</option>
+                  <optgroup label="PACIENTE">
+                    <option value="PACIENTE - Comunicación efectiva">Comunicación efectiva</option>
+                    <option value="PACIENTE - Condiciones de salud estables">Condiciones de salud estables</option>
+                    <option value="PACIENTE - Participación activa">Participación activa</option>
+                  </optgroup>
+                  <optgroup label="PERSONAL SANITARIO">
+                    <option value="PERSONAL SANITARIO - Comunicación efectiva">Comunicación efectiva</option>
+                    <option value="PERSONAL SANITARIO - Conocimiento y habilidades">Conocimiento y habilidades</option>
+                    <option value="PERSONAL SANITARIO - Trabajo en equipo">Trabajo en equipo</option>
                   </optgroup>
                   <option value="NINGUNO">NINGUNO</option>
                 </select>
@@ -2523,16 +2524,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       // 4. Profesionales involucrados: Seudonimizar a Iniciales por defecto
       configurarProfesionalSeudonimizado(ev);
 
-      // Cargar parámetros de auditoría causal con normalización robusta (SI / NO)
+      // Cargar parámetros de auditoría causal con normalización robusta
       const selPrev = document.getElementById('caso-prevenible-select');
       if (selPrev) {
         const valRaw = (ev.prevenible || ev.prevenibilidad || '').toString().trim().toUpperCase();
-        if (valRaw === 'SI' || valRaw === 'SÍ' || valRaw === 'PREVENIBLE' || valRaw === 'EVITABLE' || valRaw === 'TRUE') {
-          selPrev.value = 'SI';
-        } else if (valRaw === 'NO' || valRaw === 'NO PREVENIBLE' || valRaw === 'NO EVITABLE' || valRaw === 'INEVITABLE' || valRaw === 'FALSE') {
-          selPrev.value = 'NO';
+        if (valRaw === 'NO APLICA' || valRaw === 'N/A') {
+          selPrev.value = 'NO APLICA';
+        } else if (valRaw === 'NO PREVENIBLE' || valRaw === 'NO EVITABLE' || valRaw === 'INEVITABLE' || valRaw === 'NO') {
+          selPrev.value = 'NO PREVENIBLE';
         } else {
-          selPrev.value = 'SI'; // Valor por defecto
+          selPrev.value = 'PREVENIBLE'; // Valor por defecto asistencial
         }
       }
 
