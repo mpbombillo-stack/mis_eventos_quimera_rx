@@ -506,15 +506,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <div>
                   <label class="block text-[10px] font-bold text-on-surface-variant">Prevenibilidad:</label>
                   <select id="caso-prevenible-select" onchange="actualizarCampoCaso('prevenible', this.value)" class="w-full text-xs p-1.5 bg-surface border border-outline-variant rounded font-semibold text-on-surface focus:ring-1 focus:ring-primary">
-                    <option value="NO APLICA">NO APLICA</option>
+                    <option value="PREVENIBLE" selected>PREVENIBLE</option>
                     <option value="NO PREVENIBLE">NO PREVENIBLE</option>
-                    <option value="PREVENIBLE">PREVENIBLE</option>
+                    <option value="NO APLICA">NO APLICA</option>
                   </select>
                 </div>
                 <div>
                   <label class="block text-[10px] font-bold text-on-surface-variant">¿Es Externo?:</label>
                   <select id="caso-externo-select" onchange="actualizarCampoCaso('externo', this.value)" class="w-full text-xs p-1.5 bg-surface border border-outline-variant rounded font-semibold text-on-surface focus:ring-1 focus:ring-primary">
-                    <option value="NO">NO</option>
+                    <option value="NO" selected>NO</option>
                     <option value="SI">SI</option>
                   </select>
                 </div>
@@ -524,7 +524,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div>
                 <label class="block text-[10px] font-bold text-on-surface-variant">Factores Protectores (Salvaguardas):</label>
                 <select id="caso-protectores-select" onchange="actualizarCampoCaso('factorProtector', this.value)" class="w-full text-xs p-1.5 bg-surface border border-outline-variant rounded font-medium text-on-surface focus:ring-1 focus:ring-primary">
-                  <option value="">-- Seleccionar Factor Protector --</option>
+                  <option value="NINGUNO" selected>NINGUNO</option>
                   <optgroup label="ENTORNO FÍSICO Y TECNOLÓGICO">
                     <option value="ENTORNO FÍSICO Y TECNOLÓGICO - Ambiente laboral adecuado">Ambiente laboral adecuado</option>
                     <option value="ENTORNO FÍSICO Y TECNOLÓGICO - Tecnología funcional">Tecnología funcional</option>
@@ -544,7 +544,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <option value="PERSONAL SANITARIO - Conocimiento y habilidades">Conocimiento y habilidades</option>
                     <option value="PERSONAL SANITARIO - Trabajo en equipo">Trabajo en equipo</option>
                   </optgroup>
-                  <option value="NINGUNO">NINGUNO</option>
                 </select>
               </div>
 
@@ -2333,6 +2332,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       if (urlTrzId) {
         seleccionarEventoParaLondres(urlTrzId);
+      } else if (eventosCausalData && eventosCausalData.length > 0) {
+        // Cargar automáticamente el primer evento disponible para que la interfaz nunca quede en blanco
+        seleccionarEventoParaLondres(eventosCausalData[0].id);
       }
     }
 
@@ -2546,15 +2548,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const selProt = document.getElementById('caso-protectores-select');
       if (selProt) {
         const valProt = (ev.factorProtector || '').toString().trim();
-        selProt.value = valProt;
-        if (!selProt.value && valProt) {
-          const valNorm = valProt.toLowerCase();
-          for (let opt of selProt.options) {
-            if (opt.value && (opt.value.toLowerCase().includes(valNorm) || valNorm.includes(opt.value.toLowerCase()) || opt.text.toLowerCase().includes(valNorm))) {
-              selProt.value = opt.value;
-              break;
+        if (valProt) {
+          selProt.value = valProt;
+          if (!selProt.value) {
+            const valNorm = valProt.toLowerCase();
+            for (let opt of selProt.options) {
+              if (opt.value && (opt.value.toLowerCase().includes(valNorm) || valNorm.includes(opt.value.toLowerCase()) || opt.text.toLowerCase().includes(valNorm))) {
+                selProt.value = opt.value;
+                break;
+              }
             }
           }
+        }
+        if (!selProt.value) {
+          selProt.value = 'NINGUNO';
         }
       }
 
