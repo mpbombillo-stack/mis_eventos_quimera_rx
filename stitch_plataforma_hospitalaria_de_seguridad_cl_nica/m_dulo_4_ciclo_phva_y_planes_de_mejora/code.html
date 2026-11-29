@@ -185,7 +185,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h1 class="font-headline text-headline-lg text-on-surface">Módulo 4: Ciclo PHVA y Planes de Mejoramiento</h1>
           <p class="text-xs text-on-surface-variant mt-0.5">Seguimiento de acciones correctivas generadas exclusivamente desde la investigación y análisis causal de eventos adversos</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- FILTRO ESTADO DE GESTIÓN -->
+          <div class="flex items-center gap-1.5 bg-surface border border-outline-variant rounded-md px-2.5 py-1.5 shadow-xs">
+            <span class="material-symbols-outlined text-[16px] text-primary">filter_alt</span>
+            <label for="filtro-estado-gestion" class="text-[11px] font-bold text-on-surface uppercase tracking-wider">Estado Gestión:</label>
+            <select id="filtro-estado-gestion" onchange="renderPHVAKanban()" class="text-xs font-semibold bg-transparent text-primary focus:outline-hidden cursor-pointer">
+              <option value="TODOS">TODOS</option>
+              <option value="ABIERTO">ABIERTO</option>
+              <option value="EN PROCESO">EN PROCESO</option>
+              <option value="CERRADO">CERRADO</option>
+            </select>
+          </div>
+
           <a href="../analisis-causal/AnalisisCausal.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-outline-variant hover:bg-surface-variant text-on-surface text-xs font-semibold transition-colors">
             <span class="material-symbols-outlined text-[16px]">account_tree</span>
             <span>Ir a Análisis Causal</span>
@@ -287,6 +299,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               id: 'ACT-' + Date.now().toString().slice(-4),
               trzId: pending.id,
               fase: 'planear', // Inicia en PLANEAR
+              estadoGestion: 'ABIERTO', // ABIERTO, EN PROCESO, CERRADO
               tipoEvento: pending.type || 'Evento Adverso',
               titulo: pending.fallaActiva ? `Mitigación y control de: ${pending.fallaActiva.item}` : `Plan correctivo derivado de Protocolo de Londres para ${pending.id}`,
               responsable: 'Comité de Seguridad Clínica',
@@ -314,9 +327,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
 
+    function cambiarEstadoGestion(actionId, nuevoEstado) {
+      let actions = getStoredPHVActions();
+      let act = actions.find(a => a.id === actionId);
+      if (act) {
+        act.estadoGestion = nuevoEstado;
+        // Si se marca CERRADO y está en verificar, puede pasar a actuar; o mantenerse sincronizado
+        if (nuevoEstado === 'CERRADO' && act.fase !== 'actuar') {
+          act.fase = 'actuar';
+        } else if (nuevoEstado === 'ABIERTO' && act.fase === 'actuar') {
+          act.fase = 'planear';
+        } else if (nuevoEstado === 'EN PROCESO' && (act.fase === 'planear' || act.fase === 'actuar')) {
+          act.fase = 'hacer';
+        }
+        saveStoredPHVActions(actions);
+        renderPHVAKanban();
+        showToast(`Estado de gestión actualizado a "${nuevoEstado}" para ${act.trzId}`, 'info');
+      }
+    }
+
+    function getBadgeEstadoGestion(estado) {
+      const est = (estado || 'ABIERTO').toUpperCase();
+      if (est === 'CERRADO') {
+        return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>CERRADO
+        </span>`;
+      } else if (est === 'EN PROCESO' || est === 'EN GESTIÓN' || est === 'EN GESTION') {
+        return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>EN PROCESO
+        </span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-300">
+        <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>ABIERTO
+      </span>`;
+    }
+
     function renderPHVAKanban() {
       syncPendingActionFromCausal();
-      const actions = getStoredPHVActions();
+      const allActions = getStoredPHVActions();
+
+      const filtroEstado = document.getElementById('filtro-estado-gestion')?.value || 'TODOS';
+      const actions = allActions.filter(a => {
+        if (filtroEstado === 'TODOS') return true;
+        const est = (a.estadoGestion || (a.fase === 'actuar' ? 'CERRADO' : (a.fase === 'planear' ? 'ABIERTO' : 'EN PROCESO'))).toUpperCase();
+        return est === filtroEstado;
+      });
 
       const colPlanear = document.getElementById('col-planear-container');
       const colHacer = document.getElementById('col-hacer-container');
@@ -335,7 +390,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('actuarCount').innerText = actuarItems.length;
 
       const sidebarTotal = document.getElementById('sidebar-planes-activos');
-      if (sidebarTotal) sidebarTotal.innerText = `${actions.length} acciones`;
+      if (sidebarTotal) sidebarTotal.innerText = `${allActions.length} acciones`;
 
       const emptyHtml = (faseNombre) => `
         <div class="h-full flex flex-col items-center justify-center p-6 text-center text-on-surface-variant border-2 border-dashed border-outline-variant/60 rounded-md">
@@ -345,19 +400,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       `;
 
+      const selectorEstadoHtml = (a) => `
+        <div class="flex items-center justify-between pt-1 border-t border-outline-variant/50 text-[10px]">
+          <span class="font-bold text-on-surface-variant">Estado Gestión:</span>
+          <select onchange="cambiarEstadoGestion('${a.id}', this.value)" class="text-[10px] font-bold py-0.5 px-1.5 rounded border border-outline-variant bg-surface text-on-surface focus:ring-1 focus:ring-primary cursor-pointer">
+            <option value="ABIERTO" ${(a.estadoGestion || 'ABIERTO') === 'ABIERTO' ? 'selected' : ''}>ABIERTO</option>
+            <option value="EN PROCESO" ${(a.estadoGestion || '') === 'EN PROCESO' ? 'selected' : ''}>EN PROCESO</option>
+            <option value="CERRADO" ${(a.estadoGestion || '') === 'CERRADO' ? 'selected' : ''}>CERRADO</option>
+          </select>
+        </div>
+      `;
+
       // Render PLANEAR
       if (colPlanear) {
         colPlanear.innerHTML = planearItems.length === 0 ? emptyHtml('Planear') : planearItems.map(a => `
-          <div class="p-3 rounded-md border border-outline-variant bg-surface-variant/40 space-y-2 hover:border-primary transition-all">
+          <div class="p-3 rounded-md border border-outline-variant bg-surface-variant/40 space-y-2 hover:border-primary transition-all shadow-xs">
             <div class="flex items-center justify-between">
               <span class="font-code text-[11px] font-bold text-primary">${a.trzId}</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded ${a.tipoEvento.includes('CENTINELA') ? 'bg-critical-container text-on-critical-container' : 'bg-primary-container text-on-primary-container'} font-bold">${a.tipoEvento}</span>
+              <div class="flex items-center gap-1">
+                ${getBadgeEstadoGestion(a.estadoGestion || 'ABIERTO')}
+                <span class="text-[10px] px-1.5 py-0.5 rounded ${a.tipoEvento.includes('CENTINELA') ? 'bg-critical-container text-on-critical-container' : 'bg-primary-container text-on-primary-container'} font-bold">${a.tipoEvento}</span>
+              </div>
             </div>
             <p class="text-xs font-semibold text-on-surface leading-snug">${a.titulo}</p>
             <div class="text-[11px] text-on-surface-variant flex items-center justify-between">
               <span>Resp: ${a.responsable}</span>
               <span class="font-mono">${a.fechaVencimiento}</span>
             </div>
+            ${selectorEstadoHtml(a)}
             <button type="button" onclick="avanzarFasePHVA('${a.id}', 'hacer')" class="w-full mt-1 py-1 rounded bg-secondary hover:bg-secondary/90 text-on-secondary text-[11px] font-bold flex items-center justify-center gap-1 transition-colors">
               <span>Pasar a Hacer</span>
               <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
@@ -369,10 +439,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       // Render HACER
       if (colHacer) {
         colHacer.innerHTML = hacerItems.length === 0 ? emptyHtml('Hacer') : hacerItems.map(a => `
-          <div class="p-3 rounded-md border border-outline-variant bg-surface-variant/40 space-y-2 hover:border-secondary transition-all">
+          <div class="p-3 rounded-md border border-outline-variant bg-surface-variant/40 space-y-2 hover:border-secondary transition-all shadow-xs">
             <div class="flex items-center justify-between">
               <span class="font-code text-[11px] font-bold text-primary">${a.trzId}</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-warning-container text-on-warning-container font-bold">En Ejecución</span>
+              <div class="flex items-center gap-1">
+                ${getBadgeEstadoGestion(a.estadoGestion || 'EN PROCESO')}
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-warning-container text-on-warning-container font-bold">En Ejecución</span>
+              </div>
             </div>
             <p class="text-xs font-semibold text-on-surface leading-snug">${a.titulo}</p>
             <div class="w-full bg-surface-dim rounded-full h-1.5">
@@ -385,6 +458,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
               </button>
             </div>
+            ${selectorEstadoHtml(a)}
           </div>
         `).join('');
       }
@@ -392,13 +466,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       // Render VERIFICAR
       if (colVerificar) {
         colVerificar.innerHTML = verificarItems.length === 0 ? emptyHtml('Verificar') : verificarItems.map(a => `
-          <div class="p-3 rounded-md border border-outline-variant bg-surface-variant/40 space-y-2 hover:border-warning transition-all">
+          <div class="p-3 rounded-md border border-outline-variant bg-surface-variant/40 space-y-2 hover:border-warning transition-all shadow-xs">
             <div class="flex items-center justify-between">
               <span class="font-code text-[11px] font-bold text-primary">${a.trzId}</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-warning-container text-on-warning-container font-bold">Auditoría Eficacia</span>
+              <div class="flex items-center gap-1">
+                ${getBadgeEstadoGestion(a.estadoGestion || 'EN PROCESO')}
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-warning-container text-on-warning-container font-bold">Auditoría Eficacia</span>
+              </div>
             </div>
             <p class="text-xs font-semibold text-on-surface leading-snug">${a.titulo}</p>
             <p class="text-[11px] text-on-surface-variant">Evaluación de no reincidencia posintervención.</p>
+            ${selectorEstadoHtml(a)}
             <button type="button" onclick="avanzarFasePHVA('${a.id}', 'actuar')" class="w-full py-1.5 rounded bg-success hover:bg-success/90 text-on-success text-[11px] font-bold transition-colors">
               Aprobar Cierre &amp; Estandarizar
             </button>
@@ -409,16 +487,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       // Render ACTUAR
       if (colActuar) {
         colActuar.innerHTML = actuarItems.length === 0 ? emptyHtml('Actuar') : actuarItems.map(a => `
-          <div class="p-3 rounded-md border border-outline-variant bg-surface-variant/40 space-y-2">
+          <div class="p-3 rounded-md border border-outline-variant bg-surface-variant/40 space-y-2 shadow-xs">
             <div class="flex items-center justify-between">
               <span class="font-code text-[11px] font-bold text-primary">${a.trzId}</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-success-container text-on-success-container font-bold">Estandarizado ✓</span>
+              <div class="flex items-center gap-1">
+                ${getBadgeEstadoGestion(a.estadoGestion || 'CERRADO')}
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-success-container text-on-success-container font-bold">Estandarizado ✓</span>
+              </div>
             </div>
             <p class="text-xs font-semibold text-on-surface leading-snug">${a.titulo}</p>
             <div class="text-[11px] text-on-surface-variant flex items-center justify-between">
               <span>Resp: ${a.responsable}</span>
               <span class="font-mono text-success font-bold">Cerrado</span>
             </div>
+            ${selectorEstadoHtml(a)}
           </div>
         `).join('');
       }
@@ -429,9 +511,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       let act = actions.find(a => a.id === actionId);
       if (act) {
         act.fase = nuevaFase;
+        if (nuevaFase === 'actuar') {
+          act.estadoGestion = 'CERRADO';
+        } else if (nuevaFase === 'hacer' || nuevaFase === 'verificar') {
+          act.estadoGestion = 'EN PROCESO';
+        } else if (nuevaFase === 'planear') {
+          act.estadoGestion = 'ABIERTO';
+        }
         saveStoredPHVActions(actions);
         renderPHVAKanban();
-        showToast(`Acción ${act.trzId} avanzada a fase ${nuevaFase.toUpperCase()}`, 'success');
+        showToast(`Acción ${act.trzId} avanzada a fase ${nuevaFase.toUpperCase()} (Estado: ${act.estadoGestion})`, 'success');
       }
     }
 
@@ -447,6 +536,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         id: 'ACT-' + Date.now().toString().slice(-4),
         trzId: trz.trim().toUpperCase(),
         fase: 'planear',
+        estadoGestion: 'ABIERTO',
         tipoEvento: 'Acción Correctiva Manual',
         titulo: title.trim(),
         responsable: 'Gestor de Calidad • SOGCS',
@@ -459,7 +549,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       actions.unshift(nueva);
       saveStoredPHVActions(actions);
       renderPHVAKanban();
-      showToast(`Nueva Acción Correctiva "${nueva.trzId}" formulada en PLANEAR`, 'success');
+      showToast(`Nueva Acción Correctiva "${nueva.trzId}" formulada en PLANEAR (Estado: ABIERTO)`, 'success');
     }
 
     document.addEventListener('DOMContentLoaded', () => {
