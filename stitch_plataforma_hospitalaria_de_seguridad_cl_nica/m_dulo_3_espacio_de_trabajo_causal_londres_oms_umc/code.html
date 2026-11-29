@@ -506,9 +506,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <div>
                   <label class="block text-[10px] font-bold text-on-surface-variant">Prevenibilidad:</label>
                   <select id="caso-prevenible-select" onchange="actualizarCampoCaso('prevenible', this.value)" class="w-full text-xs p-1.5 bg-surface border border-outline-variant rounded font-semibold text-on-surface focus:ring-1 focus:ring-primary">
+                    <option value="">-- Seleccionar --</option>
                     <option value="PREVENIBLE">PREVENIBLE</option>
                     <option value="NO PREVENIBLE">NO PREVENIBLE</option>
                     <option value="NO APLICA">NO APLICA</option>
+                    <option value="NO ESPECIFICADO">NO ESPECIFICADO</option>
                   </select>
                 </div>
                 <div>
@@ -2522,21 +2524,43 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       // 4. Profesionales involucrados: Seudonimizar a Iniciales por defecto
       configurarProfesionalSeudonimizado(ev);
 
-      // Cargar parámetros de auditoría causal
+      // Cargar parámetros de auditoría causal con normalización robusta
       const selPrev = document.getElementById('caso-prevenible-select');
-      if (selPrev) selPrev.value = ev.prevenible || 'PREVENIBLE';
+      if (selPrev) {
+        const valRaw = (ev.prevenible || ev.prevenibilidad || '').toString().trim().toUpperCase();
+        if (valRaw === 'PREVENIBLE' || valRaw === 'EVITABLE') {
+          selPrev.value = 'PREVENIBLE';
+        } else if (valRaw === 'NO PREVENIBLE' || valRaw === 'NO EVITABLE' || valRaw === 'INEVITABLE') {
+          selPrev.value = 'NO PREVENIBLE';
+        } else if (valRaw === 'NO APLICA' || valRaw === 'N/A') {
+          selPrev.value = 'NO APLICA';
+        } else if (valRaw === 'NO ESPECIFICADO' || valRaw === 'SIN ESPECIFICAR') {
+          selPrev.value = 'NO ESPECIFICADO';
+        } else {
+          selPrev.value = 'PREVENIBLE'; // Valor por defecto asistencial SOGCS
+        }
+      }
 
       const selExt = document.getElementById('caso-externo-select');
-      if (selExt) selExt.value = ev.externo || 'NO';
+      if (selExt) {
+        const valExt = (ev.externo || '').toString().trim().toUpperCase();
+        selExt.value = (valExt === 'SI' || valExt === 'SÍ' || valExt === 'TRUE') ? 'SI' : 'NO';
+      }
 
       const selProt = document.getElementById('caso-protectores-select');
-      if (selProt && ev.factorProtector) selProt.value = ev.factorProtector;
+      if (selProt) {
+        selProt.value = ev.factorProtector || '';
+      }
 
       const selContr = document.getElementById('caso-contributivo-select');
-      if (selContr && ev.factorContributivo) selContr.value = ev.factorContributivo;
+      if (selContr) {
+        selContr.value = ev.factorContributivo || '';
+      }
 
       const selCargo = document.getElementById('caso-cargo-analista-select');
-      if (selCargo && ev.cargoAnalista) selCargo.value = ev.cargoAnalista;
+      if (selCargo) {
+        selCargo.value = ev.cargoAnalista || 'Médico general';
+      }
 
       const selEstado = document.getElementById('caso-estado-gestion-select');
       if (selEstado) selEstado.value = ev.estadoGestion || 'En gestión';
